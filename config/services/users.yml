@@ -58,6 +58,7 @@ operatorfabric.users:
         entities: ["ENTITY2_EU"]
       - login: publisher_test
         groups: ["Dispatcher", "Maintainer", "Manager"]
+        entities: ["ENTITY1_FR"]
       - login: opfab
         groups: ["Dispatcher", "Maintainer", "Manager", "ADMIN"]
     groups:

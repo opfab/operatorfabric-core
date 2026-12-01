@@ -85,7 +85,7 @@ public class CardController {
             token = jwtPrincipal.getToken();
         }
 
-        cardProcessingService.processCard(card, Optional.ofNullable(user), Optional.ofNullable(token), false);
+        cardProcessingService.processCardFromExternalApplication(card, Optional.ofNullable(user), Optional.ofNullable(token), false);
 
         logUserAction(user != null ? user.getUserData().getLogin() : null,
                 card.parentCardId != null ? UserActionEnum.SEND_RESPONSE : UserActionEnum.SEND_CARD,

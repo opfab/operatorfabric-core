@@ -60,10 +60,10 @@ class UpdateCardCommandHandlerShould {
         when(objectMapper.writeValueAsString(any())).thenReturn("");
         when(objectMapper.readCardPublicationDataValue(anyString())).thenReturn(cardPublicationDataMock);
         when(services.getCardProcessingService()).thenReturn(cardProcessingService);
-        doNothing().when(cardProcessingService).processCard(any());
+        doNothing().when(cardProcessingService).processCardFromExternalApplication(any());
         cut.executeCommand(cardCommandMock);
 
-        verify(cardProcessingService, times(1)).processCard(any());
+        verify(cardProcessingService, times(1)).processCardFromExternalApplication(any());
     }
 
 }

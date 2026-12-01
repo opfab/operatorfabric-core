@@ -110,7 +110,7 @@ class CardProcessServiceShould {
         cardProcessingService = new CardProcessingService(cardDeletionService,
                 cardNotificationService,
                 cardRepositoryMock, externalAppService,
-                cardTranslationService, cardValidationService, true, true,
+                cardTranslationService, cardValidationService, true, true, true,
                 false, 1000, 3600, true);
         cardReadAndAckService = new CardReadAndAckService(cardNotificationService, cardRepositoryMock);
         user = TestHelpers.getCurrentUser();
@@ -118,6 +118,19 @@ class CardProcessServiceShould {
         cardRepositoryMock.clear();
         eventBusSpy.clearMessageSent();
         mockServer = MockRestServiceServer.createServer(restTemplate);
+    }
+
+    private CardProcessingService buildCardProcessingServiceWithCheckEntityMembership(
+            boolean checkEntityMembershipForCardSending) {
+        CardValidationService cardValidationService = new CardValidationService(cardRepositoryMock,
+                processRepositoryMock);
+        CardDeletionService cardDeletionService = new CardDeletionService(cardNotificationService,
+                cardRepositoryMock, externalAppService, true);
+        return new CardProcessingService(cardDeletionService,
+                cardNotificationService,
+                cardRepositoryMock, externalAppService,
+                cardTranslationService, cardValidationService, true, true, checkEntityMembershipForCardSending,
+                false, 1000, 3600, true);
     }
 
     private boolean checkCardPublisherId(Card card) {
@@ -143,7 +156,7 @@ class CardProcessServiceShould {
     @Test
     void GIVEN_a_publisher_WHEN_sending_5_cards_THEN_cards_are_saved() {
         TestHelpers.generateFiveCards().forEach(card -> {
-            cardProcessingService.processCard(card);
+            cardProcessingService.processCardFromExternalApplication(card);
         });
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 5)).isTrue();
         Assertions.assertThat(checkArchiveCount(5)).isTrue();
@@ -152,7 +165,7 @@ class CardProcessServiceShould {
     @Test
     void GIVEN_a_publisher_WHEN_patching_a_card_THEN_card_is_saved() {
         Card initialCard = TestHelpers.generateOneCard();
-        cardProcessingService.processCard(initialCard);
+        cardProcessingService.processCardFromExternalApplication(initialCard);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         Assertions.assertThat(checkArchiveCount(1)).isTrue();
 
@@ -177,7 +190,7 @@ class CardProcessServiceShould {
         Optional<CurrentUserWithPerimeters> emptyForUser = Optional.empty();
         Optional<Jwt> emptyForJwt = Optional.empty();
         Card initialCard = TestHelpers.generateOneCard();
-        cardProcessingService.processCard(initialCard);
+        cardProcessingService.processCardFromExternalApplication(initialCard);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         Assertions.assertThat(checkArchiveCount(1)).isTrue();
 
@@ -195,22 +208,22 @@ class CardProcessServiceShould {
     @Test
     void GIVEN_a_publisher_WHEN_sending_a_new_card_THEN_card_event_ADD_is_sent_to_eventBus() {
 
-        cardProcessingService.processCard(TestHelpers.generateOneCard());
+        cardProcessingService.processCardFromExternalApplication(TestHelpers.generateOneCard());
         Assertions.assertThat(eventBusSpy.getMessagesSent().get(0)[1]).contains("{\"type\":\"ADD\"");
     }
 
     @Test
     void GIVEN_a_publisher_WHEN_sending_an_updated_card_THEN_card_event_UPDATE_is_sent_to_eventBus() {
 
-        cardProcessingService.processCard(TestHelpers.generateOneCard());
-        cardProcessingService.processCard(TestHelpers.generateOneCard());
+        cardProcessingService.processCardFromExternalApplication(TestHelpers.generateOneCard());
+        cardProcessingService.processCardFromExternalApplication(TestHelpers.generateOneCard());
         Assertions.assertThat(eventBusSpy.getMessagesSent().get(1)[1]).contains("{\"type\":\"UPDATE\"");
     }
 
     @Test
     void GIVEN_a_publisher_WHEN_sending_5_cards_THEN_5_cards_events_are_send_to_eventBus() {
         TestHelpers.generateFiveCards().forEach(card -> {
-            cardProcessingService.processCard(card);
+            cardProcessingService.processCardFromExternalApplication(card);
         });
         Assertions.assertThat(eventBusSpy.getMessagesSent()).hasSize(5);
     }
@@ -250,7 +263,7 @@ class CardProcessServiceShould {
     void GIVEN_a_parent_card_WHEN_sending_a_child_card_THEN_card_is_accepted_and_saved() throws URISyntaxException {
 
         Card card = TestHelpers.generateOneCard();
-        cardProcessingService.processCard(card);
+        cardProcessingService.processCardFromExternalApplication(card);
 
         ArrayList<String> externalRecipients = new ArrayList<>();
         externalRecipients.add(API_TEST_EXTERNAL_RECIPIENT_1);
@@ -294,7 +307,7 @@ class CardProcessServiceShould {
         wrongCard.publisher = "PUBLISHER_1";
         wrongCard.processVersion = "0";
         wrongCard.processInstanceId = "PROCESS_1";
-        Assertions.assertThatThrownBy(() -> cardProcessingService.processCard(wrongCard))
+        Assertions.assertThatThrownBy(() -> cardProcessingService.processCardFromExternalApplication(wrongCard))
                 .isInstanceOf(ConstraintViolationException.class);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
         Assertions.assertThat(checkArchiveCount(0)).isTrue();
@@ -309,7 +322,7 @@ class CardProcessServiceShould {
         void setup() {
             card = TestHelpers.generateOneCard();
             card.startDate = Instant.now().minus(1, ChronoUnit.DAYS);
-            cardProcessingService.processCard(card);
+            cardProcessingService.processCardFromExternalApplication(card);
 
             childCard = new Card();
             childCard.publisher = "newPublisherId";
@@ -350,7 +363,7 @@ class CardProcessServiceShould {
             card.actions = List.of(CardActionEnum.KEEP_CHILD_CARDS);
             card.startDate = Instant.now().plus(1, ChronoUnit.DAYS);
             card.endDate = Instant.now().plus(5, ChronoUnit.DAYS);
-            cardProcessingService.processCard(card);
+            cardProcessingService.processCardFromExternalApplication(card);
 
             Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 2)).isTrue();
             Assertions.assertThat(childCard.startDate).isEqualTo(card.startDate);
@@ -364,21 +377,21 @@ class CardProcessServiceShould {
         Card card = TestHelpers.generateOneCard("entity2");
         card.process = "process" + "#123";
 
-        Assertions.assertThatThrownBy(() -> cardProcessingService.processCard(card))
+        Assertions.assertThatThrownBy(() -> cardProcessingService.processCardFromExternalApplication(card))
                 .isInstanceOf(ConstraintViolationException.class)
                 .hasMessage(
                         "constraint violation : forbidden characters ('#','?','/') in process");
 
         card.process = "process" + "?123";
 
-        Assertions.assertThatThrownBy(() -> cardProcessingService.processCard(card))
+        Assertions.assertThatThrownBy(() -> cardProcessingService.processCardFromExternalApplication(card))
                 .isInstanceOf(ConstraintViolationException.class)
                 .hasMessage(
                         "constraint violation : forbidden characters ('#','?','/') in process");
 
         card.process = "process" + "/123";
 
-        Assertions.assertThatThrownBy(() -> cardProcessingService.processCard(card))
+        Assertions.assertThatThrownBy(() -> cardProcessingService.processCardFromExternalApplication(card))
                 .isInstanceOf(ConstraintViolationException.class)
                 .hasMessage(
                         "constraint violation : forbidden characters ('#','?','/') in process");
@@ -430,7 +443,7 @@ class CardProcessServiceShould {
         newCard.wktProjection = "EPSG:4326";
         newCard.secondsBeforeTimeSpanForReminder = 1000;
 
-        cardProcessingService.processCard(newCard);
+        cardProcessingService.processCardFromExternalApplication(newCard);
         Card persistedCard = cardRepositoryMock.findCardById(newCard.id, false);
         assertThat(persistedCard).isEqualTo(newCard);
         assertThat(persistedCard.titleTranslated).isEqualTo("Title translated");
@@ -468,7 +481,7 @@ class CardProcessServiceShould {
         card.uid = "uid_1";
         card.processInstanceId = "parent";
 
-        cardProcessingService.processCard(card);
+        cardProcessingService.processCardFromExternalApplication(card);
 
         Card childCard = TestHelpers.generateOneCard("PUBLISHER_1");
         childCard.parentCardId = card.id;
@@ -491,7 +504,7 @@ class CardProcessServiceShould {
         card.uid = "uid_1";
         card.id = "parentId";
         card.processInstanceId = "parentProcessId";
-        cardProcessingService.processCard(card);
+        cardProcessingService.processCardFromExternalApplication(card);
 
         // Create a child card with the first card as parent
 
@@ -530,7 +543,7 @@ class CardProcessServiceShould {
         card.publisherType = PublisherTypeEnum.EXTERNAL;
         Optional<CurrentUserWithPerimeters> optionalWrongUser = Optional.of(wrongUser);
         Assertions.assertThatThrownBy(
-                () -> cardProcessingService.processCard(card, optionalWrongUser, token, false))
+                () -> cardProcessingService.processCardFromExternalApplication(card, optionalWrongUser, token, false))
                 .isInstanceOf(ApiErrorException.class).hasMessage(
                         "Card publisher is set to dummyUser and account login is wrongUser, the card cannot be sent");
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
@@ -555,7 +568,7 @@ class CardProcessServiceShould {
         card.publisherType = PublisherTypeEnum.EXTERNAL;
         Optional<CurrentUserWithPerimeters> optionalCaseDifferentUser = Optional.of(caseDifferentUser);
 
-        cardProcessingService.processCard(card, optionalCaseDifferentUser, token, false);
+        cardProcessingService.processCardFromExternalApplication(card, optionalCaseDifferentUser, token, false);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
     }
 
@@ -575,7 +588,7 @@ class CardProcessServiceShould {
         card.representative = currentUserWithPerimeters.getUserData().getLogin();
         Optional<CurrentUserWithPerimeters> optionalWrongUser = Optional.of(wrongUser);
         Assertions.assertThatThrownBy(
-                () -> cardProcessingService.processCard(card, optionalWrongUser, token, false))
+                () -> cardProcessingService.processCardFromExternalApplication(card, optionalWrongUser, token, false))
                 .isInstanceOf(ApiErrorException.class).hasMessage(
                         "Card representative is set to dummyUser and account login is wrongUser, the card cannot be sent");
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
@@ -603,7 +616,7 @@ class CardProcessServiceShould {
         card.representative = currentUserWithPerimeters.getUserData().getLogin();
         Optional<CurrentUserWithPerimeters> optionalCaseDifferentUser = Optional.of(caseDifferentUser);
 
-        cardProcessingService.processCard(card, optionalCaseDifferentUser, token, false);
+        cardProcessingService.processCardFromExternalApplication(card, optionalCaseDifferentUser, token, false);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
     }
 
@@ -847,7 +860,7 @@ class CardProcessServiceShould {
                 .of(testCurrentUserWithPerimeters);
 
         Assertions.assertThatThrownBy(
-                () -> cardProcessingService.processCard(card, testCurrentUserWithPerimetersAsOptional, token, false))
+                () -> cardProcessingService.processCardFromExternalApplication(card, testCurrentUserWithPerimetersAsOptional, token, false))
                 .isInstanceOf(AccessDeniedException.class)
                 .hasMessage(
                         "user not authorized to send card with process PROCESS_CARD_USER and state state1 as it is not permitted by his perimeters, the card is rejected");
@@ -871,7 +884,7 @@ class CardProcessServiceShould {
         List<ComputedPerimeter> list = new ArrayList<>();
         list.add(cp);
         testCurrentUserWithPerimeters.setComputedPerimeters(list);
-        cardProcessingService.processCard(card, Optional.of(testCurrentUserWithPerimeters), token, false);
+        cardProcessingService.processCardFromExternalApplication(card, Optional.of(testCurrentUserWithPerimeters), token, false);
 
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
     }
@@ -943,7 +956,7 @@ class CardProcessServiceShould {
         Card card = TestHelpers.generateOneCard(currentUserWithPerimeters.getUserData().getLogin());
         card.publisherType = PublisherTypeEnum.USER;
 
-        cardProcessingService.processCard(card, Optional.of(currentUserWithPerimeters), token, false);
+        cardProcessingService.processCardFromExternalApplication(card, Optional.of(currentUserWithPerimeters), token, false);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         Assertions.assertThat(checkArchiveCount(1)).isTrue();
     }
@@ -955,7 +968,7 @@ class CardProcessServiceShould {
         Optional<CurrentUserWithPerimeters> optionalUser = Optional.of(currentUserWithPerimeters);
 
         Assertions.assertThatThrownBy(
-                () -> cardProcessingService.processCard(card, optionalUser,
+                () -> cardProcessingService.processCardFromExternalApplication(card, optionalUser,
                         token, false))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Publisher is not valid, the card is rejected");
@@ -970,7 +983,7 @@ class CardProcessServiceShould {
         Optional<CurrentUserWithPerimeters> optionalUser = Optional.of(currentUserWithPerimeters);
 
         Assertions.assertThatThrownBy(
-                () -> cardProcessingService.processCard(card, optionalUser,
+                () -> cardProcessingService.processCardFromExternalApplication(card, optionalUser,
                         token, false))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Publisher is not valid, the card is rejected");
@@ -989,5 +1002,50 @@ class CardProcessServiceShould {
                 .hasMessageContaining("Publisher is not valid, the card is rejected");
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
         Assertions.assertThat(checkArchiveCount(0)).isTrue();
+    }
+
+    @Nested
+    class EntityMembershipCheckForCardSending {
+
+        @Test
+        void GIVEN_checkEntityMembershipForCardSending_true_WHEN_sending_entity_card_with_account_member_of_entity_THEN_card_is_accepted() {
+            cardProcessingService = buildCardProcessingServiceWithCheckEntityMembership(true);
+
+            Card card = TestHelpers.generateOneCard("entity2");
+            card.publisherType = PublisherTypeEnum.ENTITY;
+
+            cardProcessingService.processCardFromExternalApplication(card, Optional.of(currentUserWithPerimeters),
+                    token, false);
+
+            Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
+        }
+
+        @Test
+        void GIVEN_checkEntityMembershipForCardSending_true_WHEN_sending_entity_card_with_account_not_member_of_entity_THEN_card_is_rejected() {
+            cardProcessingService = buildCardProcessingServiceWithCheckEntityMembership(true);
+
+            Card card = TestHelpers.generateOneCard("entityNotMemberOfAccount");
+            card.publisherType = PublisherTypeEnum.ENTITY;
+            Optional<CurrentUserWithPerimeters> optionalUser = Optional.of(currentUserWithPerimeters);
+
+            Assertions.assertThatThrownBy(
+                    () -> cardProcessingService.processCardFromExternalApplication(card, optionalUser, token, false))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("Publisher is not valid, the card is rejected");
+            Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
+        }
+
+        @Test
+        void GIVEN_checkEntityMembershipForCardSending_false_WHEN_sending_entity_card_with_account_not_member_of_entity_THEN_card_is_accepted() {
+            cardProcessingService = buildCardProcessingServiceWithCheckEntityMembership(false);
+
+            Card card = TestHelpers.generateOneCard("entityNotMemberOfAccount");
+            card.publisherType = PublisherTypeEnum.ENTITY;
+
+            cardProcessingService.processCardFromExternalApplication(card, Optional.of(currentUserWithPerimeters),
+                    token, false);
+
+            Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
+        }
     }
 }

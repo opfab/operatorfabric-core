@@ -94,7 +94,7 @@ class CardDeletionServiceShould {
         cardProcessingService = new CardProcessingService(cardDeletionService,
                 cardNotificationService,
                 cardRepositoryMock, externalAppService,
-                cardTranslationService, cardValidationService, true, true,
+                cardTranslationService, cardValidationService, true, true, true,
                 false, 1000, 3600, true);
         user = TestHelpers.getCurrentUser();
         currentUserWithPerimeters = TestHelpers.getCurrentUserWithPerimeter(user);
@@ -106,7 +106,7 @@ class CardDeletionServiceShould {
     @Test
     void GIVEN_a_parent_card_and_a_child_card_WHEN_deleting_the_parent_card_THEN_child_card_is_deleted() {
         Card card = TestHelpers.generateOneCard();
-        cardProcessingService.processCard(card);
+        cardProcessingService.processCardFromExternalApplication(card);
         Card childCard = new Card();
         childCard.publisher = "newPublisherId";
         childCard.processVersion = "0";
@@ -132,7 +132,7 @@ class CardDeletionServiceShould {
     void GIVEN_an_existing_card_WHEN_deleting_card_with_id_provided_THEN_card_is_removed_from_database() {
 
         List<Card> cards = TestHelpers.generateFiveCards();
-        cards.forEach(card -> cardProcessingService.processCard(card));
+        cards.forEach(card -> cardProcessingService.processCardFromExternalApplication(card));
 
         Card firstCard = cards.get(0);
         String id = firstCard.id;
@@ -158,7 +158,7 @@ class CardDeletionServiceShould {
                 requestTo(new URI(EXTERNALAPP_URL + "/PROCESS_CARD_USER.PROCESS_1")))
                 .andExpect(method(HttpMethod.DELETE))
                 .andRespond(withStatus(HttpStatus.ACCEPTED));
-        cardProcessingService.processCard(card);
+        cardProcessingService.processCardFromExternalApplication(card);
         cardDeletionService.deleteCardByIdWithUser(card.id, Optional.empty(), token);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
         mockServer.verify();
@@ -167,7 +167,7 @@ class CardDeletionServiceShould {
     @Test
     void GIVEN_existing_cards_WHEN_try_to_delete_card_with_none_existing_id_THEN_no_card_is_delete() {
         List<Card> cards = TestHelpers.generateFiveCards();
-        cards.forEach(card -> cardProcessingService.processCard(card));
+        cards.forEach(card -> cardProcessingService.processCardFromExternalApplication(card));
         cardDeletionService.deleteCardByIdWithUser("dummyID", Optional.empty(), token);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 5)).isTrue();
     }
@@ -183,7 +183,7 @@ class CardDeletionServiceShould {
         cards.get(3).expirationDate = ref.minusSeconds(10000);
         cards.get(4).startDate = ref.minusSeconds(20000);
         cards.get(4).expirationDate = ref.minusSeconds(10000);
-        cards.forEach(card -> cardProcessingService.processCard(card));
+        cards.forEach(card -> cardProcessingService.processCardFromExternalApplication(card));
 
         cardDeletionService.deleteCardsByExpirationDate(Instant.now());
 
@@ -207,7 +207,7 @@ class CardDeletionServiceShould {
         card.publisherType = PublisherTypeEnum.EXTERNAL;
         Optional<CurrentUserWithPerimeters> optionalWrongUser = Optional.of(wrongUser);
 
-        cardProcessingService.processCard(card, Optional.of(currentUserWithPerimeters), token, false);
+        cardProcessingService.processCardFromExternalApplication(card, Optional.of(currentUserWithPerimeters), token, false);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         String cardId = card.id;
         Assertions.assertThatThrownBy(
@@ -233,7 +233,7 @@ class CardDeletionServiceShould {
         card.representative = currentUserWithPerimeters.getUserData().getLogin();
         Optional<CurrentUserWithPerimeters> optionalWrongUser = Optional.of(wrongUser);
 
-        cardProcessingService.processCard(card, Optional.of(currentUserWithPerimeters), token, false);
+        cardProcessingService.processCardFromExternalApplication(card, Optional.of(currentUserWithPerimeters), token, false);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         String cardId = card.id;
         Assertions.assertThatThrownBy(

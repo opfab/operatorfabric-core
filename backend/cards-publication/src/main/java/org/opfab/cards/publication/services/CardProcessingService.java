@@ -36,8 +36,17 @@ public class CardProcessingService {
     private CardTranslationService cardTranslationService;
     private CardSendingLimiter cardSendingLimiter;
 
+    // If true, OperatorFabric requires the connected account (user or application) to be authenticated
+    // to send or delete a card via endpoint /cards.
     boolean checkAuthenticationForCardSending;
+    // If true, OperatorFabric checks that the connected account has the right (via its perimeters) to
+    // send a card with the given process/state via endpoint /cards.
     boolean checkPerimeterForCardSending;
+    // If true, OperatorFabric checks that, when a card is sent with publisherType ENTITY via endpoint
+    // /cards, the connected account (user or application) is actually a member of the entity used as
+    // the card publisher. Disabling this check (setting it to false) allows an application account to
+    // send a card on behalf of any entity, without being a member of it.
+    boolean checkEntityMembershipForCardSending;
     boolean authorizeToSendCardWithInvalidProcessState;
     boolean activateCardSendingLimiter;
 
@@ -50,6 +59,7 @@ public class CardProcessingService {
             CardValidationService cardValidationService,
             boolean checkAuthenticationForCardSending,
             boolean checkPerimeterForCardSending,
+            boolean checkEntityMembershipForCardSending,
             boolean authorizeToSendCardWithInvalidProcessState,
             int cardSendingLimitCardCount,
             int cardSendingLimitPeriod,
@@ -64,16 +74,19 @@ public class CardProcessingService {
         this.cardTranslationService = cardTranslationService;
         this.checkAuthenticationForCardSending = checkAuthenticationForCardSending;
         this.checkPerimeterForCardSending = checkPerimeterForCardSending;
+        this.checkEntityMembershipForCardSending = checkEntityMembershipForCardSending;
         this.authorizeToSendCardWithInvalidProcessState = authorizeToSendCardWithInvalidProcessState;
         this.activateCardSendingLimiter = activateCardSendingLimiter;
 
     }
 
-    public void processCard(Card card) {
-        processCard(card, Optional.empty(), Optional.empty(), false);
+    // Entry point for cards sent by an external application via REST endpoint /cards or via Kafka.
+    public void processCardFromExternalApplication(Card card) {
+        processCardFromExternalApplication(card, Optional.empty(), Optional.empty(), false);
     }
 
-    public void processCard(Card card, Optional<CurrentUserWithPerimeters> user, Optional<Jwt> jwt,
+    // Entry point for cards sent by an external application via REST endpoint /cards or via Kafka.
+    public void processCardFromExternalApplication(Card card, Optional<CurrentUserWithPerimeters> user, Optional<Jwt> jwt,
             boolean dataFieldIncluded) {
         if (card.publisherType == null)
             card.publisherType = PublisherTypeEnum.EXTERNAL;
@@ -102,6 +115,10 @@ public class CardProcessingService {
 
         if (card.publisherType == PublisherTypeEnum.USER) {
             processOneCard(card, user, jwt, dataFieldIncluded);
+        } else if (card.publisherType == PublisherTypeEnum.ENTITY && checkEntityMembershipForCardSending) {
+            // keep the user so that processOneCard checks the connected account is actually
+            // a member of the entity used as publisher
+            processOneCard(card, user, jwt, dataFieldIncluded);
         } else {
             // set empty user otherwise it will be processed as a usercard
             processOneCard(card, Optional.empty(), jwt, dataFieldIncluded);
@@ -118,7 +135,7 @@ public class CardProcessingService {
 
         this.cardValidationService.validateCardForPatch(cardPatch, cardToPatch);
 
-        this.processCard(cardToPatch.patch(cardPatch), user, jwt, true);
+        this.processCardFromExternalApplication(cardToPatch.patch(cardPatch), user, jwt, true);
     }
 
     public void processUserCard(Card card, CurrentUserWithPerimeters user, Optional<Jwt> jwt) {
