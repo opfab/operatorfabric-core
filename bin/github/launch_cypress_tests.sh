@@ -29,6 +29,10 @@ docker compose logs --follow > ../opfab.log &
 cd ../
 # Set a more important timeout for CI/CD as it is usually slower than local computer 
 export CYPRESS_defaultCommandTimeout=15000
+# Use Chrome for Testing (pinned version installed by browser-actions/setup-chrome in the workflow)
+# instead of the runner's auto-updated system Chrome, which can break Cypress multi-spec runs
+# (see https://github.com/cypress-io/cypress/issues/35195)
+export OPFAB_CYPRESS_BROWSER=chrome-for-testing
 ./gradlew runSomeCypressTests -PspecFiles=$testFiles
 status_code=$?
 cd bin
