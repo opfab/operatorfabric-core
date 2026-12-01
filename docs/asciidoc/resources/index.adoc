@@ -61,3 +61,5 @@ include::migration_guide_to_4.11.adoc[leveloffset=+1]
 include::migration_guide_to_4.12.adoc[leveloffset=+1]
 
 include::migration_guide_to_4.13.adoc[leveloffset=+1]
+
+include::migration_guide_to_4.13.2.adoc[leveloffset=+1]

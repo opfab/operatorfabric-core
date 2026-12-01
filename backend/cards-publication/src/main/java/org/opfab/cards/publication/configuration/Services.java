@@ -50,6 +50,7 @@ public class Services {
             ObjectMapper objectMapper,
             @Value("${operatorfabric.cards-publication.checkAuthenticationForCardSending:true}") boolean checkAuthenticationForCardSending,
             @Value("${operatorfabric.cards-publication.checkPerimeterForCardSending:true}") boolean checkPerimeterForCardSending,
+            @Value("${operatorfabric.cards-publication.checkEntityMembershipForCardSending:true}") boolean checkEntityMembershipForCardSending,
             @Value("${operatorfabric.cards-publication.authorizeToSendCardWithInvalidProcessState:false}") boolean authorizeToSendCardWithInvalidProcessState,
             @Value("${operatorfabric.cards-publication.cardSendingLimitCardCount:1000}") int cardSendingLimitCardCount,
             @Value("${operatorfabric.cards-publication.cardSendingLimitPeriod:3600}") int cardSendingLimitPeriod,
@@ -74,7 +75,7 @@ public class Services {
         cardProcessingService = new CardProcessingService(cardDeletionService, cardNotificationService,
                 cardRepository, externalAppService,
                 cardTranslationService, cardValidationService, checkAuthenticationForCardSending,
-                checkPerimeterForCardSending,
+                checkPerimeterForCardSending, checkEntityMembershipForCardSending,
                 authorizeToSendCardWithInvalidProcessState, cardSendingLimitCardCount, cardSendingLimitPeriod,
                 activateCardSendingLimiter);
         cardReadAndAckService = new CardReadAndAckService(cardNotificationService, cardRepository);

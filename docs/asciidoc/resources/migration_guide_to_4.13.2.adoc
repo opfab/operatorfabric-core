@@ -1,0 +1,28 @@
+// Copyright (c) 2026 RTE (http://www.rte-france.com)
+// See AUTHORS.txt
+// This document is subject to the terms of the Creative Commons Attribution 4.0 International license.
+// If a copy of the license was not distributed with this
+// file, You can obtain one at https://creativecommons.org/licenses/by/4.0/.
+// SPDX-License-Identifier: CC-BY-4.0
+
+= Migration Guide from release 4.13.X to release 4.13.2
+
+== New security check for cards sent on behalf of an entity (checkEntityMembershipForCardSending)
+
+A new configuration parameter `operatorfabric.cards-publication.checkEntityMembershipForCardSending` has been added to the cards-publication service, with a default value of `true`.
+
+Previously, when a card was sent via the `/cards` endpoint with `publisherType` set to `ENTITY`, OperatorFabric did not check that the connected account (user or application) was actually a member of the entity used as the card publisher. This allowed any authenticated account to send a card on behalf of any entity.
+
+With `checkEntityMembershipForCardSending` set to `true` (the new default), OperatorFabric now rejects such cards unless the connected account is a member of the entity, the same way it is already done for user cards.
+
+=== Required action
+
+If your deployment relies on an application account sending cards with `publisherType` set to `ENTITY` on behalf of entities the account is not a member of, and the `/cards` endpoint is reserved to trusted applications only, you need to explicitly set:
+
+----
+operatorfabric.cards-publication.checkEntityMembershipForCardSending: false
+----
+
+in the cards-publication service configuration to restore the previous behavior.
+
+If this is not your case, no action is required: the default value enforces the new, more secure behavior.
