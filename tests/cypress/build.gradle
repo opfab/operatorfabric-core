@@ -1,17 +1,22 @@
 apply plugin: 'com.github.node-gradle.node'
 
+// Allows CI to run against "Chrome for Testing" (pinned, non-auto-updating Chrome build) to avoid
+// breakage from system Chrome auto-updates (see https://github.com/cypress-io/cypress/issues/35195).
+// Defaults to 'chrome' (the locally installed browser) when not overridden.
+def cypressBrowser = System.getenv('OPFAB_CYPRESS_BROWSER') ?: 'chrome'
+
 tasks.register('runCypressTests', NpxTask)  {
     description 'runs all the Cypress tests for the project'
     dependsOn 'cypressInstall'
     command = 'cypress'
-    args = ['run', '--config', 'video=false', '--browser', 'chrome', '--headless']
+    args = ['run', '--config', 'video=false', '--browser', cypressBrowser, '--headless']
 }
 
 tasks.register('runSomeCypressTests', NpxTask)  {
     description 'runs some Cypress tests for the project'
     dependsOn 'cypressInstall'
     command = 'cypress'
-    args = ['run','-scypress/integration/' + project.properties["specFiles"] + '.spec.js', '--config', 'video=false', '--browser', 'chrome', '--headless' ]
+    args = ['run','-scypress/integration/' + project.properties["specFiles"] + '.spec.js', '--config', 'video=false', '--browser', cypressBrowser, '--headless' ]
 }
 tasks.register('cypressInstall', NpxTask) {
     dependsOn 'npmInstall'
