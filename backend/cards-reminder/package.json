@@ -45,7 +45,7 @@
         "globals": "17.15.0",
         "jest": "30.5.2",
         "nodemon": "3.1.14",
-        "prettier": "3.9.10",
+        "prettier": "3.10.2",
         "rimraf": "6.1.4",
         "sinon": "22.1.0",
         "ts-jest": "29.4.15",
