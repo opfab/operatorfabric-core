@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2018-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -300,6 +300,8 @@ class GivenAdminUserBusinessconfigControllerShould {
 
             @BeforeEach
             void setupEach() throws Exception {
+                // A new Spring context for the nested class resets the base path (set in ProcessesService.init)
+                PathUtils.setApplicationBasePath("/");
                 // This will also delete the businessconfig-storage root folder, but in this
                 // case it's needed as
                 // the following copy would fail if the folder already existed.
