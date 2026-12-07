@@ -28,17 +28,23 @@ public class CardDeletionService {
     private CardPermissionControlService cardPermissionControlService;
 
     boolean checkAuthenticationForCardSending;
+    boolean checkPerimeterForCardSending;
+    boolean checkEntityMembershipForCardSending;
 
     public CardDeletionService(
             CardNotificationService cardNotificationService,
             CardRepository cardRepository,
             ExternalAppService externalAppService,
-            boolean checkAuthenticationForCardSending) {
+            boolean checkAuthenticationForCardSending,
+            boolean checkPerimeterForCardSending,
+            boolean checkEntityMembershipForCardSending) {
         this.cardNotificationService = cardNotificationService;
         this.cardRepository = cardRepository;
         this.externalAppService = externalAppService;
         this.cardPermissionControlService = new CardPermissionControlService();
         this.checkAuthenticationForCardSending = checkAuthenticationForCardSending;
+        this.checkPerimeterForCardSending = checkPerimeterForCardSending;
+        this.checkEntityMembershipForCardSending = checkEntityMembershipForCardSending;
     }
 
     public void deleteCardInRepository(String id, Instant deletionDate, Optional<Jwt> jwt) {
@@ -60,7 +66,8 @@ public class CardDeletionService {
             return Optional.empty();
         if (user.isPresent()) { // if user is not present it means we have checkAuthenticationForCardSending =
                                 // false
-            if (cardPermissionControlService.isUserAllowedToDeleteThisCard(cardToDelete, user.get())) {
+            if (cardPermissionControlService.isUserAllowedToDeleteThisCard(cardToDelete, user.get(),
+                    checkPerimeterForCardSending, checkEntityMembershipForCardSending)) {
                 return deleteCard(cardToDelete, Instant.now(), jwt);
             } else {
                 throw new ApiErrorException(

@@ -60,14 +60,26 @@ public class CardPermissionControlService {
         return card.publisherType == PublisherTypeEnum.USER && card.publisher.equals(user.getUserData().getLogin());
     }
 
-    /*
-     * 1st check : user has ADMIN permission
-     * 2nd check : card publisher/representative matches the user login (for EXTERNAL publisher/representative type)
-     */
-    boolean isUserAllowedToDeleteThisCard(Card card, CurrentUserWithPerimeters user) {
-        boolean isAdmin = hasCurrentUserAnyPermission(user, PermissionEnum.ADMIN);
-        String login = user.getUserData().getLogin();
-        return isAdmin || isCardPublisherAllowedForUser(card, login);
+    boolean isUserAllowedToDeleteThisCard(Card card, CurrentUserWithPerimeters user,
+            boolean checkPerimeterForCardSending, boolean checkEntityMembershipForCardSending) {
+        if (hasCurrentUserAnyPermission(user, PermissionEnum.ADMIN)) return true;
+        if (isCurrentUserReadOnly(user)) return false;
+        if (card.publisherType != PublisherTypeEnum.ENTITY) { 
+            if (card.representative != null) {
+                    return card.representative.equalsIgnoreCase(user.getUserData().getLogin());
+            } else  {
+                return card.publisher.equalsIgnoreCase(user.getUserData().getLogin());
+            }
+        }
+        else {
+            if (checkEntityMembershipForCardSending && !user.getUserData().getEntities().contains(card.publisher)) {
+                return false;
+            }
+            if (checkPerimeterForCardSending) {
+                return checkUserPerimeterForCard(user.getComputedPerimeters(), card);
+            }
+            return true;
+        }
     }
 
     /*
