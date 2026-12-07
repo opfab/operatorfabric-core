@@ -123,7 +123,7 @@ class CardDeletionServiceShould {
         cardProcessingService.processUserCard(childCard, currentUserWithPerimeters, token);
         Assertions.assertThat(cardRepositoryMock.count()).isEqualTo(2);
 
-        cardDeletionService.deleteCardByIdWithUser(card.id, Optional.empty(), token);
+        cardDeletionService.deleteCardById(card.id, Optional.empty(), token);
 
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
     }
@@ -136,7 +136,7 @@ class CardDeletionServiceShould {
 
         Card firstCard = cards.get(0);
         String id = firstCard.id;
-        cardDeletionService.deleteCardByIdWithUser(id, Optional.empty(), token);
+        cardDeletionService.deleteCardById(id, Optional.empty(), token);
 
         // one card should be deleted(the first one)
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 4)).isTrue();
@@ -159,7 +159,7 @@ class CardDeletionServiceShould {
                 .andExpect(method(HttpMethod.DELETE))
                 .andRespond(withStatus(HttpStatus.ACCEPTED));
         cardProcessingService.processCardFromExternalApplication(card);
-        cardDeletionService.deleteCardByIdWithUser(card.id, Optional.empty(), token);
+        cardDeletionService.deleteCardById(card.id, Optional.empty(), token);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 0)).isTrue();
         mockServer.verify();
     }
@@ -168,7 +168,7 @@ class CardDeletionServiceShould {
     void GIVEN_existing_cards_WHEN_try_to_delete_card_with_none_existing_id_THEN_no_card_is_delete() {
         List<Card> cards = TestHelpers.generateFiveCards();
         cards.forEach(card -> cardProcessingService.processCardFromExternalApplication(card));
-        cardDeletionService.deleteCardByIdWithUser("dummyID", Optional.empty(), token);
+        cardDeletionService.deleteCardById("dummyID", Optional.empty(), token);
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 5)).isTrue();
     }
 
@@ -211,7 +211,7 @@ class CardDeletionServiceShould {
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         String cardId = card.id;
         Assertions.assertThatThrownBy(
-                () -> cardDeletionService.deleteCardByIdWithUser(cardId, optionalWrongUser, token))
+                () -> cardDeletionService.deleteCardById(cardId, optionalWrongUser, token))
                 .isInstanceOf(ApiErrorException.class).hasMessage(
                         "Card publisher is set to dummyUser and account login is wrongUser, the card cannot be deleted");
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
@@ -237,7 +237,7 @@ class CardDeletionServiceShould {
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         String cardId = card.id;
         Assertions.assertThatThrownBy(
-                () -> cardDeletionService.deleteCardByIdWithUser(cardId, optionalWrongUser, token))
+                () -> cardDeletionService.deleteCardById(cardId, optionalWrongUser, token))
                 .isInstanceOf(ApiErrorException.class).hasMessage(
                         "Card representative is set to dummyUser and account login is wrongUser, the card cannot be deleted");
         Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();

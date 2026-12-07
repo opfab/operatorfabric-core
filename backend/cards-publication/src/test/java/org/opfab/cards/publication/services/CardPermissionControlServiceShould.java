@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2022-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -155,19 +155,19 @@ class CardPermissionControlServiceShould {
         cardFromAnEntity5.process = "PROCESS_CARD_USER";
         cardFromAnEntity5.state = "STATE3";
 
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardExternal1, currentUserWithPerimeters))
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardExternal1, currentUserWithPerimeters))
                 .isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardExternal2, currentUserWithPerimeters))
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardExternal2, currentUserWithPerimeters))
                 .isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity1,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity1,
                 currentUserWithPerimeters)).isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity2,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity2,
                 currentUserWithPerimeters)).isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity3,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity3,
                 currentUserWithPerimeters)).isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity4,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity4,
                 currentUserWithPerimeters)).isTrue();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity5,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity5,
                 currentUserWithPerimeters)).isTrue();
     }
 }

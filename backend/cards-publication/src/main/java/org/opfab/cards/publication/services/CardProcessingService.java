@@ -283,7 +283,7 @@ public class CardProcessingService {
     }
 
     private void deleteCards(List<Card> cardPublicationData, Instant deletionDate, Optional<Jwt> jwt) {
-        cardPublicationData.forEach(x -> cardDeletionService.deleteCardById(x.id, deletionDate, jwt));
+        cardPublicationData.forEach(x -> cardDeletionService.deleteCardInRepository(x.id, deletionDate, jwt));
     }
 
     private String buildPublisherErrorMessage(Card card, String login) {
