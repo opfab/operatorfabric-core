@@ -106,7 +106,7 @@ class CardProcessServiceShould {
         CardValidationService cardValidationService = new CardValidationService(cardRepositoryMock,
                 processRepositoryMock);
         CardDeletionService cardDeletionService = new CardDeletionService(cardNotificationService,
-                cardRepositoryMock, externalAppService, true);
+                cardRepositoryMock, externalAppService, true, true, true);
         cardProcessingService = new CardProcessingService(cardDeletionService,
                 cardNotificationService,
                 cardRepositoryMock, externalAppService,
@@ -125,7 +125,7 @@ class CardProcessServiceShould {
         CardValidationService cardValidationService = new CardValidationService(cardRepositoryMock,
                 processRepositoryMock);
         CardDeletionService cardDeletionService = new CardDeletionService(cardNotificationService,
-                cardRepositoryMock, externalAppService, true);
+                cardRepositoryMock, externalAppService, true, true, checkEntityMembershipForCardSending);
         return new CardProcessingService(cardDeletionService,
                 cardNotificationService,
                 cardRepositoryMock, externalAppService,
