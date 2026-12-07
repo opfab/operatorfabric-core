@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2022-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -61,12 +61,22 @@ public class CardPermissionControlService {
     }
 
     /*
+     * 1st check : user has ADMIN permission
+     * 2nd check : card publisher/representative matches the user login (for EXTERNAL publisher/representative type)
+     */
+    boolean isUserAllowedToDeleteThisCard(Card card, CurrentUserWithPerimeters user) {
+        boolean isAdmin = hasCurrentUserAnyPermission(user, PermissionEnum.ADMIN);
+        String login = user.getUserData().getLogin();
+        return isAdmin || isCardPublisherAllowedForUser(card, login);
+    }
+
+    /*
      * 1st check : not a READONLY user
      * 2nd check : card.publisherType == ENTITY
      * 3rd check : the card has been sent by an entity of the user connected
      * 4th check : the user has the Write access to the process/state of the card
      */
-    boolean isUserAllowedToDeleteThisCard(Card card, CurrentUserWithPerimeters user) {
+    boolean isUserAllowedToDeleteThisUserCard(Card card, CurrentUserWithPerimeters user) {
         return !isCurrentUserReadOnly(user)
                 && card.publisherType == org.opfab.cards.publication.model.PublisherTypeEnum.ENTITY
                 && user.getUserData().getEntities().contains(card.publisher)
