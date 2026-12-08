@@ -121,6 +121,7 @@ public class CardProcessingService {
             processOneCard(card, user, jwt, dataFieldIncluded);
         } else {
             // set empty user otherwise it will be processed as a usercard
+            //  and it will check entity membership
             processOneCard(card, Optional.empty(), jwt, dataFieldIncluded);
         }
     }
