@@ -25,14 +25,14 @@
 
 <ng-template #chooseEntitiesForResponsePopup let-modal>
     <div class="modal-header">
-        <div translate>response.entitiesChoice</div>
+        <div [translate]="'response.entitiesChoice'">response.entitiesChoice</div>
         <div class="opfab-close-modal-icon" aria-label="Close" (click)="modal.dismiss('Cross click')">
             <span aria-hidden="true">&times;</span>
         </div>
     </div>
     <div class="modal-body text-center">
         <br />
-        <p translate>response.chooseEntitiesForResponse</p>
+        <p [translate]="'response.chooseEntitiesForResponse'">response.chooseEntitiesForResponse</p>
         <br />
         <form [formGroup]="selectEntitiesForm" class="opfab-form-lighter">
             <div>
@@ -52,7 +52,7 @@
             type="button"
             class="opfab-btn-cancel"
             (click)="cancelEntitiesChoice()"
-            translate>
+            [translate]="'button.cancel'">
             button.cancel
         </button>
         <button
@@ -61,7 +61,7 @@
             class="opfab-btn"
             [disabled]="!isEntityFormFilled"
             (click)="submitEntitiesChoice()"
-            translate>
+            [translate]="'button.ok'">
             button.ok
         </button>
     </div>

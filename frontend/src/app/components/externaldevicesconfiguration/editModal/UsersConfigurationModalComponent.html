@@ -9,9 +9,9 @@
 <div class="modal-content entity-modal">
     <div class="modal-header">
         @if (row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.edit</span>
+        <span class="modal-title" [translate]="'externalDevicesConfiguration.input.edit'">externalDevicesConfiguration.input.edit</span>
         } @if (!row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.add</span>
+        <span class="modal-title" [translate]="'externalDevicesConfiguration.input.add'">externalDevicesConfiguration.input.add</span>
         }
         <div
             id="opfab-admin-edit-btn-close"
@@ -24,7 +24,7 @@
     <div class="modal-body">
         @if (!row && usersDropdownList.length === 0 && !isLoading()) {
         <div>
-            <span style="text-align: center; font-size: 20px; padding-top: 100px" translate
+            <span style="text-align: center; font-size: 20px; padding-top: 100px" [translate]="'externalDevicesConfiguration.input.allUsersConfigured'"
                 >externalDevicesConfiguration.input.allUsersConfigured</span
             >
         </div>
@@ -39,7 +39,7 @@
                         <div class="col">
                             @if (row) {
                             <div class="opfab-input" style="margin-bottom: 15px">
-                                <label for="opfab-userLogin" translate
+                                <label for="opfab-userLogin" [translate]="'externalDevicesConfiguration.users.userLogin'"
                                     >externalDevicesConfiguration.users.userLogin</label
                                 >
                                 <input type="text" disabled value="{{ row.userLogin }}" />
@@ -80,7 +80,7 @@
                         (click)="dismissModal('Cancel click')"
                         class="opfab-btn-cancel"
                         data-dismiss="modal"
-                        translate>
+                        [translate]="'admin.input.close'">
                         admin.input.close
                     </button>
                     @if (!row) {
@@ -89,7 +89,7 @@
                         [disabled]="!userdeviceForm.valid"
                         (click)="update()"
                         class="opfab-btn"
-                        translate>
+                        [translate]="'externalDevicesConfiguration.input.add'">
                         externalDevicesConfiguration.input.add
                     </button>
                     } @if (row) {
@@ -98,7 +98,7 @@
                         [disabled]="!userdeviceForm.valid"
                         (click)="update()"
                         class="opfab-btn"
-                        translate>
+                        [translate]="'admin.input.save'">
                         admin.input.save
                     </button>
                     }

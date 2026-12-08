@@ -25,9 +25,9 @@
                     [class.active]="'feed' === currentMenuId"
                     (click)="goToCoreMenu('feed')"
                     (keydown.enter)="goToCoreMenu('feed')"
-                    translate
+                    [translate]="'menu.feed'"
                     tabindex="0"
-                    >{{ 'menu.feed' }}</a
+                    ></a
                 >
             </li>
         </ul>
@@ -115,12 +115,12 @@
                     <div class="opfab-menu-icon-newcard"></div>
                 </a>
                 <div class="opfab-tooltip-content bottom" style="margin-top: 0px; min-width: unset">
-                    <span translate>menu.newcardTooltip</span>
+                    <span [translate]="'menu.newcardTooltip'"></span>
                 </div>
             </li>
             }
             <ng-template #calendartooltip>
-                <span translate>menu.calendarTooltip</span>
+                <span [translate]="'menu.calendarTooltip'"></span>
             </ng-template>
             @if (navbarMenuView.getNavbarMenu().isCalendarIconVisible) {
             <li class="opfab-tooltip" id="opfab-calendar-menu">
@@ -128,7 +128,7 @@
                     <div class="opfab-menu-icon-calendar"></div>
                 </a>
                 <div class="opfab-tooltip-content bottom" style="margin-top: 0px; min-width: unset">
-                    <span translate>menu.calendarTooltip</span>
+                    <span [translate]="'menu.calendarTooltip'"></span>
                 </div>
             </li>
             }
@@ -176,7 +176,7 @@
 
 <ng-template #userCard let-modal>
     <div class="modal-header">
-        <div translate>userCard.title</div>
+        <div [translate]="'userCard.title'"></div>
         <div
             id="opfab-usercard-close"
             class="opfab-close-modal-icon"
@@ -195,7 +195,7 @@
 <ng-template #about let-modal>
     <div id="opfab-about-dialog">
         <div class="modal-header" id="opfab-about-dialog-header">
-            <div class="opfab-about-title" translate>about.title</div>
+            <div class="opfab-about-title" [translate]="'about.title'"></div>
             <div
                 id="opfab-about-close"
                 class="opfab-close-modal-icon"
@@ -224,7 +224,7 @@
                     class="opfab-btn"
                     aria-label="Close"
                     (click)="modal.dismiss('Ok')">
-                    <span translate>button.ok</span>
+                    <span [translate]="'button.ok'"></span>
                 </button>
             </div>
         </div>

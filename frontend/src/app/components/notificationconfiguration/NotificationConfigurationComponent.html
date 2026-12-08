@@ -6,7 +6,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0                                      -->
 <!-- This file is part of the OperatorFabric project.                      -->
 
-<div class="opfab-notificationconfiguration-title" translate>notificationConfiguration.title</div>
+<div class="opfab-notificationconfiguration-title" [translate]="'notificationConfiguration.title'">notificationConfiguration.title</div>
 
 @if (notificationConfigurationPage.isThereProcessStatesToDisplay) {
 <div #opfabNotificationConfigurationScreen>
@@ -48,7 +48,7 @@
             class="opfab-btn"
             (click)="notificationConfigurationView.clickOnSaveButton()"
             style="text-align: center; min-width: 243px"
-            translate>
+            [translate]="'shared.confirmSettings'">
             shared.confirmSettings
         </button>
     </div>
@@ -58,7 +58,7 @@
 <div
     id="opfab-notificationconfiguration-no-process-state-available"
     style="text-align: center; font-size: 20px; padding-top: 100px"
-    translate>
+    [translate]="'shared.noProcessStateAvailable'">
     shared.noProcessStateAvailable
 </div>
 

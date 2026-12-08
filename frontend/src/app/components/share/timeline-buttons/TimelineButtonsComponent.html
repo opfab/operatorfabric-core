@@ -9,7 +9,7 @@
 <div class="opfab-menu-timeline">
     @if (hideTimeLine || displayBusinessPeriodAndArrows) {
     <div class="opfab-business-period">
-        <span translate>timeline.businessPeriod</span> : {{ startDateForBusinessPeriodDisplay }} @if (currentDomainId
+        <span [translate]="'timeline.businessPeriod'"></span> : {{ startDateForBusinessPeriodDisplay }} @if (currentDomainId
         !=='D') {
         <span> &#45;&#45; {{ endDateForBusinessPeriodDisplay }} </span>
         }
@@ -27,8 +27,7 @@
                     id="opfab-timeline-link-period-{{ button.domainId }}"
                     [ngClass]="button.selected ? 'link-selected' : 'link-unselect'"
                     (click)="userClickOnDomainButton(button)"
-                    translate>
-                    {{ button.buttonTitle }}
+                    [translate]="button.buttonTitle">
                 </a>
             </li>
             } @if (hideTimeLine || displayBusinessPeriodAndArrows) {
@@ -43,7 +42,7 @@
                     <em id="opfab-timeline-unlock" class="fas fa-lock" (click)="unlockTimeline()"></em>
                     <!-- z-index is to be set superior to navabr z-index otherwise the tooltip is partially hidden-->
                     <div class="opfab-tooltip-content left" style="z-index: 1001">
-                        <span translate>timeline.lockTooltip</span>
+                        <span [translate]="'timeline.lockTooltip'"></span>
                     </div>
                 </span>
                 } @if (!isTimelineLocked()) {
@@ -51,7 +50,7 @@
                     <em id="opfab-timeline-lock" class="fas fa-lock-open" (click)="lockTimeline()"></em>
                     <!-- z-index is to be set superior to navabr z-index otherwise the tooltip is partially hidden-->
                     <div class="opfab-tooltip-content left" style="z-index: 1001">
-                        <span translate>timeline.unlockTooltip</span>
+                        <span [translate]="'timeline.unlockTooltip'"></span>
                     </div>
                 </span>
                 }

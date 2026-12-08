@@ -10,7 +10,7 @@
 <div id="opfab-tabs">
     <ul class="opfab-nav">
         <li>
-            <a class="opfab-nav-link" data-toggle="tab" routerLink="/admin/users" routerLinkActive="active" translate>
+            <a class="opfab-nav-link" data-toggle="tab" routerLink="/admin/users" routerLinkActive="active" [translate]="'admin.tabs.users'">
                 admin.tabs.users
             </a>
         </li>
@@ -20,7 +20,7 @@
                 data-toggle="tab"
                 routerLink="/admin/entities"
                 routerLinkActive="active"
-                translate>
+                [translate]="'admin.tabs.entities'">
                 admin.tabs.entities
             </a>
         </li>
@@ -31,7 +31,7 @@
                 routerLink="/admin/groups"
                 routerLinkActive="active"
                 id="opfab-admin-groups-tab"
-                translate>
+                [translate]="'admin.tabs.groups'">
                 admin.tabs.groups
             </a>
         </li>
@@ -42,7 +42,7 @@
                 routerLink="/admin/perimeters"
                 routerLinkActive="active"
                 id="opfab-admin-perimeters-tab"
-                translate>
+                [translate]="'admin.tabs.perimeters'">
                 admin.tabs.perimeters
             </a>
         </li>
@@ -53,7 +53,7 @@
                 routerLink="/admin/processes"
                 routerLinkActive="active"
                 id="opfab-admin-processes-tab"
-                translate>
+                [translate]="'admin.tabs.processes'">
                 admin.tabs.processes
             </a>
         </li>
@@ -64,7 +64,7 @@
                 routerLink="/admin/businessData"
                 routerLinkActive="active"
                 id="opfab-admin-businessData-tab"
-                translate>
+                [translate]="'admin.tabs.businessData'">
                 admin.tabs.businessData
             </a>
         </li>
@@ -75,7 +75,7 @@
                 routerLink="/admin/supervisedEntities"
                 routerLinkActive="active"
                 id="opfab-admin-supervisedEntities-tab"
-                translate>
+                [translate]="'admin.tabs.supervisedEntities'">
                 admin.tabs.supervisedEntities
             </a>
         </li>

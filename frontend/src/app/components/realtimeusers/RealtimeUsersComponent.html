@@ -6,14 +6,14 @@
 <!-- SPDX-License-Identifier: MPL-2.0                                      -->
 <!-- This file is part of the OperatorFabric project.                      -->
 
-<div class="opfab-realtimeusers-title" translate>menu.realtimeusers</div>
+<div class="opfab-realtimeusers-title" [translate]="'menu.realtimeusers'">menu.realtimeusers</div>
 
 <form [formGroup]="realTimeScreensForm">
     @if (!isPageLoaded) {
     <of-spinner></of-spinner>
     } @if (isPageLoaded && !realtimePage) {
     <div>
-        <div id="opfab-realtimeusers-no-screen-configuration" translate>shared.featureNotConfigured</div>
+        <div id="opfab-realtimeusers-no-screen-configuration" [translate]="'shared.featureNotConfigured'">shared.featureNotConfigured</div>
     </div>
     } @if (isPageLoaded && realtimePage) {
     <div class="opfab-realtimeusers-header">

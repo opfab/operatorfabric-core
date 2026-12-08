@@ -28,11 +28,11 @@
                 <option [value]="option" [attr.selected]="option === pageSize ? true : null">{{ option }}</option>
                 }
             </select>
-            <label for="opfab-page-size-select" translate>&nbsp;shared.pageSize</label>
+            <label for="opfab-page-size-select">&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label>
         </div>
 
         <div style="white-space: nowrap; margin-top: 17px" id="opfab-logging-results-number">
-            <span translate> shared.resultsNumber </span> : {{ totalElements }}
+            <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{ totalElements }}
         </div>
         <div style="width: 40%; margin-top: 5px">
             @if (totalPages > 1) {
@@ -53,7 +53,7 @@
                 (click)="exportToExcel()"
                 fileName="loggingResults">
                 <span class="opfab-icon-export-data"></span>
-                <span style="font-weight: bold" translate>shared.exportToExcel</span>
+                <span style="font-weight: bold" [translate]="'shared.exportToExcel'">shared.exportToExcel</span>
             </div>
         </div>
     </div>

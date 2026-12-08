@@ -51,7 +51,7 @@
                 </div>
                 } @if (!!lightCards && totalNumberOfLightsCards > lightCards.length) {
                 <div style="text-align: right; font-weight: bold; margin-top: 0px; margin-right: 10px">
-                    ... {{ totalNumberOfLightsCards - lightCards.length }} <span translate> feed.moreCards </span>
+                    ... {{ totalNumberOfLightsCards - lightCards.length }} <span [translate]="'feed.moreCards'"> feed.moreCards </span>
                 </div>
                 }
             </div>
@@ -59,7 +59,7 @@
             @if (!hideAckAllCardsFeature && !!lightCards && lightCards.length) {
             <div class="opfab-ack-all-cards">
                 <a id="opfab-feed-ack-all-link" (click)="clickOnAckAll()"
-                    ><span translate> feed.acknowledgeAllCards.label </span></a
+                    ><span [translate]="'feed.acknowledgeAllCards.label'"> feed.acknowledgeAllCards.label </span></a
                 >
             </div>
             }

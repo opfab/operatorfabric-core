@@ -10,28 +10,28 @@
 <div class="opfab-right-menu-item">
     <a id="opfab-card-create-copy" class="opfab-right-menu-link" (click)="createCopy()">
         <div class="opfab-menu-icon opfab-icon-copy"></div>
-        <div translate>{{ 'button.createCopy' }}</div>
+        <div [translate]="'button.createCopy'">{{ 'button.createCopy' }}</div>
     </a>
 </div>
 } @if (showEditButton) {
 <div class="opfab-right-menu-item">
     <a id="opfab-card-edit" class="opfab-right-menu-link" (click)="editCard()">
         <div class="opfab-menu-icon opfab-icon-edit"></div>
-        <div translate>{{ 'button.edit' }}</div>
+        <div [translate]="'button.edit'">{{ 'button.edit' }}</div>
     </a>
 </div>
 } @if (showDeleteButton) {
 <div class="opfab-right-menu-item">
     <a id="opfab-card-delete" class="opfab-right-menu-link" (click)="openDeleteConfirmationModal()">
         <div class="opfab-menu-icon opfab-icon-trash"></div>
-        <div translate>{{ 'button.delete' }}</div>
+        <div [translate]="'button.delete'">{{ 'button.delete' }}</div>
     </a>
 </div>
 }
 
 <ng-template #userCardEdition let-modal>
     <div class="modal-header">
-        <div translate>userCard.editTitle</div>
+        <div [translate]="'userCard.editTitle'">userCard.editTitle</div>
         <div
             id="opfab-usercard-close"
             class="opfab-close-modal-icon"
@@ -49,7 +49,7 @@
 
 <ng-template #userCardCreateCopy let-modal>
     <div class="modal-header">
-        <div translate>userCard.title</div>
+        <div [translate]="'userCard.title'">userCard.title</div>
         <div
             id="opfab-usercard-close"
             class="opfab-close-modal-icon"

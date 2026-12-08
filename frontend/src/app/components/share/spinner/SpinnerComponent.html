@@ -11,7 +11,7 @@
     <div id="opfab-loading-spinner" class="opfab-loading-spinner">
         <em class="fas fa-spinner fa-spin opfab-slow-spinner"></em>
     </div>
-    <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" translate>
+    <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" [translate]="loadingText">
         {{ loadingText }}
     </div>
 </div>
@@ -23,7 +23,7 @@
             <div id="opfab-loading-spinner" class="opfab-loading-spinner">
                 <em class="fas fa-spinner fa-spin opfab-slow-spinner"></em>
             </div>
-            <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" translate>
+            <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" [translate]="loadingText">
                 {{ loadingText }}
             </div>
         </div>
