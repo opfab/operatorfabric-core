@@ -1047,5 +1047,20 @@ class CardProcessServiceShould {
 
             Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
         }
+
+        @Test
+        void GIVEN_checkEntityMembershipForCardSending_false_WHEN_sending_entity_card_with_representative_and_account_not_member_of_entity_THEN_card_is_accepted() {
+            cardProcessingService = buildCardProcessingServiceWithCheckEntityMembership(false);
+
+            Card card = TestHelpers.generateOneCard("entityNotMemberOfAccount");
+            card.publisherType = PublisherTypeEnum.ENTITY;
+            card.representative = "entityNotMemberOfAccount";
+            card.representativeType = PublisherTypeEnum.ENTITY;
+
+            cardProcessingService.processCardFromExternalApplication(card, Optional.of(currentUserWithPerimeters),
+                    token, false);
+
+            Assertions.assertThat(TestHelpers.checkCardCount(cardRepositoryMock, 1)).isTrue();
+        }
     }
 }

@@ -10,6 +10,8 @@ spring:
 #
 operatorfabric:
   cards-publication:
+    # Set to false for karate test with  card representative
+    checkEntityMembershipForCardSending: false
     purge:
       activate: true
       purgeTime: "03:00"
