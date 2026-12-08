@@ -10,7 +10,9 @@
 <div id="opfab-reload-msg" class="opfab-info-message opfab-alert-error">
     <span>
         <span [translate]="'reloadRequired.message'">reloadRequired.message</span>
-        <a (click)="reload()"><span class="opfab-reload-link" [translate]="'reloadRequired.linkText'">reloadRequired.linkText</span></a>
+        <a (click)="reload()"
+            ><span class="opfab-reload-link" [translate]="'reloadRequired.linkText'">reloadRequired.linkText</span></a
+        >
     </span>
     <div id="opfab-reload-close" class="opfab-alert-close" aria-label="Close" (click)="hide()">
         <span aria-hidden="true">&times;</span>

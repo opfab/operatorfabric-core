@@ -51,7 +51,8 @@
                 </div>
                 } @if (!!lightCards && totalNumberOfLightsCards > lightCards.length) {
                 <div style="text-align: right; font-weight: bold; margin-top: 0px; margin-right: 10px">
-                    ... {{ totalNumberOfLightsCards - lightCards.length }} <span [translate]="'feed.moreCards'"> feed.moreCards </span>
+                    ... {{ totalNumberOfLightsCards - lightCards.length }}
+                    <span [translate]="'feed.moreCards'"> feed.moreCards </span>
                 </div>
                 }
             </div>

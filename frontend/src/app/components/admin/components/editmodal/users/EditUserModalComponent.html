@@ -48,7 +48,9 @@
                     }
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-firstName" [translate]="'admin.input.user.firstName'">admin.input.user.firstName</label>
+                        <label for="opfab-firstName" [translate]="'admin.input.user.firstName'"
+                            >admin.input.user.firstName</label
+                        >
                         <input formControlName="firstName" name="firstName" id="opfab-firstName" type="text" />
                     </div>
 
@@ -61,7 +63,9 @@
                     }
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-lastName" [translate]="'admin.input.user.lastName'">admin.input.user.lastName</label>
+                        <label for="opfab-lastName" [translate]="'admin.input.user.lastName'"
+                            >admin.input.user.lastName</label
+                        >
                         <input formControlName="lastName" name="lastName" id="opfab-lastName" type="text" />
                     </div>
 
@@ -96,7 +100,9 @@
                     </div>
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-comment" [translate]="'admin.input.user.comment'">admin.input.user.comment</label>
+                        <label for="opfab-comment" [translate]="'admin.input.user.comment'"
+                            >admin.input.user.comment</label
+                        >
                         <input formControlName="comment" name="comment" id="opfab-comment" type="text" />
                     </div>
                     <div class="opfab-settings-item">
@@ -107,7 +113,9 @@
                         @if (email.invalid) {
                         <div class="opfab-input-invalid" style="margin-top: 0px">
                             @if (email.errors.email) {
-                            <div [translate]="'settings.input.errors.invalidEmail'">settings.input.errors.invalidEmail</div>
+                            <div [translate]="'settings.input.errors.invalidEmail'">
+                                settings.input.errors.invalidEmail
+                            </div>
                             }
                         </div>
                         }

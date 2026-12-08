@@ -9,9 +9,13 @@
 <div class="modal-content entity-modal">
     <div class="modal-header">
         @if (row) {
-        <span class="modal-title" [translate]="'externalDevicesConfiguration.input.editDevice'">externalDevicesConfiguration.input.editDevice</span>
+        <span class="modal-title" [translate]="'externalDevicesConfiguration.input.editDevice'"
+            >externalDevicesConfiguration.input.editDevice</span
+        >
         } @if (!row) {
-        <span class="modal-title" [translate]="'externalDevicesConfiguration.input.addDevice'">externalDevicesConfiguration.input.addDevice</span>
+        <span class="modal-title" [translate]="'externalDevicesConfiguration.input.addDevice'"
+            >externalDevicesConfiguration.input.addDevice</span
+        >
         }
         <div
             id="opfab-admin-edit-btn-close"
@@ -32,12 +36,16 @@
                         <div class="col">
                             @if (row) {
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-deviceId" [translate]="'externalDevicesConfiguration.deviceId'">externalDevicesConfiguration.deviceId</label>
+                                <label for="opfab-deviceId" [translate]="'externalDevicesConfiguration.deviceId'"
+                                    >externalDevicesConfiguration.deviceId</label
+                                >
                                 <input type="text" disabled value="{{ row.id }}" />
                             </div>
                             } @if (!row) {
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-deviceId" [translate]="'externalDevicesConfiguration.deviceId'">externalDevicesConfiguration.deviceId</label>
+                                <label for="opfab-deviceId" [translate]="'externalDevicesConfiguration.deviceId'"
+                                    >externalDevicesConfiguration.deviceId</label
+                                >
                                 <input formControlName="id" name="id" id="opfab-deviceId" type="text" />
                             </div>
                             } @if (id.invalid) {
@@ -51,24 +59,32 @@
                             }
 
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-host" [translate]="'externalDevicesConfiguration.host'">externalDevicesConfiguration.host</label>
+                                <label for="opfab-host" [translate]="'externalDevicesConfiguration.host'"
+                                    >externalDevicesConfiguration.host</label
+                                >
                                 <input formControlName="host" name="host" id="opfab-host" type="text" />
                             </div>
                             @if (host.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (host.errors.required) {
-                                <div [translate]="'externalDevicesConfiguration.input.host.required'">externalDevicesConfiguration.input.host.required</div>
+                                <div [translate]="'externalDevicesConfiguration.input.host.required'">
+                                    externalDevicesConfiguration.input.host.required
+                                </div>
                                 }
                             </div>
                             }
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-port" [translate]="'externalDevicesConfiguration.port'">externalDevicesConfiguration.port</label>
+                                <label for="opfab-port" [translate]="'externalDevicesConfiguration.port'"
+                                    >externalDevicesConfiguration.port</label
+                                >
                                 <input formControlName="port" name="port" id="opfab-port" type="number" />
                             </div>
                             @if (port.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (port.errors.required) {
-                                <div [translate]="'externalDevicesConfiguration.input.port.required'">externalDevicesConfiguration.input.port.required</div>
+                                <div [translate]="'externalDevicesConfiguration.input.port.required'">
+                                    externalDevicesConfiguration.input.port.required
+                                </div>
                                 }
                             </div>
                             } @if (signalMappingMultiSelectOptions.length > 0) {
@@ -86,7 +102,9 @@
 
                             <div class="opfab-edit-row">
                                 <label for="opfab-enabled" class="opfab-checkbox">
-                                    <span class="" [translate]="'externalDevicesConfiguration.devices.isEnabled'">externalDevicesConfiguration.devices.isEnabled</span>
+                                    <span class="" [translate]="'externalDevicesConfiguration.devices.isEnabled'"
+                                        >externalDevicesConfiguration.devices.isEnabled</span
+                                    >
                                     @if (row) {
                                     <input
                                         name="enabled"

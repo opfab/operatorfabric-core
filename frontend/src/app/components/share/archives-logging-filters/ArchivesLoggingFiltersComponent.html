@@ -163,7 +163,10 @@
 
     <div style="width: 260px">
         <div class="opfab-date-range-input opfab-input" [formGroup]="this.parentForm">
-            <label class="opfab-date-range-label" for="opfab-publish-date-range" [translate]="'shared.filters.publishDateRange'"
+            <label
+                class="opfab-date-range-label"
+                for="opfab-publish-date-range"
+                [translate]="'shared.filters.publishDateRange'"
                 >shared.filters.publishDateRange</label
             >
             <input
@@ -180,7 +183,10 @@
         </div>
         @if (!isLoggingScreen) {
         <div class="opfab-date-range-input opfab-input" [formGroup]="this.parentForm">
-            <label class="opfab-date-range-label" for="opfab-active-date-range" [translate]="'shared.filters.activeDateRange'"
+            <label
+                class="opfab-date-range-label"
+                for="opfab-active-date-range"
+                [translate]="'shared.filters.activeDateRange'"
                 >shared.filters.activeDateRange</label
             >
             <input
@@ -204,9 +210,7 @@
         <div style="flex-wrap: wrap; max-width: 260px">
             @if ( hasCurrentUserRightsToViewAllArchivedCards ||
             hasCurrentUserRightsToViewAllArchivedCardsInHisPerimeters ) {
-            <label
-                id="opfab-archives-logging-see-only-cards-i-am-recipient-of-checkbox"
-                class="opfab-checkbox">
+            <label id="opfab-archives-logging-see-only-cards-i-am-recipient-of-checkbox" class="opfab-checkbox">
                 <span [translate]="'shared.adminMode'">shared.adminMode</span>
                 <input type="checkbox" (click)="toggleAdminMode()" [checked]="!isAdminModeChecked" />
                 <span class="opfab-checkbox-checkmark"></span>
@@ -214,10 +218,18 @@
             }
         </div>
         <div style="gap: 20px">
-            <button id="opfab-archives-logging-btn-search" class="opfab-btn" (click)="query()" [translate]="'button.search'">
+            <button
+                id="opfab-archives-logging-btn-search"
+                class="opfab-btn"
+                (click)="query()"
+                [translate]="'button.search'">
                 button.search
             </button>
-            <button id="opfab-archives-logging-btn-reset" class="opfab-btn-cancel" (click)="resetForm()" [translate]="'button.reset'">
+            <button
+                id="opfab-archives-logging-btn-reset"
+                class="opfab-btn-cancel"
+                (click)="resetForm()"
+                [translate]="'button.reset'">
                 button.reset
             </button>
         </div>
@@ -225,7 +237,10 @@
 </div>
 } @else {
 
-<div id="opfab-no-process-state-available" style="text-align: center; font-size: 20px; padding-top: 100px" [translate]="'shared.noProcessStateAvailable'">
+<div
+    id="opfab-no-process-state-available"
+    style="text-align: center; font-size: 20px; padding-top: 100px"
+    [translate]="'shared.noProcessStateAvailable'">
     shared.noProcessStateAvailable
 </div>
 @if (hasCurrentUserRightsToViewAllArchivedCards) {

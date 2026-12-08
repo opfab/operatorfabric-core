@@ -21,11 +21,15 @@
 </div>
 <div style="margin-top: 50px; margin-left: 50px; margin-right: 50px; width: 1000px">
     <div id="richtext" class="opfab-textarea"></div>
-    <button class="opfab-btn" (click)="convert()" [translate]="'devtools.richTextComposer.convert'">devtools.richTextComposer.convert</button>
+    <button class="opfab-btn" (click)="convert()" [translate]="'devtools.richTextComposer.convert'">
+        devtools.richTextComposer.convert
+    </button>
 
     <div id="delta" class="opfab-textarea" style="margin-top: 30px">
         <label [translate]="'devtools.richTextComposer.result'">devtools.richTextComposer.result</label>
         <textarea id="message_delta" style="height: 160px">{{ delta }}</textarea>
     </div>
-    <button class="opfab-btn" (click)="copyToClipboard()" [translate]="'devtools.richTextComposer.copy'">devtools.richTextComposer.copy</button>
+    <button class="opfab-btn" (click)="copyToClipboard()" [translate]="'devtools.richTextComposer.copy'">
+        devtools.richTextComposer.copy
+    </button>
 </div>

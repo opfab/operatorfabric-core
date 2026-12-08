@@ -75,7 +75,9 @@
                 </label>
 
                 <label class="opfab-radio-button opfab-usercard-radio-button">
-                    <span class="label-sev-action" [translate]="'shared.severity.action'"> shared.severity.action </span>
+                    <span class="label-sev-action" [translate]="'shared.severity.action'">
+                        shared.severity.action
+                    </span>
                     <input
                         type="radio"
                         id="opfab-sev-action"
@@ -87,7 +89,9 @@
                 </label>
 
                 <label class="opfab-radio-button opfab-usercard-radio-button">
-                    <span class="label-sev-compliant" [translate]="'shared.severity.compliant'"> shared.severity.compliant </span>
+                    <span class="label-sev-compliant" [translate]="'shared.severity.compliant'">
+                        shared.severity.compliant
+                    </span>
                     <input
                         type="radio"
                         id="opfab-sev-compliant"
@@ -99,7 +103,9 @@
                 </label>
 
                 <label class="opfab-radio-button opfab-usercard-radio-button">
-                    <span class="label-sev-information" [translate]="'shared.severity.information'"> shared.severity.information </span>
+                    <span class="label-sev-information" [translate]="'shared.severity.information'">
+                        shared.severity.information
+                    </span>
                     <input
                         type="radio"
                         id="opfab-sev-information"
@@ -120,7 +126,9 @@
                     class="nopaddingrow opfab-input"
                     id="opfab-usercard-input-startDate"
                     hidden>
-                    <label for="opfab-usercard-startdate-choice-input" [translate]="'userCard.filters.startDate'">userCard.filters.startDate</label>
+                    <label for="opfab-usercard-startdate-choice-input" [translate]="'userCard.filters.startDate'"
+                        >userCard.filters.startDate</label
+                    >
                     <input
                         id="opfab-usercard-startdate-choice-input"
                         type="datetime-local"
@@ -129,7 +137,9 @@
                 </div>
 
                 <div style="width: 280px; margin: 30px" class="opfab-input" id="opfab-usercard-input-endDate" hidden>
-                    <label for="opfab-usercard-enddate-choice-input" [translate]="'userCard.filters.endDate'">userCard.filters.endDate</label>
+                    <label for="opfab-usercard-enddate-choice-input" [translate]="'userCard.filters.endDate'"
+                        >userCard.filters.endDate</label
+                    >
                     <input
                         id="opfab-usercard-enddate-choice-input"
                         type="datetime-local"
@@ -143,7 +153,9 @@
                     class="nopaddingrow opfab-input"
                     id="opfab-usercard-input-lttd"
                     hidden>
-                    <label for="opfab-usercard-lttd-choice-input" [translate]="'userCard.filters.lttd'">userCard.filters.lttd</label>
+                    <label for="opfab-usercard-lttd-choice-input" [translate]="'userCard.filters.lttd'"
+                        >userCard.filters.lttd</label
+                    >
                     <input
                         id="opfab-usercard-lttd-choice-input"
                         type="datetime-local"
@@ -156,7 +168,9 @@
                     class="nopaddingrow opfab-input"
                     id="opfab-usercard-input-expirationDate"
                     hidden>
-                    <label for="opfab-usercard-expirationdate-choice-input" [translate]="'userCard.filters.expirationDate'"
+                    <label
+                        for="opfab-usercard-expirationdate-choice-input"
+                        [translate]="'userCard.filters.expirationDate'"
                         >userCard.filters.expirationDate</label
                     >
                     <input
@@ -232,7 +246,11 @@
 
             <br />
             <div [hidden]="templateLoadingInProgress || cardLoadingInProgress" style="text-align: center; width: 100%">
-                <button id="opfab-usercard-btn-cancel" class="opfab-btn-cancel" (click)="cancel()" [translate]="'userCard.refuse'">
+                <button
+                    id="opfab-usercard-btn-cancel"
+                    class="opfab-btn-cancel"
+                    (click)="cancel()"
+                    [translate]="'userCard.refuse'">
                     userCard.refuse
                 </button>
                 <button
@@ -250,7 +268,8 @@
 } @if (displayPreview) {
 <div>
     <div class="opfab-section-header" style="display: flex; flex-wrap: wrap" id="opfab-entity-recipients">
-        <span [translate]="'userCard.recipients'">userCard.recipients</span>&nbsp; @for (entityId of this.recipients; track entityId) {
+        <span [translate]="'userCard.recipients'">userCard.recipients</span>&nbsp; @for (entityId of this.recipients;
+        track entityId) {
         <span style="padding-right: 10px">
             &nbsp;
             <span
@@ -273,8 +292,8 @@
         class="opfab-section-header"
         style="display: flex; flex-wrap: wrap"
         id="opfab-entity-recipients-for-information">
-        <span [translate]="'userCard.recipientsForInformation'">userCard.recipientsForInformation</span>&nbsp; @for (entityId of
-        cardPreview.entityRecipientsForInformation; track entityId) {
+        <span [translate]="'userCard.recipientsForInformation'">userCard.recipientsForInformation</span>&nbsp; @for
+        (entityId of cardPreview.entityRecipientsForInformation; track entityId) {
         <span style="padding-right: 10px">
             <span
                 [ngClass]="{'opfab-tooltip': hasChildEntities(entityId)}"
@@ -292,7 +311,9 @@
     </div>
     } @if (!cardPreview.entityRecipients.length) {
     <div id="opfab-you-are-only-one-recipient">
-        <span class="opfab-color-danger" [translate]="'userCard.youAreTheOnlyRecipient'">userCard.youAreTheOnlyRecipient</span>
+        <span class="opfab-color-danger" [translate]="'userCard.youAreTheOnlyRecipient'"
+            >userCard.youAreTheOnlyRecipient</span
+        >
     </div>
     }
     <div>
@@ -307,7 +328,9 @@
                 [displayUnreadIcon]="false"
                 [displayContext]="displayContext"></of-light-card>
         </div>
-        <div class="opfab-section-header"><span [translate]="'userCard.contentPreview'">userCard.contentPreview</span></div>
+        <div class="opfab-section-header">
+            <span [translate]="'userCard.contentPreview'">userCard.contentPreview</span>
+        </div>
 
         <div>
             <of-simplified-card-view
@@ -330,7 +353,12 @@
                 [translate]="'userCard.refuse'">
                 userCard.refuse
             </button>
-            <button id="opfab-usercard-btn-accept" type="button" class="opfab-btn" (click)="sendCard()" [translate]="'userCard.accept'">
+            <button
+                id="opfab-usercard-btn-accept"
+                type="button"
+                class="opfab-btn"
+                (click)="sendCard()"
+                [translate]="'userCard.accept'">
                 userCard.accept
             </button>
         </div>

@@ -9,8 +9,8 @@
 <div class="opfab-menu-timeline">
     @if (hideTimeLine || displayBusinessPeriodAndArrows) {
     <div class="opfab-business-period">
-        <span [translate]="'timeline.businessPeriod'"></span> : {{ startDateForBusinessPeriodDisplay }} @if (currentDomainId
-        !=='D') {
+        <span [translate]="'timeline.businessPeriod'"></span> : {{ startDateForBusinessPeriodDisplay }} @if
+        (currentDomainId !=='D') {
         <span> &#45;&#45; {{ endDateForBusinessPeriodDisplay }} </span>
         }
     </div>

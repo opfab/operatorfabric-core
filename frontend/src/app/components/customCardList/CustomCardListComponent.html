@@ -27,7 +27,10 @@
             <div
                 class="opfab-date-range-input opfab-input"
                 style="margin-top: 28px; margin-bottom: 28px; width: 260px; height: 49px">
-                <label class="opfab-date-range-label" for="opfab-publish-date-range" [translate]="'shared.filters.businessDateRange'">
+                <label
+                    class="opfab-date-range-label"
+                    for="opfab-publish-date-range"
+                    [translate]="'shared.filters.businessDateRange'">
                     shared.filters.businessDateRange
                 </label>
                 <input
@@ -100,7 +103,9 @@
             id="opfab-show-cards-with-response"
             style="font-weight: bold; margin-left: 5px; margin-right: 30px; margin-bottom: 0px; margin-top: 10px"
             class="opfab-checkbox">
-            <span [translate]="'feed.filters.showCardsWithResponse.label'">feed.filters.showCardsWithResponse.label</span>
+            <span [translate]="'feed.filters.showCardsWithResponse.label'"
+                >feed.filters.showCardsWithResponse.label</span
+            >
             <input type="checkbox" formControlName="responseFromMyEntities" />
             <span class="opfab-checkbox-checkmark"></span>
         </label>
@@ -109,7 +114,9 @@
             id="opfab-show-cards-with-all-response"
             style="font-weight: bold; margin-left: 5px; margin-bottom: 0px; margin-top: 10px"
             class="opfab-checkbox">
-            <span [translate]="'shared.filters.showCardsWithResponseFromAllEntities'">shared.filters.showCardsWithResponseFromAllEntities</span>
+            <span [translate]="'shared.filters.showCardsWithResponseFromAllEntities'"
+                >shared.filters.showCardsWithResponseFromAllEntities</span
+            >
             <input type="checkbox" formControlName="responseFromAllEntities" />
             <span class="opfab-checkbox-checkmark"></span>
         </label>
@@ -170,10 +177,13 @@
                     <option [value]="option" [attr.selected]="option === pageSize ? true : null">{{ option }}</option>
                     }
                 </select>
-                <label for="opfab-page-size-select">&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label>
+                <label for="opfab-page-size-select"
+                    >&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label
+                >
             </div>
             <div style="white-space: nowrap; margin-top: 17px">
-                <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{ gridApi.paginationGetRowCount() }}
+                <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{
+                gridApi.paginationGetRowCount() }}
             </div>
             <div style="width: 40%; margin-top: 5px">
                 @if (gridApi.paginationGetRowCount() > 10) {

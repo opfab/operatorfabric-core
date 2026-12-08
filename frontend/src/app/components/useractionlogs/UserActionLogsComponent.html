@@ -52,7 +52,9 @@
 
     <div style="display: flex; margin-top: 39px">
         <div class="opfab-input opfab-useractionlogs-date-range-picker" [formGroup]="this.userActionLogsForm">
-            <label for="opfab-date-range" [translate]="'useractionlogs.filters.dateRange'">useractionlogs.filters.dateRange</label>
+            <label for="opfab-date-range" [translate]="'useractionlogs.filters.dateRange'"
+                >useractionlogs.filters.dateRange</label
+            >
             <input
                 id="opfab-date-range"
                 type="button"
@@ -68,10 +70,18 @@
     </div>
 
     <div style="margin-top: 30px; margin-left: 60px; min-width: 320px">
-        <button id="opfab-useractionlogs-btn-search" class="opfab-btn" (click)="search(false)" [translate]="'button.search'">
+        <button
+            id="opfab-useractionlogs-btn-search"
+            class="opfab-btn"
+            (click)="search(false)"
+            [translate]="'button.search'">
             button.search
         </button>
-        <button id="opfab-useractionlogs-btn-reset" class="opfab-btn-cancel" (click)="reset()" [translate]="'button.reset'">
+        <button
+            id="opfab-useractionlogs-btn-reset"
+            class="opfab-btn-cancel"
+            (click)="reset()"
+            [translate]="'button.reset'">
             button.reset
         </button>
     </div>
@@ -118,11 +128,14 @@
                     <option [value]="option" [attr.selected]="option === pageSize ? true : null">{{ option }}</option>
                     }
                 </select>
-                <label for="opfab-page-size-select">&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label>
+                <label for="opfab-page-size-select"
+                    >&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label
+                >
             </div>
 
             <div id="opfab-user-actions-logs-results-number" style="margin-top: 17px; white-space: nowrap">
-                <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{ userActionLogsResult.data.totalElements }}
+                <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{
+                userActionLogsResult.data.totalElements }}
             </div>
             <div style="width: 40%; margin-top: 3px">
                 @if(userActionLogsResult.data.totalPages > 1) {

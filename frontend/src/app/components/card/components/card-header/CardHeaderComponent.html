@@ -41,8 +41,8 @@
             triggers="click"
             [autoClose]="'outside'"
             popoverClass="opfab-popover-arrow-shift-right">
-            <span [translate]="'response.answers'">response.answers</span> : @for (entity of entitiesForCardHeader; track entity.id; let isLast
-            = $last) {
+            <span [translate]="'response.answers'">response.answers</span> : @for (entity of entitiesForCardHeader;
+            track entity.id; let isLast = $last) {
             <span
                 [ngStyle]="{color: 'var(--opfab-color-' + entity.color + ')', 'text-align': 'center'}"
                 [id]="'opfab-card-header-entity-' + entity.id">

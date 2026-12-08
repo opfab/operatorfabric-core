@@ -8,7 +8,9 @@
 
 @if (!hasAnyPermission([ADMIN_PERMISSION]) && !(tableType === 'businessData' &&
 hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) {
-<div style="text-align: center; font-size: 20px; padding-top: 100px" [translate]="'errors.pageNotAllowed'">errors.pageNotAllowed</div>
+<div style="text-align: center; font-size: 20px; padding-top: 100px" [translate]="'errors.pageNotAllowed'">
+    errors.pageNotAllowed
+</div>
 } @if (hasAnyPermission([ADMIN_PERMISSION]) || (tableType === 'businessData' &&
 hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'businessData') {
 <form action="/" method="post" enctype="multipart/form-data">
@@ -22,7 +24,11 @@ hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'business
         <a class="btn btn-primary" (click)="createNewItem()" id="add-item">
             <em class="fas fa-plus-circle"></em>
         </a>
-        <span> &nbsp;<label for="add-item" [translate]="'admin.input.' + tableType + '.add'">admin.input.{{ tableType }}.add</label> </span>
+        <span>
+            &nbsp;<label for="add-item" [translate]="'admin.input.' + tableType + '.add'"
+                >admin.input.{{ tableType }}.add</label
+            >
+        </span>
         <br />
         <br />
     </div>
@@ -48,13 +54,16 @@ hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'business
                 </option>
                 }
             </select>
-            <label for="opfab-page-size-select">&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label>
+            <label for="opfab-page-size-select"
+                >&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label
+            >
             <br />
             <br />
         </div>
 
         <div style="white-space: nowrap; margin-top: 17px">
-            <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{ gridApi.paginationGetRowCount() }}
+            <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{
+            gridApi.paginationGetRowCount() }}
         </div>
 
         <div style="width: 40%; margin-top: 5px">

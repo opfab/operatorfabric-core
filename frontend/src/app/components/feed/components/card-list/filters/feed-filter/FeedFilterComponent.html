@@ -107,7 +107,9 @@
 } @if (!hideTimerTags) {
 <div style="margin-top: -5px">
     <div class="opfab-filter-header">
-        <span id="opfab-feed-filter-date-title" [translate]="'feed.filters.time.titleIfFilterBasedOnPublishDate'"></span>
+        <span
+            id="opfab-feed-filter-date-title"
+            [translate]="'feed.filters.time.titleIfFilterBasedOnPublishDate'"></span>
     </div>
 
     <form [formGroup]="timeFilterForm" id="opfab-time-filter-form" style="padding-left: 7px">

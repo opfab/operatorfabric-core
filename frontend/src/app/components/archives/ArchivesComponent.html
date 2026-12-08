@@ -47,9 +47,13 @@
                         @if (isCollapsibleUpdatesActivated) {
                         <th scope="col"></th>
                         }
-                        <th scope="col" style="padding-left: 5px" [translate]="'shared.result.publishDate'">shared.result.publishDate</th>
+                        <th scope="col" style="padding-left: 5px" [translate]="'shared.result.publishDate'">
+                            shared.result.publishDate
+                        </th>
                         <th scope="col" [translate]="'shared.result.emitter'">shared.result.emitter</th>
-                        <th scope="col" [translate]="'shared.result.entityRecipients'">shared.result.entityRecipients</th>
+                        <th scope="col" [translate]="'shared.result.entityRecipients'">
+                            shared.result.entityRecipients
+                        </th>
                         <th scope="col" [translate]="'shared.result.title'">shared.result.title</th>
                         <th scope="col" [translate]="'shared.result.summary'">shared.result.summary</th>
                         @if (filtersTemplate.isProcessGroupFilterVisible()) {
@@ -103,7 +107,9 @@
                         <td style="min-width: 280px">{{ updates.mostRecent.titleTranslated | opfabTitleCase }}</td>
                         <td style="min-width: 280px">{{ updates.mostRecent.summaryTranslated }}</td>
                         @if (filtersTemplate.isProcessGroupFilterVisible()) {
-                        <td style="min-width: 150px" [translate]="findProcessGroupLabelForProcess(updates.mostRecent.process)">
+                        <td
+                            style="min-width: 150px"
+                            [translate]="findProcessGroupLabelForProcess(updates.mostRecent.process)">
                             {{ findProcessGroupLabelForProcess(updates.mostRecent.process) }}
                         </td>
                         }
@@ -135,7 +141,9 @@
                         <td style="padding-left: 30px">{{ historyCard.titleTranslated | opfabTitleCase }}</td>
                         <td style="padding-left: 30px">{{ historyCard.summaryTranslated }}</td>
                         @if (filtersTemplate.isProcessGroupFilterVisible()) {
-                        <td style="padding-left: 30px" [translate]="findProcessGroupLabelForProcess(historyCard.process)">
+                        <td
+                            style="padding-left: 30px"
+                            [translate]="findProcessGroupLabelForProcess(historyCard.process)">
                             {{ findProcessGroupLabelForProcess(historyCard.process) }}
                         </td>
                         }
@@ -144,7 +152,9 @@
                     } @if (updates.tooManyRows) {
                     <tr>
                         <td colspan="3"></td>
-                        <td colspan="4" style="padding-left: 30px" [translate]="'archive.tooManyRows'">archive.tooManyRows</td>
+                        <td colspan="4" style="padding-left: 30px" [translate]="'archive.tooManyRows'">
+                            archive.tooManyRows
+                        </td>
                         @if (filtersTemplate.isProcessGroupFilterVisible()) {
                         <td></td>
                         }
@@ -161,7 +171,9 @@
                     <option [value]="option" [attr.selected]="option === pageSize ? true : null">{{ option }}</option>
                     }
                 </select>
-                <label for="opfab-page-size-select">&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label>
+                <label for="opfab-page-size-select"
+                    >&nbsp;<span [translate]="'shared.pageSize'">shared.pageSize</span></label
+                >
             </div>
 
             <div style="white-space: nowrap; margin-top: 17px" id="opfab-archive-results-number">
@@ -197,7 +209,9 @@
 } @if (firstQueryHasBeenDone && !hasResult && !loadingInProgress) {
 <div style="text-align: center; font-size: 20px" [translate]="'shared.noResult'">shared.noResult</div>
 } @if (technicalError) {
-<div style="text-align: center; font-size: 20px" [translate]="'shared.error.technicalError'">shared.error.technicalError</div>
+<div style="text-align: center; font-size: 20px" [translate]="'shared.error.technicalError'">
+    shared.error.technicalError
+</div>
 } @if (loadingInProgress) {
 <of-spinner></of-spinner>
 }
@@ -224,7 +238,9 @@
         <div class="opfab-card-loading-spinner">
             <em class="fas fa-spinner fa-spin opfab-slow-spinner"></em>
         </div>
-        <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" [translate]="'archive.cardLoadingInProgress'">
+        <div
+            style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px"
+            [translate]="'archive.cardLoadingInProgress'">
             archive.cardLoadingInProgress
         </div>
     </div>
@@ -235,7 +251,9 @@
         <div class="opfab-card-loading-spinner">
             <em class="fas fa-spinner fa-spin opfab-slow-spinner"></em>
         </div>
-        <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" [translate]="'shared.exportInProgress'">
+        <div
+            style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px"
+            [translate]="'shared.exportInProgress'">
             shared.exportInProgress
         </div>
     </div>
