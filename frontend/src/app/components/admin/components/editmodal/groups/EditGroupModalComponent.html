@@ -12,7 +12,7 @@
         @if (row) {
         <span class="modal-title" style="overflow-wrap: break-word; max-width: 700px">{{ row.id }}</span>
         } @else {
-        <span class="modal-title" [translate]="'admin.input.' + type + '.add'">admin.input.{{ type }}.add</span>
+        <span class="modal-title" [translate]="'admin.input.' + type + '.add'"></span>
         }
 
         <div
@@ -30,42 +30,40 @@
                 <div class="col">
                     @if (!row) {
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-id" [translate]="'admin.input.id.label'">admin.input.id.label</label>
+                        <label for="opfab-id" [translate]="'admin.input.id.label'"></label>
                         <input formControlName="id" name="id" id="opfab-id" type="text" />
                     </div>
                     } @if (id.invalid) {
                     <div class="opfab-admin-input-invalid">
                         @if (id.errors.required) {
-                        <div [translate]="'admin.input.id.required'">admin.input.id.required</div>
+                        <div [translate]="'admin.input.id.required'"></div>
                         } @if (id.errors.minlength) {
-                        <div [translate]="'admin.input.id.minLength'">admin.input.id.minLength</div>
+                        <div [translate]="'admin.input.id.minLength'"></div>
                         } @if (id.errors.pattern) {
-                        <div [translate]="'admin.input.id.pattern'">admin.input.id.pattern</div>
+                        <div [translate]="'admin.input.id.pattern'"></div>
                         } @if (id.errors.uniqueGroupIdViolation) {
-                        <div [translate]="'admin.input.id.alreadyExisting'">admin.input.id.alreadyExisting</div>
+                        <div [translate]="'admin.input.id.alreadyExisting'"></div>
                         }
                     </div>
                     }
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-name" [translate]="'admin.input.name.label'">admin.input.name.label</label>
+                        <label for="opfab-name" [translate]="'admin.input.name.label'"></label>
                         <input formControlName="name" name="name" id="opfab-name" type="text" />
                     </div>
 
                     @if (name.invalid) {
                     <div class="opfab-admin-input-invalid">
                         @if (name.errors.required) {
-                        <div [translate]="'admin.input.name.required'">admin.input.name.required</div>
+                        <div [translate]="'admin.input.name.required'"></div>
                         } @if (name.errors.uniqueGroupNameViolation) {
-                        <div [translate]="'admin.input.name.alreadyExisting'">admin.input.name.alreadyExisting</div>
+                        <div [translate]="'admin.input.name.alreadyExisting'"></div>
                         }
                     </div>
                     }
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-description" [translate]="'admin.input.description'"
-                            >admin.input.description</label
-                        >
+                        <label for="opfab-description" [translate]="'admin.input.description'"></label>
                         <input formControlName="description" name="description" id="opfab-description" type="text" />
                     </div>
 
@@ -112,9 +110,7 @@
                 (click)="dismissModal('Cancel click')"
                 class="opfab-btn-cancel"
                 data-dismiss="modal"
-                [translate]="'admin.input.close'">
-                admin.input.close
-            </button>
+                [translate]="'admin.input.close'"></button>
 
             @if (!row) {
             <button
@@ -131,9 +127,7 @@
                 [disabled]="!groupForm.valid"
                 (click)="update()"
                 class="opfab-btn"
-                [translate]="'admin.input.save'">
-                admin.input.save
-            </button>
+                [translate]="'admin.input.save'"></button>
             }
         </div>
     </div>

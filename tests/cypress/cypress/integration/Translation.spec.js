@@ -153,27 +153,27 @@ describe('Test translations', function() {
     }
 
     function checkBusinessPeriodLinks(realTimeText, dayText, sevenDaysText, weekText, monthText, yearText) {
-        cy.get('#opfab-timeline-link-period-RT').should('have.text', ' ' + realTimeText + ' ');
-        cy.get('#opfab-timeline-link-period-D').should('have.text', ' ' + dayText + ' ');
-        cy.get('#opfab-timeline-link-period-7D').should('have.text', ' ' + sevenDaysText + ' ');
-        cy.get('#opfab-timeline-link-period-W').should('have.text', ' ' + weekText + ' ');
-        cy.get('#opfab-timeline-link-period-M').should('have.text', ' ' + monthText + ' ');
-        cy.get('#opfab-timeline-link-period-Y').should('have.text', ' ' + yearText + ' ');
+        cy.get('#opfab-timeline-link-period-RT').should('have.text', realTimeText);
+        cy.get('#opfab-timeline-link-period-D').should('have.text', dayText);
+        cy.get('#opfab-timeline-link-period-7D').should('have.text', sevenDaysText);
+        cy.get('#opfab-timeline-link-period-W').should('have.text', weekText);
+        cy.get('#opfab-timeline-link-period-M').should('have.text', monthText);
+        cy.get('#opfab-timeline-link-period-Y').should('have.text', yearText);
     }
 
     function checkNotificationSeverityTexts(alarmSeverity, actionSeverity, compliantSeverity, informationSeverity) {
         cy.get('#opfab-filters')
             .find('.label-sev-alarm')
-            .should('have.text', ' ' + alarmSeverity + ' ');
+            .should('have.text', alarmSeverity);
         cy.get('#opfab-filters')
             .find('.label-sev-action')
-            .should('have.text', ' ' + actionSeverity + ' ');
+            .should('have.text', actionSeverity);
         cy.get('#opfab-filters')
             .find('.label-sev-compliant')
-            .should('have.text', ' ' + compliantSeverity + ' ');
+            .should('have.text', compliantSeverity);
         cy.get('#opfab-filters')
             .find('.label-sev-information')
-            .should('have.text', ' ' + informationSeverity + ' ');
+            .should('have.text', informationSeverity);
     }
 
     function checkAknowledgementTexts(acknowledgementHeader, allText, acknowledgedText, notAcknowledgedText) {
@@ -311,8 +311,8 @@ describe('Test translations', function() {
             'Select a Process',
             'Select a State',
             'Select an Entity',
-            ' SEARCH ',
-            ' RESET '
+            'SEARCH',
+            'RESET'
         );
 
         changeLanguage(FRENCH);
@@ -332,8 +332,8 @@ describe('Test translations', function() {
             'Sélectionner un Processus',
             'Sélectionner un État',
             'Sélectionner une Entité',
-            ' RECHERCHER ',
-            ' RÉINITIALISER '
+            'RECHERCHER',
+            'RÉINITIALISER'
         );
 
         changeLanguage(DUTCH);
@@ -353,8 +353,8 @@ describe('Test translations', function() {
             'Selecteer een Proces',
             'Selecteer een Status',
             'Selecteer een Entiteit',
-            ' ZOEK ',
-            ' HERSTEL '
+            'ZOEK',
+            'HERSTEL'
         );
     });
 
@@ -394,7 +394,7 @@ describe('Test translations', function() {
 
         checkNotificationSeverityTexts('Alarm', 'Action', 'Compliant', 'Information');
         checkAknowledgementTexts('Acknowledgment', 'All', 'Acknowledged', 'Not acknowledged');
-        checkDateFilterTexts('Receipt date', 'START', 'END', 'Apply filters to timeline ');
+        checkDateFilterTexts('Receipt date', 'START', 'END', 'Apply filters to timeline');
 
         // Deselect 'not acknowledged' checkbox on Acknowledgement filter to show the "Reset" link
         cy.get('#opfab-feed-filter-ack-notack').click({ force: true });
@@ -405,7 +405,7 @@ describe('Test translations', function() {
         cy.get('#opfab-feed-filter-btn-filter').click();
         checkNotificationSeverityTexts('Alarme', 'Action', 'Conforme', 'Information');
         checkAknowledgementTexts('Acquittement', 'Toutes', 'Acquittées', 'Non acquittées');
-        checkDateFilterTexts('Date de réception', 'DÉBUT', 'FIN', 'Appliquer les filtres à la timeline ');
+        checkDateFilterTexts('Date de réception', 'DÉBUT', 'FIN', 'Appliquer les filtres à la timeline');
         checkResetText('Réinitialiser les filtres');
 
         changeLanguage(DUTCH);
@@ -413,7 +413,7 @@ describe('Test translations', function() {
         cy.get('#opfab-feed-filter-btn-filter').click();
         checkNotificationSeverityTexts('Alarm', 'Actie', 'Conform', 'Informatie');
         checkAknowledgementTexts('Bevestigen', 'Alles', 'Bevestigd', 'Niet bevestigd');
-        checkDateFilterTexts('Ontvangstdatum', 'START', 'EIND', 'Filters toepassen op tijdlijn ');
+        checkDateFilterTexts('Ontvangstdatum', 'START', 'EIND', 'Filters toepassen op tijdlijn');
         checkResetText('Filters opnieuw instellen');
     });
 

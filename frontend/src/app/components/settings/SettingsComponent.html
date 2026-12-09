@@ -7,45 +7,37 @@
 <!-- SPDX-License-Identifier: MPL-2.0                                      -->
 <!-- This file is part of the OperatorFabric project.                      -->
 
-<div class="opfab-settings-title" [translate]="'settings.title'">settings.title</div>
+<div class="opfab-settings-title" [translate]="'settings.title'"></div>
 
 <form [formGroup]="settingsForm">
     <div class="opfab-settings">
         @if (settingsView.isSettingVisible('sounds')) {
         <div class="opfab-border-box opfab-settings-item" style="margin-bottom: 0px">
-            <label [translate]="'settings.playSoundLabel'">settings.playSoundLabel</label>
+            <label [translate]="'settings.playSoundLabel'"></label>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-sev-alarm">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-alarm" [translate]="'settings.playSoundForAlarm'">
-                        settings.playSoundForAlarm
-                    </span>
+                    <span class="label-sev-alarm" [translate]="'settings.playSoundForAlarm'"></span>
                     <input type="checkbox" formControlName="playSoundForAlarm" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
             </span>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-sev-action">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-action" [translate]="'settings.playSoundForAction'">
-                        settings.playSoundForAction
-                    </span>
+                    <span class="label-sev-action" [translate]="'settings.playSoundForAction'"></span>
                     <input type="checkbox" formControlName="playSoundForAction" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
             </span>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-sev-compliant">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-compliant" [translate]="'settings.playSoundForCompliant'">
-                        settings.playSoundForCompliant
-                    </span>
+                    <span class="label-sev-compliant" [translate]="'settings.playSoundForCompliant'"></span>
                     <input type="checkbox" formControlName="playSoundForCompliant" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
             </span>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-sev-information">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-information" [translate]="'settings.playSoundForInformation'">
-                        settings.playSoundForInformation
-                    </span>
+                    <span class="label-sev-information" [translate]="'settings.playSoundForInformation'"></span>
                     <input type="checkbox" formControlName="playSoundForInformation" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -56,9 +48,7 @@
             <div class="opfab-sound-checkbox-label" id="opfab-setting-input-replayEnabled">
                 <span class="opfab-settings-sub-item">
                     <label class="opfab-checkbox">
-                        <span class="label-replay" [translate]="'settings.replayEnabled'">
-                            settings.replayEnabled
-                        </span>
+                        <span class="label-replay" [translate]="'settings.replayEnabled'"></span>
                         <input type="checkbox" formControlName="replayEnabled" />
                         <span class="opfab-checkbox-checkmark"></span>
                     </label>
@@ -66,9 +56,7 @@
                 @if (isExternalDeviceSettingVisible) {
                 <span class="opfab-settings-sub-item">
                     <label class="opfab-checkbox">
-                        <span class="label-external-devices" [translate]="'settings.playSoundOnExternalDevice'">
-                            settings.playSoundOnExternalDevice
-                        </span>
+                        <span class="label-external-devices" [translate]="'settings.playSoundOnExternalDevice'"></span>
                         <input
                             id="opfab-setting-input-external-devices"
                             type="checkbox"
@@ -79,9 +67,7 @@
                 }
             </div>
             <div class="opfab-input">
-                <label for="opfab-setting-replayInterval" [translate]="'settings.replayInterval'"
-                    >settings.replayInterval</label
-                >
+                <label for="opfab-setting-replayInterval" [translate]="'settings.replayInterval'"></label>
                 <input
                     id="opfab-setting-input-replayInterval"
                     #replayIntervalValue
@@ -93,39 +79,31 @@
         </div>
         } @if (settingsView.isSettingVisible('systemNotifications')) {
         <div class="opfab-border-box opfab-settings-item" style="margin-bottom: 0px">
-            <label [translate]="'settings.notificationOnOperatingSystem'">settings.notificationOnOperatingSystem</label>
+            <label [translate]="'settings.notificationOnOperatingSystem'"></label>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-notif-sev-alarm">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-alarm" [translate]="'settings.systemNotificationAlarm'">
-                        settings.systemNotificationAlarm
-                    </span>
+                    <span class="label-sev-alarm" [translate]="'settings.systemNotificationAlarm'"></span>
                     <input type="checkbox" formControlName="systemNotificationAlarm" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
             </span>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-notif-sev-action">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-action" [translate]="'settings.systemNotificationAction'">
-                        settings.systemNotificationAction
-                    </span>
+                    <span class="label-sev-action" [translate]="'settings.systemNotificationAction'"></span>
                     <input type="checkbox" formControlName="systemNotificationAction" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
             </span>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-notif-sev-compliant">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-compliant" [translate]="'settings.systemNotificationCompliant'">
-                        settings.systemNotificationCompliant
-                    </span>
+                    <span class="label-sev-compliant" [translate]="'settings.systemNotificationCompliant'"></span>
                     <input type="checkbox" formControlName="systemNotificationCompliant" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
             </span>
             <span class="opfab-settings-sub-item" id="opfab-setting-input-notif-sev-information">
                 <label class="opfab-checkbox">
-                    <span class="label-sev-information" [translate]="'settings.systemNotificationInformation'">
-                        settings.systemNotificationInformation
-                    </span>
+                    <span class="label-sev-information" [translate]="'settings.systemNotificationInformation'"></span>
                     <input type="checkbox" formControlName="systemNotificationInformation" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -145,7 +123,7 @@
         } @if (settingsView.isSettingVisible('sendCardsByEmail')) {
         <div class="opfab-settings-item">
             <div class="opfab-input">
-                <label for="opfab-setting-email" [translate]="'settings.email'">settings.email</label>
+                <label for="opfab-setting-email" [translate]="'settings.email'"></label>
                 @if (settingsView.isEmailFromUserInsteadOfSettings()) {
                 <input
                     id="opfab-setting-input-email"
@@ -160,7 +138,7 @@
             @if (email.invalid) {
             <div class="opfab-input-invalid" style="margin-top: 0px">
                 @if (email.errors.email) {
-                <div [translate]="'settings.input.errors.invalidEmail'">settings.input.errors.invalidEmail</div>
+                <div [translate]="'settings.input.errors.invalidEmail'"></div>
                 }
             </div>
             }
@@ -180,9 +158,7 @@
         <div class="opfab-settings-item" style="margin-top: 20px">
             <div id="opfab-setting-input-sendCardsByEmail">
                 <label class="opfab-checkbox">
-                    <span class="label-send-cards-by-email" [translate]="'settings.sendCardsByEmail'">
-                        settings.sendCardsByEmail
-                    </span>
+                    <span class="label-send-cards-by-email" [translate]="'settings.sendCardsByEmail'"></span>
                     <input type="checkbox" formControlName="sendCardsByEmail" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -190,9 +166,7 @@
             @if (settingsView.isSettingVisible('sendDailyEmail')) {
             <div id="opfab-setting-input-sendDailyEmail">
                 <label class="opfab-checkbox">
-                    <span class="label-send-daily-email" [translate]="'settings.sendDailyEmail'">
-                        settings.sendDailyEmail
-                    </span>
+                    <span class="label-send-daily-email" [translate]="'settings.sendDailyEmail'"></span>
                     <input type="checkbox" formControlName="sendDailyEmail" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -200,9 +174,7 @@
             } @if (settingsView.isSettingVisible('sendWeeklyEmail')) {
             <div id="opfab-setting-input-sendWeeklyEmail">
                 <label class="opfab-checkbox">
-                    <span class="label-send-weekly-email" [translate]="'settings.sendWeeklyEmail'">
-                        settings.sendWeeklyEmail
-                    </span>
+                    <span class="label-send-weekly-email" [translate]="'settings.sendWeeklyEmail'"></span>
                     <input type="checkbox" formControlName="sendWeeklyEmail" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -214,9 +186,7 @@
             @if (settingsView.isSettingVisible('emailToPlainText')) {
             <div id="opfab-setting-input-emailToPlainText">
                 <label class="opfab-checkbox">
-                    <span class="label-email-to-plain-text" [translate]="'settings.emailToPlainText'">
-                        settings.emailToPlainText
-                    </span>
+                    <span class="label-email-to-plain-text" [translate]="'settings.emailToPlainText'"></span>
                     <input type="checkbox" formControlName="emailToPlainText" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -232,9 +202,7 @@
                     <span
                         class="label-hallway-mode"
                         id="opfab-setting-input-hallway-mode-checkbox"
-                        [translate]="'settings.hallwayMode'">
-                        settings.hallwayMode
-                    </span>
+                        [translate]="'settings.hallwayMode'"></span>
                     <input type="checkbox" formControlName="hallwayMode" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -245,9 +213,7 @@
                     <span
                         class="label-open-next-card"
                         id="opfab-setting-input-open-next-card-checkbox"
-                        [translate]="'settings.openNextCardOnAcknowledgment'">
-                        settings.openNextCardOnAcknowledgment
-                    </span>
+                        [translate]="'settings.openNextCardOnAcknowledgment'"></span>
                     <input type="checkbox" formControlName="openNextCardOnAcknowledgment" />
                     <span class="opfab-checkbox-checkmark"></span>
                 </label>
@@ -260,9 +226,7 @@
                 <span
                     class="label-hallway-mode"
                     id="opfab-setting-input-ack-footer-checkbox"
-                    [translate]="'settings.showAcknowledgmentFooter'">
-                    settings.showAcknowledgmentFooter
-                </span>
+                    [translate]="'settings.showAcknowledgmentFooter'"></span>
                 <input type="checkbox" formControlName="showAcknowledgmentFooter" />
                 <span class="opfab-checkbox-checkmark"></span>
             </label>
@@ -270,9 +234,7 @@
         } @if (settingsView.isSettingVisible('remoteLoggingEnabled')) {
         <div class="opfab-settings-item" id="opfab-setting-input-remoteLoggingEnabled">
             <label class="opfab-checkbox">
-                <span class="label-remote-logging-enabled" [translate]="'settings.remoteLoggingEnabled'">
-                    settings.remoteLoggingEnabled
-                </span>
+                <span class="label-remote-logging-enabled" [translate]="'settings.remoteLoggingEnabled'"></span>
                 <input type="checkbox" formControlName="remoteLoggingEnabled" />
                 <span class="opfab-checkbox-checkmark"></span>
             </label>
@@ -291,7 +253,5 @@
         [disabled]="!settingsForm.valid"
         (click)="saveSettings()"
         style="text-align: center; min-width: 243px"
-        [translate]="'shared.confirmSettings'">
-        shared.confirmSettings
-    </button>
+        [translate]="'shared.confirmSettings'"></button>
 </div>

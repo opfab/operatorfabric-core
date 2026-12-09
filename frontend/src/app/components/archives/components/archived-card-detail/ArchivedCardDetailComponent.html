@@ -16,23 +16,23 @@
 </div>
 <div id="opfab-card-detail-footer">
     <span class="opfab-card-received-footer">
-        <span [translate]="'feed.received'">feed.received</span>
-        {{ getFormattedDate(card.publishDate) }} <span [translate]="'feed.at'"> feed.at </span>
+        <span [translate]="'feed.received'"></span>
+        {{ getFormattedDate(card.publishDate) }} <span [translate]="'feed.at'"></span>
         <span>{{ getFormattedTime(card.publishDate) }}</span>
         @if (fromEntityOrRepresentativeSelectedCard) {
-        <span [translate]="'feed.from'"> feed.from </span>
+        <span [translate]="'feed.from'"></span>
         }
         <span>{{ fromEntityOrRepresentativeSelectedCard }}</span>
         @if (!!card.deletionDate) {
         <span>
             <span style="margin-left: 10px; margin-right: 10px">-</span>
-            <span [translate]="'feed.deleted'">feed.deleted</span>
-            {{ getFormattedDate(card.deletionDate) }} <span [translate]="'feed.at'"> feed.at </span>
+            <span [translate]="'feed.deleted'"></span>
+            {{ getFormattedDate(card.deletionDate) }} <span [translate]="'feed.at'"></span>
             {{ getFormattedTime(card.deletionDate) }}
         </span>
         }
         <br />
-        <span [translate]="'feed.businessPeriod'"> feed.businessPeriod </span>
+        <span [translate]="'feed.businessPeriod'"></span>
         {{ getFormattedDateAndTime(card.startDate) }} - {{ getFormattedDateAndTime(card.endDate) }} @if
         (entityRecipientsForFooter.length > 0) {
         <br />

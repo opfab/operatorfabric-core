@@ -35,7 +35,7 @@
             @if (gridApi) {
             <div class="opfab-pagination" style="padding-bottom: 5px">
                 <div style="white-space: nowrap; margin-top: 17px" id="opfab-processmonitoring-results-number">
-                    <span [translate]="'shared.resultsNumber'"> shared.resultsNumber </span> : {{ totalElements }}
+                    <span [translate]="'shared.resultsNumber'"></span> : {{ totalElements }}
                 </div>
                 <div style="width: 40%; margin-top: 5px">
                     @if (totalPages > 1) {
@@ -56,7 +56,7 @@
                         (click)="exportToExcel()"
                         fileName="processmonitoringResults">
                         <span class="opfab-icon-export-data"></span>
-                        <span style="font-weight: bold" [translate]="'shared.exportToExcel'">shared.exportToExcel</span>
+                        <span style="font-weight: bold" [translate]="'shared.exportToExcel'"></span>
                     </div>
                 </div>
             </div>

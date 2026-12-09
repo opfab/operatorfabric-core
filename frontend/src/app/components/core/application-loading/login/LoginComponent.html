@@ -13,11 +13,11 @@
     class="opfab-form-lighter">
     <div style="padding-top: 5%">
         <div class="opfab-input" style="margin: auto; margin-bottom: 30px; width: 300px">
-            <label for="identifier" [translate]="'login.login'">login.login</label>
+            <label for="identifier" [translate]="'login.login'"></label>
             <input id="opfab-login" type="text" formControlName="identifier" />
         </div>
         <div class="opfab-input" style="margin: auto; margin-bottom: 30px; width: 300px">
-            <label for="password" [translate]="'login.password'">login.password</label>
+            <label for="password" [translate]="'login.password'"></label>
             <input id="opfab-password" type="password" formControlName="password" />
         </div>
         <div style="text-align: center">
@@ -25,9 +25,7 @@
                 id="opfab-login-btn-submit"
                 class="opfab-btn"
                 [disabled]="userForm.invalid"
-                [translate]="'login.submit.password'">
-                login.submit.password
-            </button>
+                [translate]="'login.submit.password'"></button>
         </div>
     </div>
 </form>

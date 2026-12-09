@@ -40,7 +40,7 @@ export class RichTextComponent implements OnInit {
         const label = TranslationService.getTranslation('devtools.richTextComposer.richTextEditor');
         const container = document.getElementById('richtext');
         container.innerHTML = `
-        <label translate>${label}</label>
+        <label>${label}</label>
         <opfab-richtext-editor id="rich-editor"></opfab-richtext-editor>
         `;
     }

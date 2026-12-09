@@ -11,7 +11,7 @@
         <div id="opfab-card-response-header-left" style="width: 30%; padding-left: 15px; margin-top: 2px">
             @if (!!cardState.type) {
             <span id="opfab-card-response-header-status">
-                <span [translate]="'response.status'">response.status</span> :
+                <span [translate]="'response.status'"></span> :
                 <!--The translate directive should stay there rather than in the element see OC-1603-->
                 <span id="opfab-card-type-of-state" [style]="'color:var(--opfab-color-' + typeOfStateColor + ')'"
                     >{{ 'shared.typeOfState.' + cardState.type | translate }}</span
@@ -41,8 +41,8 @@
             triggers="click"
             [autoClose]="'outside'"
             popoverClass="opfab-popover-arrow-shift-right">
-            <span [translate]="'response.answers'">response.answers</span> : @for (entity of entitiesForCardHeader;
-            track entity.id; let isLast = $last) {
+            <span [translate]="'response.answers'"></span> : @for (entity of entitiesForCardHeader; track entity.id; let
+            isLast = $last) {
             <span
                 [ngStyle]="{color: 'var(--opfab-color-' + entity.color + ')', 'text-align': 'center'}"
                 [id]="'opfab-card-header-entity-' + entity.id">
@@ -58,8 +58,8 @@
 <ng-template #entitiesDropdown>
     <table>
         <tr>
-            <th style="padding: 10px"><span [translate]="'response.answered'">response.answered</span></th>
-            <th style="padding: 10px"><span [translate]="'response.unanswered'">response.unanswered</span></th>
+            <th style="padding: 10px"><span [translate]="'response.answered'"></span></th>
+            <th style="padding: 10px"><span [translate]="'response.unanswered'"></span></th>
         </tr>
         <tr>
             <td id="opfab-answered-list" style="vertical-align: top; padding: 10px">

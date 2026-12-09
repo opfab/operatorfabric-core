@@ -32,16 +32,14 @@
                             style="padding: 0.25rem">
                             <em style="color: var(--opfab-color-blue)" class="fa fa-reply"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span [translate]="'shared.tips.hasAResponseFromYourEntity'"
-                                    >shared.tips.hasAResponseFromYourEntity</span
-                                >
+                                <span [translate]="'shared.tips.hasAResponseFromYourEntity'"></span>
                             </div>
                         </span>
                         } @if (this.lightCard.hasBeenAcknowledged) {
                         <span class="opfab-tooltip" style="padding: 0.25rem">
                             <em style="color: var(--opfab-color-blue)" class="fa fa-check"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span [translate]="'feed.tips.acknowledged'">feed.tips.acknowledged</span>
+                                <span [translate]="'feed.tips.acknowledged'"></span>
                             </div>
                         </span>
                         } @if (showGroupedCardsIcon) {
@@ -53,14 +51,14 @@
                                 [class.fa-angle-down]="open"
                                 [class.fa-angle-left]="!open || !groupedCardsVisible"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span [translate]="'feed.tips.seeGroupedCards'">feed.tips.seeGroupedCards</span>
+                                <span [translate]="'feed.tips.seeGroupedCards'"></span>
                             </div>
                         </span>
                         } @if (isGeoMapEnabled && hasGeoLocation) {
                         <span class="opfab-tooltip" (click)="zoomToLocation($event)" style="padding: 0.25rem">
                             <em style="color: var(--opfab-color-blue)" class="fa fa-location-crosshairs"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span [translate]="'feed.tips.seeGeolocation'">feed.tips.seeGeolocation</span>
+                                <span [translate]="'feed.tips.seeGeolocation'"></span>
                             </div>
                         </span>
                         }
@@ -100,7 +98,7 @@
                 <span id="opfab-selected-card-summary">{{ lightCard.summaryTranslated }}</span>
                 @if (fromEntityOrUser) {
                 <div id="opfab-from-entity" style="font-style: italic; text-align: right; width: 100%">
-                    <span style="text-transform: capitalize" [translate]="'feed.from'">feed.from</span>
+                    <span style="text-transform: capitalize" [translate]="'feed.from'"></span>
                     <span class="text-uppercase">&nbsp;:&nbsp;{{ fromEntityOrUser }}</span>
                 </div>
                 }

@@ -38,14 +38,14 @@
         @if (!this.timelineButtons?.hideTimeLine) {
         <div id="opfab-timeline-link-hide-timeline" style="width: 12%">
             <a (click)="this.timelineButtons.showOrHideTimeline()"
-                >˄ &nbsp;&nbsp; <span [translate]="'timeline.hideTimeline'"> timeline.hideTimeline </span></a
-            >
+                >˄ &nbsp;&nbsp; <span [translate]="'timeline.hideTimeline'"></span
+            ></a>
         </div>
         } @if (this.timelineButtons?.hideTimeLine) {
         <div id="opfab-timeline-link-show-timeline" style="width: 12%">
             <a (click)="this.timelineButtons.showOrHideTimeline()"
-                >˅ &nbsp;&nbsp; <span [translate]="'timeline.showTimeline'"> timeline.showTimeline </span></a
-            >
+                >˅ &nbsp;&nbsp; <span [translate]="'timeline.showTimeline'"></span
+            ></a>
         </div>
         }
     </div>
