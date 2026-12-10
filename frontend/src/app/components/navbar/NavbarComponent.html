@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2018-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2018-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -25,9 +25,8 @@
                     [class.active]="'feed' === currentMenuId"
                     (click)="goToCoreMenu('feed')"
                     (keydown.enter)="goToCoreMenu('feed')"
-                    translate
                     tabindex="0"
-                    >{{ 'menu.feed' }}</a
+                    >{{ 'menu.feed' | translate }}</a
                 >
             </li>
         </ul>
@@ -115,12 +114,12 @@
                     <div class="opfab-menu-icon-newcard"></div>
                 </a>
                 <div class="opfab-tooltip-content bottom" style="margin-top: 0px; min-width: unset">
-                    <span translate>menu.newcardTooltip</span>
+                    <span>{{ 'menu.newcardTooltip' | translate }}</span>
                 </div>
             </li>
             }
             <ng-template #calendartooltip>
-                <span translate>menu.calendarTooltip</span>
+                <span>{{ 'menu.calendarTooltip' | translate }}</span>
             </ng-template>
             @if (navbarMenuView.getNavbarMenu().isCalendarIconVisible) {
             <li class="opfab-tooltip" id="opfab-calendar-menu">
@@ -128,7 +127,7 @@
                     <div class="opfab-menu-icon-calendar"></div>
                 </a>
                 <div class="opfab-tooltip-content bottom" style="margin-top: 0px; min-width: unset">
-                    <span translate>menu.calendarTooltip</span>
+                    <span>{{ 'menu.calendarTooltip' | translate }}</span>
                 </div>
             </li>
             }
@@ -176,7 +175,7 @@
 
 <ng-template #userCard let-modal>
     <div class="modal-header">
-        <div translate>userCard.title</div>
+        <div>{{ 'userCard.title' | translate }}</div>
         <div
             id="opfab-usercard-close"
             class="opfab-close-modal-icon"
@@ -195,7 +194,7 @@
 <ng-template #about let-modal>
     <div id="opfab-about-dialog">
         <div class="modal-header" id="opfab-about-dialog-header">
-            <div class="opfab-about-title" translate>about.title</div>
+            <div class="opfab-about-title">{{ 'about.title' | translate }}</div>
             <div
                 id="opfab-about-close"
                 class="opfab-close-modal-icon"
@@ -224,7 +223,7 @@
                     class="opfab-btn"
                     aria-label="Close"
                     (click)="modal.dismiss('Ok')">
-                    <span translate>button.ok</span>
+                    <span>{{ 'button.ok' | translate }}</span>
                 </button>
             </div>
         </div>

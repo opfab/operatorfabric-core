@@ -13,14 +13,14 @@ import {filter} from 'rxjs/operators';
 import {Message, MessageLevel} from '@ofServices/alerteMessage/model/Message';
 import {AuthService} from 'app/authentication/AuthService';
 import {NgClass} from '@angular/common';
-import {TranslateDirective, TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-login',
     templateUrl: './LoginComponent.html',
     styles: ['.btn-primary {margin-right: 8px;}'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormsModule, ReactiveFormsModule, NgClass, TranslateDirective, TranslatePipe]
+    imports: [FormsModule, ReactiveFormsModule, NgClass, TranslatePipe]
 })
 export class LoginComponent implements OnInit {
     private readonly authService = inject(AuthService);

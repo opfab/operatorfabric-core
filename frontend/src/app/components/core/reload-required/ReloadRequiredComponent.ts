@@ -10,14 +10,14 @@
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {LogOption, LoggerService as logger} from 'app/services/logs/LoggerService';
 import {OpfabEventStreamService} from '@ofServices/events/OpfabEventStreamService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-reload-required',
     styleUrls: ['./ReloadRequiredComponent.scss'],
     templateUrl: './ReloadRequiredComponent.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class ReloadRequiredComponent implements OnInit {
     displayReloadRequired: boolean;

@@ -10,7 +10,7 @@
 
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
-import {TranslateService, TranslateDirective} from '@ngx-translate/core';
+import {TranslateService, TranslatePipe} from '@ngx-translate/core';
 import {FormsModule} from '@angular/forms';
 
 @Component({
@@ -18,7 +18,7 @@ import {FormsModule} from '@angular/forms';
     templateUrl: './AdminComponent.html',
     styleUrls: ['./AdminComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, RouterLinkActive, TranslateDirective, RouterOutlet, FormsModule]
+    imports: [RouterLink, RouterLinkActive, TranslatePipe, RouterOutlet, FormsModule]
 })
 export class AdminComponent {
     protected translate = inject(TranslateService);

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2021-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2021-2026, RTE (http://www.rte-france.com)                   -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -6,14 +6,14 @@
 <!-- SPDX-License-Identifier: MPL-2.0                                      -->
 <!-- This file is part of the OperatorFabric project.                      -->
 
-<div class="opfab-realtimeusers-title" translate>menu.realtimeusers</div>
+<div class="opfab-realtimeusers-title">{{ 'menu.realtimeusers' | translate }}</div>
 
 <form [formGroup]="realTimeScreensForm">
     @if (!isPageLoaded) {
     <of-spinner></of-spinner>
     } @if (isPageLoaded && !realtimePage) {
     <div>
-        <div id="opfab-realtimeusers-no-screen-configuration" translate>shared.featureNotConfigured</div>
+        <div id="opfab-realtimeusers-no-screen-configuration">{{ 'shared.featureNotConfigured' | translate }}</div>
     </div>
     } @if (isPageLoaded && realtimePage) {
     <div class="opfab-realtimeusers-header">

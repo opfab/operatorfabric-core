@@ -9,9 +9,9 @@
 <div class="modal-content entity-modal">
     <div class="modal-header">
         @if (row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.edit</span>
+        <span class="modal-title">{{ 'externalDevicesConfiguration.input.edit' | translate }}</span>
         } @if (!row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.add</span>
+        <span class="modal-title">{{ 'externalDevicesConfiguration.input.add' | translate }}</span>
         }
         <div
             id="opfab-admin-edit-btn-close"
@@ -24,8 +24,8 @@
     <div class="modal-body">
         @if (!row && usersDropdownList.length === 0 && !isLoading()) {
         <div>
-            <span style="text-align: center; font-size: 20px; padding-top: 100px" translate
-                >externalDevicesConfiguration.input.allUsersConfigured</span
+            <span style="text-align: center; font-size: 20px; padding-top: 100px"
+                >{{ 'externalDevicesConfiguration.input.allUsersConfigured' | translate }}</span
             >
         </div>
         } @if (isLoading()) {
@@ -39,8 +39,8 @@
                         <div class="col">
                             @if (row) {
                             <div class="opfab-input" style="margin-bottom: 15px">
-                                <label for="opfab-userLogin" translate
-                                    >externalDevicesConfiguration.users.userLogin</label
+                                <label for="opfab-userLogin"
+                                    >{{ 'externalDevicesConfiguration.users.userLogin' | translate }}</label
                                 >
                                 <input type="text" disabled value="{{ row.userLogin }}" />
                             </div>
@@ -79,27 +79,24 @@
                         type="button"
                         (click)="dismissModal('Cancel click')"
                         class="opfab-btn-cancel"
-                        data-dismiss="modal"
-                        translate>
-                        admin.input.close
+                        data-dismiss="modal">
+                        {{ 'admin.input.close' | translate }}
                     </button>
                     @if (!row) {
                     <button
                         id="opfab-admin-edit-btn-add"
                         [disabled]="!userdeviceForm.valid"
                         (click)="update()"
-                        class="opfab-btn"
-                        translate>
-                        externalDevicesConfiguration.input.add
+                        class="opfab-btn">
+                        {{ 'externalDevicesConfiguration.input.add' | translate }}
                     </button>
                     } @if (row) {
                     <button
                         id="opfab-admin-user-btn-save"
                         [disabled]="!userdeviceForm.valid"
                         (click)="update()"
-                        class="opfab-btn"
-                        translate>
-                        admin.input.save
+                        class="opfab-btn">
+                        {{ 'admin.input.save' | translate }}
                     </button>
                     }
                 </div>

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2022-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2022-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -10,28 +10,28 @@
 <div class="opfab-right-menu-item">
     <a id="opfab-card-create-copy" class="opfab-right-menu-link" (click)="createCopy()">
         <div class="opfab-menu-icon opfab-icon-copy"></div>
-        <div translate>{{ 'button.createCopy' }}</div>
+        <div>{{ 'button.createCopy' | translate }}</div>
     </a>
 </div>
 } @if (showEditButton) {
 <div class="opfab-right-menu-item">
     <a id="opfab-card-edit" class="opfab-right-menu-link" (click)="editCard()">
         <div class="opfab-menu-icon opfab-icon-edit"></div>
-        <div translate>{{ 'button.edit' }}</div>
+        <div>{{ 'button.edit' | translate }}</div>
     </a>
 </div>
 } @if (showDeleteButton) {
 <div class="opfab-right-menu-item">
     <a id="opfab-card-delete" class="opfab-right-menu-link" (click)="openDeleteConfirmationModal()">
         <div class="opfab-menu-icon opfab-icon-trash"></div>
-        <div translate>{{ 'button.delete' }}</div>
+        <div>{{ 'button.delete' | translate }}</div>
     </a>
 </div>
 }
 
 <ng-template #userCardEdition let-modal>
     <div class="modal-header">
-        <div translate>userCard.editTitle</div>
+        <div>{{ 'userCard.editTitle' | translate }}</div>
         <div
             id="opfab-usercard-close"
             class="opfab-close-modal-icon"
@@ -49,7 +49,7 @@
 
 <ng-template #userCardCreateCopy let-modal>
     <div class="modal-header">
-        <div translate>userCard.title</div>
+        <div>{{ 'userCard.title' | translate }}</div>
         <div
             id="opfab-usercard-close"
             class="opfab-close-modal-icon"

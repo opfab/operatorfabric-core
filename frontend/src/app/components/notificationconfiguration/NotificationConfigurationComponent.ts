@@ -10,7 +10,7 @@
 import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {NotificationConfigurationView} from 'app/components/notificationconfiguration/view/NotificationConfigurationView';
 import {NotificationConfigurationPage} from 'app/components/notificationconfiguration/view/NotificationConfigurationPage';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {NgTemplateOutlet} from '@angular/common';
 
 @Component({
@@ -18,7 +18,7 @@ import {NgTemplateOutlet} from '@angular/common';
     templateUrl: './NotificationConfigurationComponent.html',
     styleUrls: ['./NotificationConfigurationComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective, NgTemplateOutlet]
+    imports: [TranslatePipe, NgTemplateOutlet]
 })
 export class NotificationConfigurationComponent implements OnInit, AfterViewInit {
     notificationConfigurationView: NotificationConfigurationView;

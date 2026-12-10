@@ -11,14 +11,14 @@ import {TimelineButtonsComponent} from '../../../share/timeline-buttons/Timeline
 import {CustomTimelineChartComponent} from './custom-timeline-chart/CustomTimeLineChartComponent';
 import {PinnedCardsComponent} from '../pinned-cards/PinnedCardsComponent';
 
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-time-line',
     templateUrl: './TimeLineComponent.html',
     styleUrls: ['./TimeLineComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TimelineButtonsComponent, CustomTimelineChartComponent, PinnedCardsComponent, TranslateDirective]
+    imports: [TimelineButtonsComponent, CustomTimelineChartComponent, PinnedCardsComponent, TranslatePipe]
 })
 export class TimeLineComponent {
     @ViewChild('timelineButtons')

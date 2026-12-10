@@ -13,7 +13,7 @@ import {State, TypeOfStateEnum} from '@ofServices/processes/model/Processes';
 import {EntitiesService} from '@ofServices/entities/EntitiesService';
 import {ProcessesService} from '@ofServices/processes/ProcessesService';
 import {NgStyle} from '@angular/common';
-import {TranslateDirective, TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {CountDownComponent} from '../../../share/countdown/CountDownComponent';
 import {NgbPopover} from '@ng-bootstrap/ng-bootstrap';
 import {Severity} from 'app/model/Severity';
@@ -30,7 +30,7 @@ class EntityForCardHeader {
     templateUrl: './CardHeaderComponent.html',
     styleUrls: ['./CardHeaderComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslatePipe, TranslateDirective, CountDownComponent, NgbPopover, NgStyle]
+    imports: [TranslatePipe, CountDownComponent, NgbPopover, NgStyle]
 })
 export class CardHeaderComponent implements OnChanges {
     @Input() card: Card;

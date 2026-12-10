@@ -12,7 +12,7 @@ import {ConfigService} from 'app/services/config/ConfigService';
 import {Subject, debounceTime, takeUntil} from 'rxjs';
 import {FeedFilterAndSortIconsComponent} from './feed-filter-and-sort-icons/FeedFilterAndSortIconsComponent';
 import {FeedSearchComponent} from './feed-search/FeedSearchComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {OpfabEventStreamService} from '@ofServices/events/OpfabEventStreamService';
 
 @Component({
@@ -20,7 +20,7 @@ import {OpfabEventStreamService} from '@ofServices/events/OpfabEventStreamServic
     templateUrl: './FiltersComponent.html',
     styleUrls: ['./FiltersComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FeedFilterAndSortIconsComponent, FeedSearchComponent, TranslateDirective]
+    imports: [FeedFilterAndSortIconsComponent, FeedSearchComponent, TranslatePipe]
 })
 export class FiltersComponent implements OnInit, OnDestroy {
     @Input() filterActive: boolean;

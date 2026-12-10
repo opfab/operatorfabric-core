@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2018-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2018-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -51,7 +51,8 @@
                 </div>
                 } @if (!!lightCards && totalNumberOfLightsCards > lightCards.length) {
                 <div style="text-align: right; font-weight: bold; margin-top: 0px; margin-right: 10px">
-                    ... {{ totalNumberOfLightsCards - lightCards.length }} <span translate> feed.moreCards </span>
+                    ... {{ totalNumberOfLightsCards - lightCards.length }}
+                    <span> {{ 'feed.moreCards' | translate }} </span>
                 </div>
                 }
             </div>
@@ -59,7 +60,7 @@
             @if (!hideAckAllCardsFeature && !!lightCards && lightCards.length) {
             <div class="opfab-ack-all-cards">
                 <a id="opfab-feed-ack-all-link" (click)="clickOnAckAll()"
-                    ><span translate> feed.acknowledgeAllCards.label </span></a
+                    ><span> {{ 'feed.acknowledgeAllCards.label' | translate }} </span></a
                 >
             </div>
             }

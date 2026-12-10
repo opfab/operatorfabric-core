@@ -14,14 +14,14 @@ import {DateTimeFormatterService} from 'app/services/dateTimeFormatter/DateTimeF
 import {LogOption, LoggerService as logger} from 'app/services/logs/LoggerService';
 import {RealTimeDomainService} from '@ofServices/realTimeDomain/RealTimeDomainService';
 import {NgClass} from '@angular/common';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-timeline-buttons',
     templateUrl: './TimelineButtonsComponent.html',
     styleUrls: ['./TimelineButtonsComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, NgClass]
+    imports: [TranslatePipe, NgClass]
 })
 export class TimelineButtonsComponent implements OnInit, OnDestroy {
     public hideTimeLine = false;

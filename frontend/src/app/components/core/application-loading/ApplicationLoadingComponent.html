@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2022-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2022-2026, RTE (http://www.rte-france.com)                   -->
 <!-- Copyright (c) 2023, Alliander (http://www.alliander.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
@@ -21,8 +21,8 @@
 
 @if (applicationLoader.isDisconnected) {
 <div id="opfab-disconnected-message" class="opfab-disconnected-message">
-    <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px" translate>
-        global.disconnected
+    <div style="text-align: center; font-size: 16px; font-weight: bold; margin-top: 10px">
+        {{ 'global.disconnected' | translate }}
     </div>
 </div>
 } @if (applicationLoader.displayEnvironmentName && showLoginScreen) {

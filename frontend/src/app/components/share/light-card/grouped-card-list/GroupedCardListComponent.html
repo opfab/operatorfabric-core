@@ -1,5 +1,5 @@
 <!-- Copyright (c) 2022, Alliander (http://www.alliander.com)             -->
-<!-- Copyright (c) 2023-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2023-2026, RTE (http://www.rte-france.com)                   -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -16,6 +16,6 @@
 </div>
 } @if (lightCards?.length > maxVisibleCards) {
 <div style="float: right; margin-right: 20px">
-    ... {{ lightCards?.length - maxVisibleCards }} <span translate> feed.moreCards </span>
+    ... {{ lightCards?.length - maxVisibleCards }} <span> {{ 'feed.moreCards' | translate }} </span>
 </div>
 }

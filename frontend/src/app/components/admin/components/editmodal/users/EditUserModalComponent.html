@@ -1,5 +1,5 @@
 <!-- Copyright (c) 2020, RTEi (http://www.rte-international.com)           -->
-<!-- Copyright (c) 2021-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2021-2026, RTE (http://www.rte-france.com)                   -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -12,7 +12,7 @@
         @if (row) {
         <span class="modal-title">{{ row.login }}</span>
         } @else {
-        <span class="modal-title" translate>admin.input.user.add</span>
+        <span class="modal-title">{{ 'admin.input.user.add' | translate }}</span>
         }
 
         <div
@@ -30,45 +30,45 @@
                 <div class="col">
                     @if (!row) {
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-login" translate>admin.input.user.login</label>
+                        <label for="opfab-login">{{ 'admin.input.user.login' | translate }}</label>
                         <input formControlName="login" name="login" id="opfab-login" type="text" />
                     </div>
                     } @if (login.invalid) {
                     <div class="opfab-admin-input-invalid">
                         @if (login.errors.required) {
-                        <div translate>admin.input.login.required</div>
+                        <div>{{ 'admin.input.login.required' | translate }}</div>
                         } @if (login.errors.minlength) {
-                        <div translate>admin.input.login.minLength</div>
+                        <div>{{ 'admin.input.login.minLength' | translate }}</div>
                         } @if (login.errors.pattern) {
-                        <div translate>admin.input.login.pattern</div>
+                        <div>{{ 'admin.input.login.pattern' | translate }}</div>
                         } @if (login.errors.uniqueLoginViolation) {
-                        <div translate>admin.input.login.alreadyExisting</div>
+                        <div>{{ 'admin.input.login.alreadyExisting' | translate }}</div>
                         }
                     </div>
                     }
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-firstName" translate>admin.input.user.firstName</label>
+                        <label for="opfab-firstName">{{ 'admin.input.user.firstName' | translate }}</label>
                         <input formControlName="firstName" name="firstName" id="opfab-firstName" type="text" />
                     </div>
 
                     @if (firstName.invalid) {
                     <div class="opfab-admin-input-invalid">
                         @if (firstName.errors.required) {
-                        <div translate>admin.input.firstName.required</div>
+                        <div>{{ 'admin.input.firstName.required' | translate }}</div>
                         }
                     </div>
                     }
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-lastName" translate>admin.input.user.lastName</label>
+                        <label for="opfab-lastName">{{ 'admin.input.user.lastName' | translate }}</label>
                         <input formControlName="lastName" name="lastName" id="opfab-lastName" type="text" />
                     </div>
 
                     @if (lastName.invalid) {
                     <div class="opfab-admin-input-invalid">
                         @if (lastName.errors.required) {
-                        <div translate>admin.input.lastName.required</div>
+                        <div>{{ 'admin.input.lastName.required' | translate }}</div>
                         }
                     </div>
                     }
@@ -96,18 +96,18 @@
                     </div>
 
                     <div class="opfab-input opfab-edit-row">
-                        <label for="opfab-comment" translate>admin.input.user.comment</label>
+                        <label for="opfab-comment">{{ 'admin.input.user.comment' | translate }}</label>
                         <input formControlName="comment" name="comment" id="opfab-comment" type="text" />
                     </div>
                     <div class="opfab-settings-item">
                         <div class="opfab-input">
-                            <label for="opfab-setting-email" translate>settings.email</label>
+                            <label for="opfab-setting-email">{{ 'settings.email' | translate }}</label>
                             <input id="opfab-email" type="email" formControlName="email" autocomplete="off" />
                         </div>
                         @if (email.invalid) {
                         <div class="opfab-input-invalid" style="margin-top: 0px">
                             @if (email.errors.email) {
-                            <div translate>settings.input.errors.invalidEmail</div>
+                            <div>{{ 'settings.input.errors.invalidEmail' | translate }}</div>
                             }
                         </div>
                         }
@@ -122,28 +122,17 @@
                 type="button"
                 (click)="dismissModal('Cancel click')"
                 class="opfab-btn-cancel"
-                data-dismiss="modal"
-                translate>
-                admin.input.close
+                data-dismiss="modal">
+                {{ 'admin.input.close' | translate }}
             </button>
 
             @if (!row) {
-            <button
-                id="opfab-admin-user-btn-add"
-                [disabled]="!userForm.valid"
-                (click)="update()"
-                class="opfab-btn"
-                translate>
-                admin.input.user.add
+            <button id="opfab-admin-user-btn-add" [disabled]="!userForm.valid" (click)="update()" class="opfab-btn">
+                {{ 'admin.input.user.add' | translate }}
             </button>
             } @if (row) {
-            <button
-                id="opfab-admin-user-btn-save"
-                [disabled]="!userForm.valid"
-                (click)="update()"
-                class="opfab-btn"
-                translate>
-                admin.input.save
+            <button id="opfab-admin-user-btn-save" [disabled]="!userForm.valid" (click)="update()" class="opfab-btn">
+                {{ 'admin.input.save' | translate }}
             </button>
             }
         </div>

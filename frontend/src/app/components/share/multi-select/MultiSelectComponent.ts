@@ -19,7 +19,7 @@ import {
     ChangeDetectionStrategy
 } from '@angular/core';
 import {UntypedFormGroup} from '@angular/forms';
-import {TranslateService, TranslateDirective} from '@ngx-translate/core';
+import {TranslateService, TranslatePipe} from '@ngx-translate/core';
 import {MultiSelectConfig, MultiSelectOption} from 'app/components/share/multi-select/model/MultiSelect';
 import * as _ from 'lodash-es';
 
@@ -29,7 +29,7 @@ declare const VirtualSelect: any;
     selector: 'of-multi-select ',
     templateUrl: './MultiSelectComponent.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class MultiSelectComponent implements AfterViewInit, OnDestroy, OnChanges {
     private readonly translateService = inject(TranslateService);

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2022-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2022-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -6,14 +6,14 @@
 <!-- SPDX-License-Identifier: MPL-2.0                                      -->
 <!-- This file is part of the OperatorFabric project.                      -->
 
-<div class="opfab-activityarea-title" translate>{{ titleI18nKey }}</div>
+<div class="opfab-activityarea-title">{{ titleI18nKey | translate }}</div>
 
 @if (!isScreenLoaded) {
 <of-spinner></of-spinner>
 } @if (activityAreaPage?.activityAreaClusters?.length === 0) {
 <div>
-    <div id="opfab-no-activityarea" style="text-align: center; font-size: 20px; padding-top: 100px" translate>
-        activityArea.noAreaAvailable
+    <div id="opfab-no-activityarea" style="text-align: center; font-size: 20px; padding-top: 100px">
+        {{ 'activityArea.noAreaAvailable' | translate }}
     </div>
 </div>
 } @if (activityAreaPage?.activityAreaClusters?.length) {
@@ -98,7 +98,7 @@
 
         @if (displaySendResultError) {
         <div>
-            <h4 translate style="text-align: center" class="text-danger">{{ messageAfterSavingSettings }}</h4>
+            <h4 style="text-align: center" class="text-danger">{{ messageAfterSavingSettings | translate }}</h4>
         </div>
         }
         <div style="text-align: center; width: 100%">
@@ -108,9 +108,8 @@
                 type="button"
                 class="opfab-btn"
                 (click)="openConfirmSaveSettingsModal()"
-                style="text-align: center; min-width: 243px"
-                translate>
-                shared.confirmSettings
+                style="text-align: center; min-width: 243px">
+                {{ 'shared.confirmSettings' | translate }}
             </button>
         </div>
     </form>

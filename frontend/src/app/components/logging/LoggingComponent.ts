@@ -37,7 +37,7 @@ import {CardsService} from '@ofServices/cards/CardsService';
 
 import {SpinnerComponent} from '../share/spinner/SpinnerComponent';
 import {LoggingTableComponent} from './components/logging-table/LoggingTableComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {BusinessConfigAPI} from 'app/api/BusinessConfigApi';
 import {UserPreferencesService} from '@ofServices/userPreferences/UserPreferencesService';
 import {TranslationService} from '@ofServices/translation/TranslationService';
@@ -54,7 +54,7 @@ import {TranslationService} from '@ofServices/translation/TranslationService';
         SpinnerComponent,
         LoggingTableComponent,
 
-        TranslateDirective
+        TranslatePipe
     ]
 })
 export class LoggingComponent implements OnDestroy, OnInit, AfterViewInit {

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2023-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2023-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -20,27 +20,24 @@
                     <a
                         id="opfab-processmonitoring-period-year"
                         [ngClass]="yearButtonClicked ? 'link-selected' : 'link-unselect'"
-                        (click)="changeDateBoundsFollowingPeriodClicked('year')"
-                        translate>
-                        timeline.buttonTitle.Y
+                        (click)="changeDateBoundsFollowingPeriodClicked('year')">
+                        {{ 'timeline.buttonTitle.Y' | translate }}
                     </a>
                 </li>
                 <li>
                     <a
                         id="opfab-processmonitoring-period-month"
                         [ngClass]="monthButtonClicked ? 'link-selected' : 'link-unselect'"
-                        (click)="changeDateBoundsFollowingPeriodClicked('month')"
-                        translate>
-                        timeline.buttonTitle.M
+                        (click)="changeDateBoundsFollowingPeriodClicked('month')">
+                        {{ 'timeline.buttonTitle.M' | translate }}
                     </a>
                 </li>
                 <li>
                     <a
                         id="opfab-processmonitoring-period-week"
                         [ngClass]="weekButtonClicked ? 'link-selected' : 'link-unselect'"
-                        (click)="changeDateBoundsFollowingPeriodClicked('week')"
-                        translate>
-                        timeline.buttonTitle.W
+                        (click)="changeDateBoundsFollowingPeriodClicked('week')">
+                        {{ 'timeline.buttonTitle.W' | translate }}
                     </a>
                 </li>
                 <li>
@@ -125,8 +122,8 @@
                 class="opfab-date-range-input opfab-input"
                 style="margin-top: 28px; margin-bottom: 130px; width: 260px; margin-left: 40px"
                 [formGroup]="this.processMonitoringForm">
-                <label class="opfab-date-range-label" for="opfab-active-date-range" translate
-                    >shared.filters.activeDateRange
+                <label class="opfab-date-range-label" for="opfab-active-date-range"
+                    >{{ 'shared.filters.activeDateRange' | translate }}
                 </label>
                 <input
                     id="opfab-active-date-range"
@@ -148,8 +145,7 @@
                     id="opfab-process-monitoring-see-only-cards-i-am-recipient-of-checkbox"
                     style="margin-left: 10px; max-width: 200px"
                     class="opfab-checkbox"
-                    translate
-                    >shared.adminMode
+                    >{{ 'shared.adminMode' | translate }}
                     <input
                         type="checkbox"
                         (click)="toggleAdminMode()"
@@ -159,15 +155,11 @@
                 </label>
                 }
                 <div style="display: flex; margin-top: 50px">
-                    <button id="opfab-process-monitoring-btn-search" class="opfab-btn" (click)="search()" translate>
-                        button.search
+                    <button id="opfab-process-monitoring-btn-search" class="opfab-btn" (click)="search()">
+                        {{ 'button.search' | translate }}
                     </button>
-                    <button
-                        id="opfab-process-monitoring-btn-reset"
-                        class="opfab-btn-cancel"
-                        (click)="resetForm()"
-                        translate>
-                        button.reset
+                    <button id="opfab-process-monitoring-btn-reset" class="opfab-btn-cancel" (click)="resetForm()">
+                        {{ 'button.reset' | translate }}
                     </button>
                 </div>
             </div>
@@ -175,11 +167,8 @@
     </div>
     } @else {
 
-    <div
-        id="opfab-no-process-state-available"
-        style="text-align: center; font-size: 20px; padding-top: 100px"
-        translate>
-        shared.noProcessStateAvailable
+    <div id="opfab-no-process-state-available" style="text-align: center; font-size: 20px; padding-top: 100px">
+        {{ 'shared.noProcessStateAvailable' | translate }}
     </div>
 
     }
@@ -196,8 +185,8 @@
 <div [hidden]="technicalError || !firstQueryHasResults">
     @if (isMapEnabled) {
     <div style="display: flex; justify-content: flex-start; margin-left: 5%; margin-right: 5%">
-        <label id="opfab-show-map" style="font-weight: bold; margin-left: 5px" class="opfab-checkbox" translate
-            >processMonitoring.viewResultOnMap
+        <label id="opfab-show-map" style="font-weight: bold; margin-left: 5px" class="opfab-checkbox"
+            >{{ 'processMonitoring.viewResultOnMap' | translate }}
             <input type="checkbox" (click)="toggleShowMap()" [checked]="isMapViewActivated" />
             <span class="opfab-checkbox-checkmark"></span>
         </label>
@@ -229,9 +218,9 @@
 </div>
 } @if ( document.getElementById('opfab-no-process-state-available') === null && firstQueryHasBeenDone &&
 !firstQueryHasResults && !loadingInProgress ) {
-<div style="text-align: center; font-size: 20px" translate>shared.noResult</div>
+<div style="text-align: center; font-size: 20px">{{ 'shared.noResult' | translate }}</div>
 } @if (technicalError) {
-<div style="text-align: center; font-size: 20px" translate>shared.error.technicalError</div>
+<div style="text-align: center; font-size: 20px">{{ 'shared.error.technicalError' | translate }}</div>
 }
 
 <ng-template #exportInProgress let-modal>

@@ -16,7 +16,7 @@ import {EntitiesService} from '@ofServices/entities/EntitiesService';
 import {Entity} from '@ofServices/entities/model/Entity';
 import {MultiSelectConfig, MultiSelectOption} from 'app/components/share/multi-select/model/MultiSelect';
 import {SupervisedEntitiesService} from '@ofServices/admin/SupervisedEntitiesService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MultiSelectComponent} from '../../../../share/multi-select/MultiSelectComponent';
 import {CrudUtilities} from '@ofServices/admin/CrudUtils';
 
@@ -25,7 +25,7 @@ import {CrudUtilities} from '@ofServices/admin/CrudUtils';
     templateUrl: './EditSupervisedEntityModalComponent.html',
     styleUrls: ['./EditSupervisedEntityModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, FormsModule, ReactiveFormsModule, MultiSelectComponent]
+    imports: [TranslatePipe, FormsModule, ReactiveFormsModule, MultiSelectComponent]
 })
 export class EditSupervisedEntityModalComponent implements OnInit {
     private readonly activeModal = inject(NgbActiveModal);

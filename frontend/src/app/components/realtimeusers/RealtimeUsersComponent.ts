@@ -14,7 +14,7 @@ import {MultiSelectConfig} from 'app/components/share/multi-select/model/MultiSe
 import {ConfigServer} from '@ofServices/config/server/ConfigServer';
 import {RealtimeUsersView} from 'app/components/realtimeusers/view/RealtimeUsersView';
 import {RealtimePage} from 'app/components/realtimeusers/view/RealtimePage';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SpinnerComponent} from '../share/spinner/SpinnerComponent';
 import {MultiSelectComponent} from '../share/multi-select/MultiSelectComponent';
 
@@ -23,7 +23,7 @@ import {MultiSelectComponent} from '../share/multi-select/MultiSelectComponent';
     templateUrl: './RealtimeUsersComponent.html',
     styleUrls: ['./RealtimeUsersComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, FormsModule, ReactiveFormsModule, SpinnerComponent, MultiSelectComponent]
+    imports: [TranslatePipe, FormsModule, ReactiveFormsModule, SpinnerComponent, MultiSelectComponent]
 })
 export class RealtimeUsersComponent implements OnInit, OnDestroy {
     private readonly configServer = inject(ConfigServer);

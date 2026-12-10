@@ -23,7 +23,7 @@ import {NgbModal, NgbModalOptions, NgbModalRef, NgbPopover} from '@ng-bootstrap/
 import {SelectedCardService} from '@ofServices/selectedCard/SelectedCardService';
 import {ConfigService} from 'app/services/config/ConfigService';
 import {TimelineButtonsComponent} from '../share/timeline-buttons/TimelineButtonsComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {NgClass} from '@angular/common';
 import {CardComponent} from '../card/CardComponent';
 import {NavigationService} from '@ofServices/navigation/NavigationService';
@@ -35,7 +35,7 @@ declare const opfab: any;
     templateUrl: './DashboardComponent.html',
     styleUrls: ['./DashboardComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TimelineButtonsComponent, TranslateDirective, NgClass, NgbPopover, CardComponent]
+    imports: [TimelineButtonsComponent, TranslatePipe, NgClass, NgbPopover, CardComponent]
 })
 export class DashboardComponent implements OnInit, OnDestroy {
     private readonly modalService = inject(NgbModal);

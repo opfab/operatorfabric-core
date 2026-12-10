@@ -39,7 +39,7 @@ import {EntitiesService} from '@ofServices/entities/EntitiesService';
 import {ConfigService} from 'app/services/config/ConfigService';
 import {UsersService} from '@ofServices/users/UsersService';
 import {NgClass} from '@angular/common';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SimplifiedCardViewComponent} from '../share/simplified-card-view/SimplifiedCardViewComponent';
 import {SpinnerComponent} from '../share/spinner/SpinnerComponent';
 import {LightCardModule} from '../share/light-card/LightCardModule';
@@ -51,7 +51,7 @@ import {Entity} from '@ofServices/entities/model/Entity';
     styleUrls: ['./UserCardComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-        TranslateDirective,
+        TranslatePipe,
         FormsModule,
         ReactiveFormsModule,
         MultiSelectComponent,

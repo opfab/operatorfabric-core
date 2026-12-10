@@ -10,14 +10,14 @@
 import {ChangeDetectionStrategy, Component, OnInit, Renderer2, inject} from '@angular/core';
 
 import {Clipboard} from '@angular/cdk/clipboard';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {TranslationService} from '@ofServices/translation/TranslationService';
 
 @Component({
     selector: 'of-richtext-helper',
     templateUrl: './RichTextComponent.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class RichTextComponent implements OnInit {
     private readonly clipboard = inject(Clipboard);

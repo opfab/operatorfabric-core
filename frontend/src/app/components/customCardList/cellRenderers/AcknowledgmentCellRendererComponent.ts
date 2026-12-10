@@ -10,7 +10,7 @@
 import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {ICellRendererAngularComp} from 'ag-grid-angular';
 import {ICellRendererParams} from 'ag-grid-community';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 import {NgbPopover} from '@ng-bootstrap/ng-bootstrap';
 
@@ -18,7 +18,7 @@ import {NgbPopover} from '@ng-bootstrap/ng-bootstrap';
     selector: 'of-acknowledgment-cell-renderer',
     templateUrl: './AcknowledgmentCellRendererComponent.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, NgbPopover]
+    imports: [TranslatePipe, NgbPopover]
 })
 export class AcknowledgmentCellRendererComponent implements ICellRendererAngularComp {
     public params: any;

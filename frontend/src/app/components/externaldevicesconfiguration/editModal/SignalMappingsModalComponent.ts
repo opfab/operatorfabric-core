@@ -23,7 +23,7 @@ import {ExternalDevicesService} from '@ofServices/notifications/ExternalDevicesS
 import {SignalMapping} from '@ofServices/notifications/model/ExternalDevices';
 import {Observable, of} from 'rxjs';
 
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SpinnerComponent} from '../../share/spinner/SpinnerComponent';
 
 @Component({
@@ -31,7 +31,7 @@ import {SpinnerComponent} from '../../share/spinner/SpinnerComponent';
     templateUrl: './SignalMappingsModalComponent.html',
     styleUrls: ['./ExternalDevicesConfigurationModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, SpinnerComponent, FormsModule, ReactiveFormsModule]
+    imports: [TranslatePipe, SpinnerComponent, FormsModule, ReactiveFormsModule]
 })
 export class SignalMappingsModalComponent implements OnInit {
     private readonly activeModal = inject(NgbActiveModal);

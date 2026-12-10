@@ -39,7 +39,7 @@ import {SoundServer} from '@ofServices/notifications/server/SoundServer';
 
 import {LoadingInProgressComponent} from './loading-in-progress/LoadingInProgressComponent';
 import {LoginComponent} from './login/LoginComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {HandlebarsTemplateServer} from '@ofServices/handlebars/server/HandlebarsTemplateServer';
 import {UserActionLogsServer} from '@ofServices/userActionLogs/server/UserActionLogsServer';
 import {loadBuiltInTemplates} from 'app/builtInTemplates/TemplatesLoader';
@@ -55,7 +55,7 @@ import {loadBuiltInTemplates} from 'app/builtInTemplates/TemplatesLoader';
         LoginComponent,
         ActivityAreaChoiceAfterLoginComponent,
 
-        TranslateDirective
+        TranslatePipe
     ]
 })
 export class ApplicationLoadingComponent implements OnInit {

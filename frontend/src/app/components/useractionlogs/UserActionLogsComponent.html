@@ -52,7 +52,7 @@
 
     <div style="display: flex; margin-top: 39px">
         <div class="opfab-input opfab-useractionlogs-date-range-picker" [formGroup]="this.userActionLogsForm">
-            <label for="opfab-date-range" translate>useractionlogs.filters.dateRange</label>
+            <label for="opfab-date-range">{{ 'useractionlogs.filters.dateRange' | translate }}</label>
             <input
                 id="opfab-date-range"
                 type="button"
@@ -68,11 +68,11 @@
     </div>
 
     <div style="margin-top: 30px; margin-left: 60px; min-width: 320px">
-        <button id="opfab-useractionlogs-btn-search" class="opfab-btn" (click)="search(false)" translate>
-            button.search
+        <button id="opfab-useractionlogs-btn-search" class="opfab-btn" (click)="search(false)">
+            {{ 'button.search' | translate }}
         </button>
-        <button id="opfab-useractionlogs-btn-reset" class="opfab-btn-cancel" (click)="reset()" translate>
-            button.reset
+        <button id="opfab-useractionlogs-btn-reset" class="opfab-btn-cancel" (click)="reset()">
+            {{ 'button.reset' | translate }}
         </button>
     </div>
 </div>
@@ -118,11 +118,11 @@
                     <option [value]="option" [attr.selected]="option === pageSize ? true : null">{{ option }}</option>
                     }
                 </select>
-                <label for="opfab-page-size-select" translate>&nbsp;shared.pageSize</label>
+                <label for="opfab-page-size-select">&nbsp;{{ 'shared.pageSize' | translate }}</label>
             </div>
 
             <div id="opfab-user-actions-logs-results-number" style="margin-top: 17px; white-space: nowrap">
-                <span translate> shared.resultsNumber </span> : {{ userActionLogsResult.data.totalElements }}
+                <span> {{ 'shared.resultsNumber' | translate }} </span> : {{ userActionLogsResult.data.totalElements }}
             </div>
             <div style="width: 40%; margin-top: 3px">
                 @if(userActionLogsResult.data.totalPages > 1) {
@@ -142,7 +142,7 @@
                     class="opfab-useractionlogs-export-btn"
                     (click)="export()">
                     <span class="opfab-icon-export-data"></span>
-                    <span style="font-weight: bold" translate> shared.exportToExcel </span>
+                    <span style="font-weight: bold"> {{ 'shared.exportToExcel' | translate }} </span>
                 </div>
             </div>
         </div>
