@@ -11,14 +11,14 @@ import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject} f
 import {I18n} from 'app/model/I18n';
 import {ModalService} from '@ofServices/modal/ModalService';
 import {SessionManagerService} from '@ofServices/sessionManager/SessionManagerService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-session-end',
     styleUrls: ['./SessionEndComponent.scss'],
     templateUrl: './SessionEndComponent.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class SessionEndComponent implements OnInit {
     private readonly changeDetector = inject(ChangeDetectorRef);

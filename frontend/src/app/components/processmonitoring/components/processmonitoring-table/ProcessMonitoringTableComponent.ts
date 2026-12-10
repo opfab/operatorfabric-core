@@ -17,7 +17,7 @@ import {
     ViewChild,
     inject
 } from '@angular/core';
-import {TranslateService, TranslateDirective} from '@ngx-translate/core';
+import {TranslateService, TranslatePipe} from '@ngx-translate/core';
 import {
     ColDef,
     GridOptions,
@@ -47,7 +47,7 @@ import {SetFilterComponent} from './SetFilterComponent';
     templateUrl: './ProcessMonitoringTableComponent.html',
     styleUrls: ['./ProcessMonitoringTableComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [AgGridAngular, TranslateDirective, NgbPagination, CardComponent]
+    imports: [AgGridAngular, TranslatePipe, NgbPagination, CardComponent]
 })
 export class ProcessmonitoringTableComponent {
     private readonly translate = inject(TranslateService);

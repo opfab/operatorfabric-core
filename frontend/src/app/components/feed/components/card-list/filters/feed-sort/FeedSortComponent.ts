@@ -14,14 +14,14 @@ import {takeUntil} from 'rxjs/operators';
 import {UserPreferencesService} from '@ofServices/userPreferences/UserPreferencesService';
 import {FilteredLightCardsStore} from '../../../../../../store/lightcards/FilteredLightcardsStore';
 import {OpfabStore} from '../../../../../../store/OpfabStore';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-feed-sort',
     templateUrl: './FeedSortComponent.html',
     styleUrls: ['./FeedSortComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, FormsModule, ReactiveFormsModule]
+    imports: [TranslatePipe, FormsModule, ReactiveFormsModule]
 })
 export class FeedSortComponent implements OnInit, OnDestroy {
     @Input() defaultSorting: string;

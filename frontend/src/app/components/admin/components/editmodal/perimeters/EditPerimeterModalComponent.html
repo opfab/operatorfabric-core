@@ -1,5 +1,5 @@
 <!-- Copyright (c) 2020, RTEi (http://www.rte-international.com)           -->
-<!-- Copyright (c) 2021-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2021-2026, RTE (http://www.rte-france.com)                   -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -12,7 +12,7 @@
         @if (row) {
         <span class="modal-title">{{ row.id }}</span>
         } @else {
-        <span class="modal-title" translate>admin.input.perimeter.add</span>
+        <span class="modal-title">{{ 'admin.input.perimeter.add' | translate }}</span>
         }
         <div
             id="opfab-admin-edit-perimeter-btn-close"
@@ -28,17 +28,17 @@
                 <div class="col">
                     @if (!row) {
                     <div class="opfab-input opfab-edit-row" style="position: relative">
-                        <label for="opfab-id" translate>admin.input.perimeter.id</label>
+                        <label for="opfab-id">{{ 'admin.input.perimeter.id' | translate }}</label>
                         <input formControlName="id" name="id" id="opfab-id" type="text" />
                     </div>
                     } @if (id.invalid) {
                     <div class="opfab-admin-input-invalid">
                         @if (id.errors.required) {
-                        <div translate>admin.input.id.required</div>
+                        <div>{{ 'admin.input.id.required' | translate }}</div>
                         } @if (id.errors.minlength) {
-                        <div translate>admin.input.id.minLength</div>
+                        <div>{{ 'admin.input.id.minLength' | translate }}</div>
                         } @if (id.errors.pattern) {
-                        <div translate>admin.input.id.pattern</div>
+                        <div>{{ 'admin.input.id.pattern' | translate }}</div>
                         }
                     </div>
                     }
@@ -82,9 +82,8 @@
                             <label
                                 [for]="'opfab-admin-perimeter-filtering-notification-allowed' + i"
                                 class="opfab-checkbox"
-                                style="white-space: pre-line; margin: auto"
-                                translate>
-                                admin.input.perimeter.filteringNotificationAllowed
+                                style="white-space: pre-line; margin: auto">
+                                {{ 'admin.input.perimeter.filteringNotificationAllowed' | translate }}
                                 <input
                                     [formControlName]="'filteringNotificationAllowed' + i"
                                     [name]="'filteringNotificationAllowed' + i"
@@ -111,9 +110,8 @@
                 type="button"
                 (click)="dismissModal('Cancel click')"
                 class="opfab-btn-cancel"
-                data-dismiss="modal"
-                translate>
-                admin.input.close
+                data-dismiss="modal">
+                {{ 'admin.input.close' | translate }}
             </button>
 
             @if (!row) {
@@ -121,18 +119,16 @@
                 id="opfab-admin-perimeter-btn-add"
                 [disabled]="!perimeterForm.valid"
                 (click)="create()"
-                class="opfab-btn"
-                translate>
-                admin.input.perimeter.add
+                class="opfab-btn">
+                {{ 'admin.input.perimeter.add' | translate }}
             </button>
             } @if (row) {
             <button
                 id="opfab-admin-perimeter-btn-save"
                 [disabled]="!perimeterForm.valid"
                 (click)="update()"
-                class="opfab-btn"
-                translate>
-                admin.input.save
+                class="opfab-btn">
+                {{ 'admin.input.save' | translate }}
             </button>
             }
         </div>

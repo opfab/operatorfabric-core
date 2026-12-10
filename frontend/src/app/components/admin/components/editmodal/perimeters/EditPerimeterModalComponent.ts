@@ -25,7 +25,7 @@ import {Process} from '@ofServices/processes/model/Processes';
 import {MessageLevel} from '@ofServices/alerteMessage/model/Message';
 import {MultiSelectConfig} from 'app/components/share/multi-select/model/MultiSelect';
 import {AlertMessageService} from '@ofServices/alerteMessage/AlertMessageService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MultiSelectComponent} from '../../../../share/multi-select/MultiSelectComponent';
 
 @Component({
@@ -33,7 +33,7 @@ import {MultiSelectComponent} from '../../../../share/multi-select/MultiSelectCo
     templateUrl: './EditPerimeterModalComponent.html',
     styleUrls: ['./EditPerimeterModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective, FormsModule, ReactiveFormsModule, MultiSelectComponent]
+    imports: [TranslatePipe, FormsModule, ReactiveFormsModule, MultiSelectComponent]
 })
 export class EditPerimeterModalComponent implements OnInit {
     private readonly activeModal = inject(NgbActiveModal);

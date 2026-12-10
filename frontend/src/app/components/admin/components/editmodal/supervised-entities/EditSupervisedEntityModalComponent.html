@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2023-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2023-2026, RTE (http://www.rte-france.com)                   -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -11,7 +11,7 @@
         @if (row) {
         <span class="modal-title">{{ entityName }}</span>
         } @else {
-        <span class="modal-title" translate>admin.input.{{ type }}.add</span>
+        <span class="modal-title">{{ 'admin.input.' + type + '.add' | translate }}</span>
         }
         <div
             id="opfab-admin-edit-btn-close"
@@ -23,8 +23,8 @@
     </div>
     <div class="modal-body">
         @if (allEntitiesSupervised) {
-        <span style="text-align: center; font-size: 20px; padding-top: 100px" translate>
-            admin.input.supervisedEntity.allEntitiesSupervised
+        <span style="text-align: center; font-size: 20px; padding-top: 100px">
+            {{ 'admin.input.supervisedEntity.allEntitiesSupervised' | translate }}
         </span>
         } @else {
         <div style="padding-top: 10px">
@@ -64,9 +64,8 @@
                     type="button"
                     (click)="dismissModal('Cancel click')"
                     class="opfab-btn-cancel"
-                    data-dismiss="modal"
-                    translate>
-                    admin.input.close
+                    data-dismiss="modal">
+                    {{ 'admin.input.close' | translate }}
                 </button>
 
                 @if (!row) {
@@ -74,18 +73,16 @@
                     id="opfab-admin-edit-btn-add"
                     [disabled]="!entityForm.valid"
                     (click)="update()"
-                    class="opfab-btn"
-                    translate>
-                    admin.input.{{ type }}.add
+                    class="opfab-btn">
+                    {{ 'admin.input.' + type + '.add' | translate }}
                 </button>
                 } @if (row) {
                 <button
                     id="opfab-admin-entity-btn-save"
                     [disabled]="!entityForm.valid"
                     (click)="update()"
-                    class="opfab-btn"
-                    translate>
-                    admin.input.save
+                    class="opfab-btn">
+                    {{ 'admin.input.save' | translate }}
                 </button>
                 }
             </div>

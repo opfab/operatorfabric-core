@@ -24,7 +24,7 @@ import {AdminItemType, SharingService} from '../../../services/SharingService';
 import {CrudService} from '@ofServices/admin/CrudService';
 import {EntitiesService} from '@ofServices/entities/EntitiesService';
 import {Entity} from '@ofServices/entities/model/Entity';
-import {TranslateService, TranslateDirective} from '@ngx-translate/core';
+import {TranslateService, TranslatePipe} from '@ngx-translate/core';
 import {MultiSelectConfig, MultiSelectOption} from 'app/components/share/multi-select/model/MultiSelect';
 import {User} from '@ofServices/users/model/User';
 import {UsersService} from '@ofServices/users/UsersService';
@@ -38,7 +38,7 @@ import {TranslationService} from '@ofServices/translation/TranslationService';
     templateUrl: './EditEntityModalComponent.html',
     styleUrls: ['./EditEntityModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective, FormsModule, ReactiveFormsModule, MultiSelectComponent]
+    imports: [TranslatePipe, FormsModule, ReactiveFormsModule, MultiSelectComponent]
 })
 export class EditEntityModalComponent implements OnInit {
     private readonly translate = inject(TranslateService);

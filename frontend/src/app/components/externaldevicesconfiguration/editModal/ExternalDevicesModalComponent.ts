@@ -24,7 +24,7 @@ import {DeviceConfiguration} from '@ofServices/notifications/model/ExternalDevic
 import {MultiSelectConfig} from 'app/components/share/multi-select/model/MultiSelect';
 import {Observable, of} from 'rxjs';
 
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SpinnerComponent} from '../../share/spinner/SpinnerComponent';
 import {MultiSelectComponent} from '../../share/multi-select/MultiSelectComponent';
 
@@ -33,7 +33,7 @@ import {MultiSelectComponent} from '../../share/multi-select/MultiSelectComponen
     templateUrl: './ExternalDevicesModalComponent.html',
     styleUrls: ['./ExternalDevicesConfigurationModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, SpinnerComponent, FormsModule, ReactiveFormsModule, MultiSelectComponent]
+    imports: [TranslatePipe, SpinnerComponent, FormsModule, ReactiveFormsModule, MultiSelectComponent]
 })
 export class ExternaldevicesModalComponent implements OnInit {
     private readonly activeModal = inject(NgbActiveModal);

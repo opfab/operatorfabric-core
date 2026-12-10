@@ -10,13 +10,13 @@
 import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {ICellRendererAngularComp} from 'ag-grid-angular';
 import {ICellRendererParams} from 'ag-grid-community';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-signal-mappings-cell-renderer',
     templateUrl: './SignalMappingsCellRendererComponent.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class SignalMappingsCellRendererComponent implements ICellRendererAngularComp {
     supportedSignals: Map<string, number>;

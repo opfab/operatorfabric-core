@@ -31,7 +31,7 @@ import {User} from '@ofServices/users/model/User';
 import {PermissionEnum} from '@ofServices/groups/model/PermissionEnum';
 import {Observable, of} from 'rxjs';
 import {AlertMessageService} from '@ofServices/alerteMessage/AlertMessageService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MultiSelectComponent} from '../../../../share/multi-select/MultiSelectComponent';
 
 @Component({
@@ -39,7 +39,7 @@ import {MultiSelectComponent} from '../../../../share/multi-select/MultiSelectCo
     templateUrl: './EditGroupModalComponent.html',
     styleUrls: ['./EditGroupModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective, FormsModule, ReactiveFormsModule, MultiSelectComponent]
+    imports: [TranslatePipe, FormsModule, ReactiveFormsModule, MultiSelectComponent]
 })
 export class EditGroupModalComponent implements OnInit {
     private readonly activeModal = inject(NgbActiveModal);

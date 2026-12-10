@@ -21,7 +21,7 @@ import {ModalService} from '@ofServices/modal/ModalService';
 import {I18n} from 'app/model/I18n';
 import {CardBodyComponent} from './components/card-body/CardBodyComponent';
 import {SpinnerComponent} from '../share/spinner/SpinnerComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {ConfigService} from 'app/services/config/ConfigService';
 import {NavigationService} from '@ofServices/navigation/NavigationService';
 
@@ -30,7 +30,7 @@ import {NavigationService} from '@ofServices/navigation/NavigationService';
     templateUrl: './CardComponent.html',
     styleUrls: ['./CardComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CardBodyComponent, SpinnerComponent, TranslateDirective]
+    imports: [CardBodyComponent, SpinnerComponent, TranslatePipe]
 })
 export class CardComponent implements OnInit, OnDestroy {
     protected modalService = inject(NgbModal);

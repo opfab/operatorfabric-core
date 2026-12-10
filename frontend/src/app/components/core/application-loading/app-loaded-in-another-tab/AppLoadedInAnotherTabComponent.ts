@@ -16,7 +16,7 @@ import {SoundNotificationService} from '@ofServices/notifications/SoundNotificat
 import {OpfabEventStreamService} from '@ofServices/events/OpfabEventStreamService';
 import {ModalService} from '../../../../services/modal/ModalService';
 import {I18n} from 'app/model/I18n';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 /** This component checks if the url of opfab is already in use
  *  in the browser (there should not be several accounts connected
@@ -30,7 +30,7 @@ import {TranslateDirective} from '@ngx-translate/core';
     styleUrls: ['./AppLoadedInAnotherTabComponent.scss'],
     templateUrl: './AppLoadedInAnotherTabComponent.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class AppLoadedInAnotherTabComponent extends ApplicationLoadingComponent {
     private readonly urlLockService = inject(UrlLockService);

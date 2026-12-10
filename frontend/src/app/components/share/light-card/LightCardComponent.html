@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2018-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2018-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -32,14 +32,14 @@
                             style="padding: 0.25rem">
                             <em style="color: var(--opfab-color-blue)" class="fa fa-reply"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span translate>shared.tips.hasAResponseFromYourEntity</span>
+                                <span>{{ 'shared.tips.hasAResponseFromYourEntity' | translate }}</span>
                             </div>
                         </span>
                         } @if (this.lightCard.hasBeenAcknowledged) {
                         <span class="opfab-tooltip" style="padding: 0.25rem">
                             <em style="color: var(--opfab-color-blue)" class="fa fa-check"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span translate>feed.tips.acknowledged</span>
+                                <span>{{ 'feed.tips.acknowledged' | translate }}</span>
                             </div>
                         </span>
                         } @if (showGroupedCardsIcon) {
@@ -51,14 +51,14 @@
                                 [class.fa-angle-down]="open"
                                 [class.fa-angle-left]="!open || !groupedCardsVisible"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span translate>feed.tips.seeGroupedCards</span>
+                                <span>{{ 'feed.tips.seeGroupedCards' | translate }}</span>
                             </div>
                         </span>
                         } @if (isGeoMapEnabled && hasGeoLocation) {
                         <span class="opfab-tooltip" (click)="zoomToLocation($event)" style="padding: 0.25rem">
                             <em style="color: var(--opfab-color-blue)" class="fa fa-location-crosshairs"></em>
                             <div class="opfab-tooltip-content left opfab-lightcard-tooltip">
-                                <span translate>feed.tips.seeGeolocation</span>
+                                <span>{{ 'feed.tips.seeGeolocation' | translate }}</span>
                             </div>
                         </span>
                         }
@@ -98,7 +98,7 @@
                 <span id="opfab-selected-card-summary">{{ lightCard.summaryTranslated }}</span>
                 @if (fromEntityOrUser) {
                 <div id="opfab-from-entity" style="font-style: italic; text-align: right; width: 100%">
-                    <span style="text-transform: capitalize" translate>feed.from</span>
+                    <span style="text-transform: capitalize">{{ 'feed.from' | translate }}</span>
                     <span class="text-uppercase">&nbsp;:&nbsp;{{ fromEntityOrUser }}</span>
                 </div>
                 }

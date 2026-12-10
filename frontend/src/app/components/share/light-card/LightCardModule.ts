@@ -9,7 +9,7 @@
 
 import {NgModule} from '@angular/core';
 import {CommonModule, LowerCasePipe} from '@angular/common';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {LightCardComponent} from './LightCardComponent';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 
@@ -19,7 +19,7 @@ import {OpfabTitleCasePipe} from '../pipes/OpfabTitleCasePipe';
 
 @NgModule({
     declarations: [LightCardComponent, GroupedCardListComponent],
-    imports: [CommonModule, TranslateDirective, CountDownComponent, NgbModule, OpfabTitleCasePipe, LowerCasePipe],
+    imports: [CommonModule, TranslatePipe, CountDownComponent, NgbModule, OpfabTitleCasePipe, LowerCasePipe],
     exports: [LightCardComponent]
 })
 export class LightCardModule {}

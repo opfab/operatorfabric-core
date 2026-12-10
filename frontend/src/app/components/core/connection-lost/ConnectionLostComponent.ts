@@ -9,14 +9,14 @@
 
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject} from '@angular/core';
 import {OpfabEventStreamServer} from '@ofServices/events/server/OpfabEventStreamServer';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-connection-lost',
     styleUrls: ['./ConnectionLostComponent.scss'],
     templateUrl: './ConnectionLostComponent.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class ConnectionLostComponent implements OnInit {
     private readonly opfabEventStreamServer = inject(OpfabEventStreamServer);

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2024-2025, RTE (http://www.rte-france.com)                   -->
+<!-- Copyright (c) 2024-2026, RTE (http://www.rte-france.com)                   -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -9,9 +9,9 @@
 <div class="modal-content entity-modal">
     <div class="modal-header">
         @if (row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.edit</span>
+        <span class="modal-title">{{ 'externalDevicesConfiguration.input.edit' | translate }}</span>
         } @if (!row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.addSignalMapping</span>
+        <span class="modal-title">{{ 'externalDevicesConfiguration.input.addSignalMapping' | translate }}</span>
         }
         <div
             id="opfab-admin-edit-btn-close"
@@ -32,15 +32,15 @@
                         <div class="col">
                             @if (row) {
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-signalMappingId" translate
-                                    >externalDevicesConfiguration.signalMapping.id</label
+                                <label for="opfab-signalMappingId"
+                                    >{{ 'externalDevicesConfiguration.signalMapping.id' | translate }}</label
                                 >
                                 <input type="text" disabled value="{{ row.id }}" />
                             </div>
                             } @if (!row) {
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-deviceId" translate
-                                    >externalDevicesConfiguration.signalMappings.id</label
+                                <label for="opfab-deviceId"
+                                    >{{ 'externalDevicesConfiguration.signalMappings.id' | translate }}</label
                                 >
                                 <input
                                     formControlName="id"
@@ -51,14 +51,16 @@
                             } @if (id.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (id.errors.required) {
-                                <div translate>admin.input.id.required</div>
+                                <div>{{ 'admin.input.id.required' | translate }}</div>
                                 } @if (id.errors.uniqueDeviceIdViolation) {
-                                <div translate>admin.input.id.alreadyExisting</div>
+                                <div>{{ 'admin.input.id.alreadyExisting' | translate }}</div>
                                 }
                             </div>
                             }
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-signal-mapping-alarm" translate>shared.severity.alarm</label>
+                                <label for="opfab-signal-mapping-alarm"
+                                    >{{ 'shared.severity.alarm' | translate }}</label
+                                >
                                 <input
                                     formControlName="alarm"
                                     name="alarm"
@@ -68,12 +70,14 @@
                             @if (alarm.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (alarm.errors.required) {
-                                <div translate>externalDevicesConfiguration.input.signalMapping.required</div>
+                                <div>{{ 'externalDevicesConfiguration.input.signalMapping.required' | translate }}</div>
                                 }
                             </div>
                             }
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-signal-mapping-action" translate>shared.severity.action</label>
+                                <label for="opfab-signal-mapping-action"
+                                    >{{ 'shared.severity.action' | translate }}</label
+                                >
                                 <input
                                     formControlName="action"
                                     name="alarm"
@@ -83,12 +87,14 @@
                             @if (action.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (action.errors.required) {
-                                <div translate>externalDevicesConfiguration.input.signalMapping.required</div>
+                                <div>{{ 'externalDevicesConfiguration.input.signalMapping.required' | translate }}</div>
                                 }
                             </div>
                             }
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-signal-mapping-compliant" translate>shared.severity.compliant</label>
+                                <label for="opfab-signal-mapping-compliant"
+                                    >{{ 'shared.severity.compliant' | translate }}</label
+                                >
                                 <input
                                     formControlName="compliant"
                                     name="compliant"
@@ -98,13 +104,13 @@
                             @if (compliant.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (compliant.errors.required) {
-                                <div translate>externalDevicesConfiguration.input.signalMapping.required</div>
+                                <div>{{ 'externalDevicesConfiguration.input.signalMapping.required' | translate }}</div>
                                 }
                             </div>
                             }
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-signal-mapping-information" translate
-                                    >shared.severity.information</label
+                                <label for="opfab-signal-mapping-information"
+                                    >{{ 'shared.severity.information' | translate }}</label
                                 >
                                 <input
                                     formControlName="information"
@@ -115,7 +121,7 @@
                             @if (information.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (information.errors.required) {
-                                <div translate>externalDevicesConfiguration.input.signalMapping.required</div>
+                                <div>{{ 'externalDevicesConfiguration.input.signalMapping.required' | translate }}</div>
                                 }
                             </div>
                             }
@@ -128,27 +134,24 @@
                         type="button"
                         (click)="dismissModal('Cancel click')"
                         class="opfab-btn-cancel"
-                        data-dismiss="modal"
-                        translate>
-                        admin.input.close
+                        data-dismiss="modal">
+                        {{ 'admin.input.close' | translate }}
                     </button>
                     @if (!row) {
                     <button
                         id="opfab-admin-edit-btn-add"
                         [disabled]="!signalMappingsForm.valid"
                         (click)="update()"
-                        class="opfab-btn"
-                        translate>
-                        externalDevicesConfiguration.input.addDevice
+                        class="opfab-btn">
+                        {{ 'externalDevicesConfiguration.input.addDevice' | translate }}
                     </button>
                     } @if (row) {
                     <button
                         id="opfab-admin-user-btn-save"
                         [disabled]="!signalMappingsForm.valid"
                         (click)="update()"
-                        class="opfab-btn"
-                        translate>
-                        admin.input.save
+                        class="opfab-btn">
+                        {{ 'admin.input.save' | translate }}
                     </button>
                     }
                 </div>

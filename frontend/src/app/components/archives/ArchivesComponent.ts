@@ -37,7 +37,7 @@ import {DateTimeFormatterService} from 'app/services/dateTimeFormatter/DateTimeF
 import {CardsService} from '@ofServices/cards/CardsService';
 import {EntitiesService} from '@ofServices/entities/EntitiesService';
 import {LoggerService as logger} from 'app/services/logs/LoggerService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SpinnerComponent} from '../share/spinner/SpinnerComponent';
 import {ArchivedCardDetailComponent} from './components/archived-card-detail/ArchivedCardDetailComponent';
 import {OpfabTitleCasePipe} from '../share/pipes/OpfabTitleCasePipe';
@@ -54,7 +54,7 @@ import {TranslationService} from '@ofServices/translation/TranslationService';
         ReactiveFormsModule,
         ArchivesLoggingFiltersComponent,
 
-        TranslateDirective,
+        TranslatePipe,
         NgbPopover,
         NgbPagination,
         SpinnerComponent,

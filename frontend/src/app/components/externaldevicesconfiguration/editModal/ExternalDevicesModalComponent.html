@@ -9,9 +9,9 @@
 <div class="modal-content entity-modal">
     <div class="modal-header">
         @if (row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.editDevice</span>
+        <span class="modal-title">{{ 'externalDevicesConfiguration.input.editDevice' | translate }}</span>
         } @if (!row) {
-        <span class="modal-title" translate>externalDevicesConfiguration.input.addDevice</span>
+        <span class="modal-title">{{ 'externalDevicesConfiguration.input.addDevice' | translate }}</span>
         }
         <div
             id="opfab-admin-edit-btn-close"
@@ -32,43 +32,47 @@
                         <div class="col">
                             @if (row) {
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-deviceId" translate>externalDevicesConfiguration.deviceId</label>
+                                <label for="opfab-deviceId"
+                                    >{{ 'externalDevicesConfiguration.deviceId' | translate }}</label
+                                >
                                 <input type="text" disabled value="{{ row.id }}" />
                             </div>
                             } @if (!row) {
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-deviceId" translate>externalDevicesConfiguration.deviceId</label>
+                                <label for="opfab-deviceId"
+                                    >{{ 'externalDevicesConfiguration.deviceId' | translate }}</label
+                                >
                                 <input formControlName="id" name="id" id="opfab-deviceId" type="text" />
                             </div>
                             } @if (id.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (id.errors.required) {
-                                <div translate>admin.input.id.required</div>
+                                <div>{{ 'admin.input.id.required' | translate }}</div>
                                 } @if (id.errors.uniqueDeviceIdViolation) {
-                                <div translate>admin.input.id.alreadyExisting</div>
+                                <div>{{ 'admin.input.id.alreadyExisting' | translate }}</div>
                                 }
                             </div>
                             }
 
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-host" translate>externalDevicesConfiguration.host</label>
+                                <label for="opfab-host">{{ 'externalDevicesConfiguration.host' | translate }}</label>
                                 <input formControlName="host" name="host" id="opfab-host" type="text" />
                             </div>
                             @if (host.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (host.errors.required) {
-                                <div translate>externalDevicesConfiguration.input.host.required</div>
+                                <div>{{ 'externalDevicesConfiguration.input.host.required' | translate }}</div>
                                 }
                             </div>
                             }
                             <div class="opfab-input opfab-edit-row">
-                                <label for="opfab-port" translate>externalDevicesConfiguration.port</label>
+                                <label for="opfab-port">{{ 'externalDevicesConfiguration.port' | translate }}</label>
                                 <input formControlName="port" name="port" id="opfab-port" type="number" />
                             </div>
                             @if (port.invalid) {
                             <div class="opfab-admin-input-invalid">
                                 @if (port.errors.required) {
-                                <div translate>externalDevicesConfiguration.input.port.required</div>
+                                <div>{{ 'externalDevicesConfiguration.input.port.required' | translate }}</div>
                                 }
                             </div>
                             } @if (signalMappingMultiSelectOptions.length > 0) {
@@ -86,7 +90,9 @@
 
                             <div class="opfab-edit-row">
                                 <label for="opfab-enabled" class="opfab-checkbox">
-                                    <span class="" translate>externalDevicesConfiguration.devices.isEnabled</span>
+                                    <span class=""
+                                        >{{ 'externalDevicesConfiguration.devices.isEnabled' | translate }}</span
+                                    >
                                     @if (row) {
                                     <input
                                         name="enabled"
@@ -113,27 +119,24 @@
                         type="button"
                         (click)="dismissModal('Cancel click')"
                         class="opfab-btn-cancel"
-                        data-dismiss="modal"
-                        translate>
-                        admin.input.close
+                        data-dismiss="modal">
+                        {{ 'admin.input.close' | translate }}
                     </button>
                     @if (!row) {
                     <button
                         id="opfab-admin-edit-btn-add"
                         [disabled]="!deviceForm.valid"
                         (click)="update()"
-                        class="opfab-btn"
-                        translate>
-                        externalDevicesConfiguration.input.addDevice
+                        class="opfab-btn">
+                        {{ 'externalDevicesConfiguration.input.addDevice' | translate }}
                     </button>
                     } @if (row) {
                     <button
                         id="opfab-admin-user-btn-save"
                         [disabled]="!deviceForm.valid"
                         (click)="update()"
-                        class="opfab-btn"
-                        translate>
-                        admin.input.save
+                        class="opfab-btn">
+                        {{ 'admin.input.save' | translate }}
                     </button>
                     }
                 </div>

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2020-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2020-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -6,7 +6,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0                                      -->
 <!-- This file is part of the OperatorFabric project.                      -->
 
-<div class="opfab-notificationconfiguration-title" translate>notificationConfiguration.title</div>
+<div class="opfab-notificationconfiguration-title">{{ 'notificationConfiguration.title' | translate }}</div>
 
 @if (notificationConfigurationPage.isThereProcessStatesToDisplay) {
 <div #opfabNotificationConfigurationScreen>
@@ -47,9 +47,8 @@
             type="button"
             class="opfab-btn"
             (click)="notificationConfigurationView.clickOnSaveButton()"
-            style="text-align: center; min-width: 243px"
-            translate>
-            shared.confirmSettings
+            style="text-align: center; min-width: 243px">
+            {{ 'shared.confirmSettings' | translate }}
         </button>
     </div>
 </div>
@@ -57,9 +56,8 @@
 
 <div
     id="opfab-notificationconfiguration-no-process-state-available"
-    style="text-align: center; font-size: 20px; padding-top: 100px"
-    translate>
-    shared.noProcessStateAvailable
+    style="text-align: center; font-size: 20px; padding-top: 100px">
+    {{ 'shared.noProcessStateAvailable' | translate }}
 </div>
 
 }

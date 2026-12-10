@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2022-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2022-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -25,14 +25,14 @@
 
 <ng-template #chooseEntitiesForResponsePopup let-modal>
     <div class="modal-header">
-        <div translate>response.entitiesChoice</div>
+        <div>{{ 'response.entitiesChoice' | translate }}</div>
         <div class="opfab-close-modal-icon" aria-label="Close" (click)="modal.dismiss('Cross click')">
             <span aria-hidden="true">&times;</span>
         </div>
     </div>
     <div class="modal-body text-center">
         <br />
-        <p translate>response.chooseEntitiesForResponse</p>
+        <p>{{ 'response.chooseEntitiesForResponse' | translate }}</p>
         <br />
         <form [formGroup]="selectEntitiesForm" class="opfab-form-lighter">
             <div>
@@ -51,18 +51,16 @@
             id="opfab-card-details-entity-choice-btn-cancel"
             type="button"
             class="opfab-btn-cancel"
-            (click)="cancelEntitiesChoice()"
-            translate>
-            button.cancel
+            (click)="cancelEntitiesChoice()">
+            {{ 'button.cancel' | translate }}
         </button>
         <button
             id="opfab-card-details-entity-choice-btn-confirm"
             type="button"
             class="opfab-btn"
             [disabled]="!isEntityFormFilled"
-            (click)="submitEntitiesChoice()"
-            translate>
-            button.ok
+            (click)="submitEntitiesChoice()">
+            {{ 'button.ok' | translate }}
         </button>
     </div>
 </ng-template>

@@ -13,7 +13,7 @@
         <a class="btn btn-primary" (click)="createNewItem()" id="addItem">
             <em class="fas fa-plus-circle"></em>
         </a>
-        <span>&nbsp;<label for="addItem" translate> {{addItemLabel}} </label></span>
+        <span>&nbsp;<label for="addItem"> {{ addItemLabel | translate }} </label></span>
     </div>
     <br />
     } @if(showSpinner) {
@@ -33,7 +33,7 @@
     @if(gridApi) {
     <div class="opfab-pagination">
         <div style="white-space: nowrap; margin-top: 17px">
-            <span translate> shared.resultsNumber </span> : {{gridApi.paginationGetRowCount()}}
+            <span> {{ 'shared.resultsNumber' | translate }} </span> : {{gridApi.paginationGetRowCount()}}
         </div>
         <div style="width: 40%; margin-top: 5px">
             @if(gridApi.paginationGetRowCount() > pageSize) {
@@ -51,12 +51,12 @@
         <div style="width: 100%; display: flex; justify-content: flex-end; margin-top: 10px; margin-right: 20px">
             <div id="opfab-externaldevices-btn-exportToExcel" style="cursor: pointer" (click)="export()">
                 <span class="opfab-icon-export-data"></span>
-                <span style="font-weight: bold" translate>shared.exportToExcel</span>
+                <span style="font-weight: bold">{{ 'shared.exportToExcel' | translate }}</span>
             </div>
         </div>
     </div>
     }
 </div>
 } @else {
-<div style="text-align: center; font-size: 20px" translate><br /><br />shared.error.technicalError</div>
+<div style="text-align: center; font-size: 20px"><br /><br />{{ 'shared.error.technicalError' | translate }}</div>
 }

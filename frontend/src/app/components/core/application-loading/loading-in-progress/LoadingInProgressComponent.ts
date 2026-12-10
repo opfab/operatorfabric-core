@@ -10,13 +10,13 @@
 
 import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SpinnerComponent} from '../../../share/spinner/SpinnerComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-loading-in-progress',
     templateUrl: './LoadingInProgressComponent.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [SpinnerComponent, TranslateDirective]
+    imports: [SpinnerComponent, TranslatePipe]
 })
 export class LoadingInProgressComponent implements OnInit, OnDestroy {
     showReloadButton = false;

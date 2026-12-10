@@ -12,7 +12,7 @@ import {Observable} from 'rxjs';
 import {ExternalDevicesConfigurationDirective, Field, FieldType} from './ExternalDevicesConfigurationDirective';
 import {ExternalDevicesService} from '@ofServices/notifications/ExternalDevicesService';
 import {SignalMappingsModalComponent} from '../editModal/SignalMappingsModalComponent';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SpinnerComponent} from '../../share/spinner/SpinnerComponent';
 import {AgGridAngular} from 'ag-grid-angular';
 import {NgbPagination} from '@ng-bootstrap/ng-bootstrap';
@@ -22,7 +22,7 @@ import {NgbPagination} from '@ng-bootstrap/ng-bootstrap';
     templateUrl: './ExternalDevicesConfigurationDirective.html',
     styleUrls: ['../ExternalDevicesConfigurationComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, SpinnerComponent, AgGridAngular, NgbPagination]
+    imports: [TranslatePipe, SpinnerComponent, AgGridAngular, NgbPagination]
 })
 export class SignalMappingsTableComponent extends ExternalDevicesConfigurationDirective {
     tableType = 'signalMappings';

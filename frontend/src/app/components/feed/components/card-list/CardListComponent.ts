@@ -28,7 +28,7 @@ import {I18n} from 'app/model/I18n';
 import {FiltersComponent} from './filters/FiltersComponent';
 import {FeedFilterComponent} from './filters/feed-filter/FeedFilterComponent';
 import {AsyncPipe} from '@angular/common';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {LightCardModule} from 'app/components/share/light-card/LightCardModule';
 import {NavigationService} from '@ofServices/navigation/NavigationService';
 import {AcknowledgePermission} from '@ofServices/acknowlegment/AcknowledgePermission';
@@ -38,7 +38,7 @@ import {AcknowledgePermission} from '@ofServices/acknowlegment/AcknowledgePermis
     templateUrl: './CardListComponent.html',
     styleUrls: ['./CardListComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FiltersComponent, FeedFilterComponent, LightCardModule, TranslateDirective, AsyncPipe]
+    imports: [FiltersComponent, FeedFilterComponent, LightCardModule, TranslatePipe, AsyncPipe]
 })
 export class CardListComponent implements AfterViewChecked, OnInit {
     @Input() public lightCards: Card[];

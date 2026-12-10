@@ -18,14 +18,14 @@ import {NgStyle} from '@angular/common';
 import {NgbPopover} from '@ng-bootstrap/ng-bootstrap';
 import {CardOperationType} from '@ofServices/events/model/CardOperation';
 import {AcknowledgeUtils} from '@ofServices/acknowlegment/AcknowledgeUtils';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-card-acks-footer',
     templateUrl: './CardAcksFooterComponent.html',
     styleUrls: ['./CardAcksFooterComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, NgStyle, NgbPopover]
+    imports: [TranslatePipe, NgStyle, NgbPopover]
 })
 export class CardAcksFooterComponent implements OnChanges, OnInit, OnDestroy {
     @Input() card: Card;

@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2023-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2023-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -16,23 +16,23 @@
 </div>
 <div id="opfab-card-detail-footer">
     <span class="opfab-card-received-footer">
-        <span translate>feed.received</span>
-        {{ getFormattedDate(card.publishDate) }} <span translate> feed.at </span>
+        <span>{{ 'feed.received' | translate }}</span>
+        {{ getFormattedDate(card.publishDate) }} <span> {{ 'feed.at' | translate }} </span>
         <span>{{ getFormattedTime(card.publishDate) }}</span>
         @if (fromEntityOrRepresentativeSelectedCard) {
-        <span translate> feed.from </span>
+        <span> {{ 'feed.from' | translate }} </span>
         }
         <span>{{ fromEntityOrRepresentativeSelectedCard }}</span>
         @if (!!card.deletionDate) {
         <span>
             <span style="margin-left: 10px; margin-right: 10px">-</span>
-            <span translate>feed.deleted</span>
-            {{ getFormattedDate(card.deletionDate) }} <span translate> feed.at </span>
+            <span>{{ 'feed.deleted' | translate }}</span>
+            {{ getFormattedDate(card.deletionDate) }} <span> {{ 'feed.at' | translate }} </span>
             {{ getFormattedTime(card.deletionDate) }}
         </span>
         }
         <br />
-        <span translate> feed.businessPeriod </span>
+        <span> {{ 'feed.businessPeriod' | translate }} </span>
         {{ getFormattedDateAndTime(card.startDate) }} - {{ getFormattedDateAndTime(card.endDate) }} @if
         (entityRecipientsForFooter.length > 0) {
         <br />

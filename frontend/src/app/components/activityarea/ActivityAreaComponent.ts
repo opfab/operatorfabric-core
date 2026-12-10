@@ -24,7 +24,7 @@ import {ActivityAreaView} from 'app/components/activityarea/view/ActivityAreaVie
 import {ActivityAreaPage} from 'app/components/activityarea/view/ActivityAreaPage';
 import {Subject, firstValueFrom, takeUntil} from 'rxjs';
 import {ModalService} from '@ofServices/modal/ModalService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 import {SpinnerComponent} from '../share/spinner/SpinnerComponent';
 import {I18n} from '../../model/I18n';
@@ -34,7 +34,7 @@ import {I18n} from '../../model/I18n';
     templateUrl: './ActivityAreaComponent.html',
     styleUrls: ['./ActivityAreaComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, SpinnerComponent, FormsModule, ReactiveFormsModule]
+    imports: [TranslatePipe, SpinnerComponent, FormsModule, ReactiveFormsModule]
 })
 export class ActivityAreaComponent implements OnInit, OnDestroy, AfterViewChecked {
     @Input() titleI18nKey = 'activityArea.title';

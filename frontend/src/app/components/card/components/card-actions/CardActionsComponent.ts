@@ -35,7 +35,7 @@ import {LoggerService} from 'app/services/logs/LoggerService';
 import {ModalService} from '@ofServices/modal/ModalService';
 import {I18n} from 'app/model/I18n';
 
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {UserCardComponent} from '../../../usercard/UserCardComponent';
 import {SpinnerComponent} from '../../../share/spinner/SpinnerComponent';
 import {EntitiesService} from '@ofServices/entities/EntitiesService';
@@ -47,7 +47,7 @@ import {NavigationService, PageType} from '@ofServices/navigation/NavigationServ
     templateUrl: './CardActionsComponent.html',
     styleUrls: ['./CardActionsComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, UserCardComponent, SpinnerComponent]
+    imports: [TranslatePipe, UserCardComponent, SpinnerComponent]
 })
 export class CardActionsComponent implements OnInit, OnChanges, OnDestroy {
     private readonly modalService = inject(NgbModal);

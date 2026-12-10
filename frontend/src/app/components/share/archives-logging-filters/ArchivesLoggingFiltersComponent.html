@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2021-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2021-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -163,8 +163,8 @@
 
     <div style="width: 260px">
         <div class="opfab-date-range-input opfab-input" [formGroup]="this.parentForm">
-            <label class="opfab-date-range-label" for="opfab-publish-date-range" translate
-                >shared.filters.publishDateRange</label
+            <label class="opfab-date-range-label" for="opfab-publish-date-range"
+                >{{ 'shared.filters.publishDateRange' | translate }}</label
             >
             <input
                 id="opfab-publish-date-range"
@@ -180,8 +180,8 @@
         </div>
         @if (!isLoggingScreen) {
         <div class="opfab-date-range-input opfab-input" [formGroup]="this.parentForm">
-            <label class="opfab-date-range-label" for="opfab-active-date-range" translate
-                >shared.filters.activeDateRange</label
+            <label class="opfab-date-range-label" for="opfab-active-date-range"
+                >{{ 'shared.filters.activeDateRange' | translate }}</label
             >
             <input
                 id="opfab-active-date-range"
@@ -204,35 +204,32 @@
         <div style="flex-wrap: wrap; max-width: 260px">
             @if ( hasCurrentUserRightsToViewAllArchivedCards ||
             hasCurrentUserRightsToViewAllArchivedCardsInHisPerimeters ) {
-            <label
-                id="opfab-archives-logging-see-only-cards-i-am-recipient-of-checkbox"
-                class="opfab-checkbox"
-                translate
-                >shared.adminMode
+            <label id="opfab-archives-logging-see-only-cards-i-am-recipient-of-checkbox" class="opfab-checkbox"
+                >{{ 'shared.adminMode' | translate }}
                 <input type="checkbox" (click)="toggleAdminMode()" [checked]="!isAdminModeChecked" />
                 <span class="opfab-checkbox-checkmark"></span>
             </label>
             }
         </div>
         <div style="gap: 20px">
-            <button id="opfab-archives-logging-btn-search" class="opfab-btn" (click)="query()" translate>
-                button.search
+            <button id="opfab-archives-logging-btn-search" class="opfab-btn" (click)="query()">
+                {{ 'button.search' | translate }}
             </button>
-            <button id="opfab-archives-logging-btn-reset" class="opfab-btn-cancel" (click)="resetForm()" translate>
-                button.reset
+            <button id="opfab-archives-logging-btn-reset" class="opfab-btn-cancel" (click)="resetForm()">
+                {{ 'button.reset' | translate }}
             </button>
         </div>
     </div>
 </div>
 } @else {
 
-<div id="opfab-no-process-state-available" style="text-align: center; font-size: 20px; padding-top: 100px" translate>
-    shared.noProcessStateAvailable
+<div id="opfab-no-process-state-available" style="text-align: center; font-size: 20px; padding-top: 100px">
+    {{ 'shared.noProcessStateAvailable' | translate }}
 </div>
 @if (hasCurrentUserRightsToViewAllArchivedCards) {
 <div style="display: flex; justify-content: center; padding-top: 10px">
     <a id="opfab-see-all-cards-link" class="opfab-link" (click)="toggleAdminMode()"
-        ><span translate>shared.goToAdminMode</span></a
+        ><span>{{ 'shared.goToAdminMode' | translate }}</span></a
     >
 </div>
 } }

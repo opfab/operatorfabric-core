@@ -8,7 +8,7 @@
  */
 
 import {ChangeDetectionStrategy, Component, Input, OnInit, inject} from '@angular/core';
-import {TranslateService, TranslateDirective} from '@ngx-translate/core';
+import {TranslateService, TranslatePipe} from '@ngx-translate/core';
 import {Card} from 'app/model/Card';
 import {DisplayContext} from 'app/model/DisplayContext';
 import {DateTimeFormatterService} from 'app/services/dateTimeFormatter/DateTimeFormatterService';
@@ -21,7 +21,7 @@ import {SimplifiedCardViewComponent} from '../../../share/simplified-card-view/S
     templateUrl: './ArchivedCardDetailComponent.html',
     styleUrls: ['./ArchivedCardDetailComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [SimplifiedCardViewComponent, TranslateDirective]
+    imports: [SimplifiedCardViewComponent, TranslatePipe]
 })
 export class ArchivedCardDetailComponent implements OnInit {
     private readonly translate = inject(TranslateService);

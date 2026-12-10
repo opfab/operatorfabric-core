@@ -8,7 +8,7 @@
  */
 
 import {Component, EventEmitter, Input, OnDestroy, Output, inject, ChangeDetectionStrategy} from '@angular/core';
-import {TranslateService, TranslateDirective} from '@ngx-translate/core';
+import {TranslateService, TranslatePipe} from '@ngx-translate/core';
 import {takeUntil} from 'rxjs/operators';
 import {ColDef, GridOptions, AllCommunityModule, ModuleRegistry, provideGlobalGridOptions} from 'ag-grid-community';
 import {Card} from 'app/model/Card';
@@ -26,7 +26,7 @@ import {AgGrid} from 'app/utils/AgGrid';
     selector: 'of-logging-table',
     templateUrl: './LoggingTableComponent.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [AgGridAngular, TranslateDirective, NgbPagination]
+    imports: [AgGridAngular, TranslatePipe, NgbPagination]
 })
 export class LoggingTableComponent implements OnDestroy {
     private readonly translate = inject(TranslateService);

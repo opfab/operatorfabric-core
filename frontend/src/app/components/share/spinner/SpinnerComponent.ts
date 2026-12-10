@@ -19,14 +19,14 @@ import {
     inject
 } from '@angular/core';
 import {NgbModal, NgbModalOptions, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-spinner',
     templateUrl: './SpinnerComponent.html',
     styleUrls: ['./SpinnerComponent.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateDirective]
+    imports: [TranslatePipe]
 })
 export class SpinnerComponent implements OnInit, OnDestroy {
     private readonly modalService = inject(NgbModal);

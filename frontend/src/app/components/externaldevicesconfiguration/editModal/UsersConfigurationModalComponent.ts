@@ -16,7 +16,7 @@ import {ExternalDevicesService} from '@ofServices/notifications/ExternalDevicesS
 import {DeviceConfiguration, UserConfiguration} from '@ofServices/notifications/model/ExternalDevices';
 import {MultiSelectConfig} from 'app/components/share/multi-select/model/MultiSelect';
 
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SpinnerComponent} from '../../share/spinner/SpinnerComponent';
 import {MultiSelectComponent} from '../../share/multi-select/MultiSelectComponent';
 
@@ -25,7 +25,7 @@ import {MultiSelectComponent} from '../../share/multi-select/MultiSelectComponen
     templateUrl: './UsersConfigurationModalComponent.html',
     styleUrls: ['./ExternalDevicesConfigurationModalComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslateDirective, SpinnerComponent, FormsModule, ReactiveFormsModule, MultiSelectComponent]
+    imports: [TranslatePipe, SpinnerComponent, FormsModule, ReactiveFormsModule, MultiSelectComponent]
 })
 export class UsersconfigurationModalComponent implements OnInit {
     private readonly activeModal = inject(NgbActiveModal);

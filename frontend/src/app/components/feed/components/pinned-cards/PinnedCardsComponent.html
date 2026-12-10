@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2022-2025, RTE (http://www.rte-france.com)              -->
+<!-- Copyright (c) 2022-2026, RTE (http://www.rte-france.com)              -->
 <!-- See AUTHORS.txt                                                       -->
 <!-- This Source Code Form is subject to the terms of the Mozilla Public   -->
 <!-- License, v. 2.0. If a copy of the MPL was not distributed with this   -->
@@ -45,7 +45,7 @@
     } @if (areThereTooManyHiddenCards()) {
     <div style="text-align: right; font-weight: bold; margin-top: 0px; margin-right: 10px">
         ... {{ pinnedCards.length - maxVisiblePinnedCards - maxHiddenPinnedCards }}
-        <span translate> feed.moreCards </span>
+        <span> {{ 'feed.moreCards' | translate }} </span>
     </div>
     }
 </ng-template>

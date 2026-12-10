@@ -22,7 +22,7 @@ import {MultiSelect, MultiSelectOption} from 'app/components/share/multi-select/
 import {ProcessesService} from '@ofServices/processes/ProcessesService';
 import {UsersService} from '@ofServices/users/UsersService';
 import {ProcessStatesMultiSelectOptionsService} from '@ofServices/processStatesMultiSelectOptions/ProcessStatesMultiSelectOptionsService';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 import {FeedSortComponent} from '../feed-sort/FeedSortComponent';
 import {MultiSelectComponent} from '../../../../../share/multi-select/MultiSelectComponent';
@@ -33,7 +33,7 @@ import {MultiSelectComponent} from '../../../../../share/multi-select/MultiSelec
     styleUrls: ['./FeedFilterComponent.scss'],
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, ReactiveFormsModule, TranslateDirective, FeedSortComponent, MultiSelectComponent]
+    imports: [FormsModule, ReactiveFormsModule, TranslatePipe, FeedSortComponent, MultiSelectComponent]
 })
 export class FeedFilterComponent implements OnInit, OnDestroy {
     @Input() hideTimerTags: boolean;

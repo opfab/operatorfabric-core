@@ -9,13 +9,13 @@
 
 import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'of-externaldevices',
     templateUrl: './ExternalDevicesConfigurationComponent.html',
     styleUrls: ['./ExternalDevicesConfigurationComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, RouterLinkActive, TranslateDirective, RouterOutlet]
+    imports: [RouterLink, RouterLinkActive, TranslatePipe, RouterOutlet]
 })
 export class ExternalDevicesConfigurationComponent {}

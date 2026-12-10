@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {NgbModal, NgbModalOptions, NgbModalRef, NgbPagination, NgbPopover} from '@ng-bootstrap/ng-bootstrap';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {SelectedCardService} from '@ofServices/selectedCard/SelectedCardService';
 import {TranslationService} from '@ofServices/translation/TranslationService';
 import {CardComponent} from 'app/components/card/CardComponent';
@@ -59,7 +59,7 @@ import {UserPreferencesService} from '@ofServices/userPreferences/UserPreference
     styleUrls: ['./CustomCardListComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-        TranslateDirective,
+        TranslatePipe,
         AgGridAngular,
         FormsModule,
         NgxDaterangepickerMd,

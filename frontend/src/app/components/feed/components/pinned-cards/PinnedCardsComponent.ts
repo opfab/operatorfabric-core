@@ -15,7 +15,7 @@ import {Utilities} from '../../../../utils/Utilities';
 import {OpfabStore} from '../../../../store/OpfabStore';
 import {LowerCasePipe} from '@angular/common';
 import {NgbPopover} from '@ng-bootstrap/ng-bootstrap';
-import {TranslateDirective} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {NavigationService} from '@ofServices/navigation/NavigationService';
 
 @Component({
@@ -23,7 +23,7 @@ import {NavigationService} from '@ofServices/navigation/NavigationService';
     templateUrl: './PinnedCardsComponent.html',
     styleUrls: ['./PinnedCardsComponent.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgbPopover, TranslateDirective, LowerCasePipe]
+    imports: [NgbPopover, TranslatePipe, LowerCasePipe]
 })
 export class PinnedCardsComponent implements OnInit, OnDestroy {
     private readonly ngUnsubscribe: Subject<void> = new Subject<void>();
