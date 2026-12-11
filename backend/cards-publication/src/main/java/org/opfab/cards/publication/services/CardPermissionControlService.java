@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2022-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -60,13 +60,35 @@ public class CardPermissionControlService {
         return card.publisherType == PublisherTypeEnum.USER && card.publisher.equals(user.getUserData().getLogin());
     }
 
+    boolean isUserAllowedToDeleteThisCard(Card card, CurrentUserWithPerimeters user,
+            boolean checkPerimeterForCardSending, boolean checkEntityMembershipForCardSending) {
+        if (hasCurrentUserAnyPermission(user, PermissionEnum.ADMIN)) return true;
+        if (isCurrentUserReadOnly(user)) return false;
+        if (card.publisherType != PublisherTypeEnum.ENTITY) { 
+            if (card.representative != null) {
+                    return card.representative.equalsIgnoreCase(user.getUserData().getLogin());
+            } else  {
+                return card.publisher.equalsIgnoreCase(user.getUserData().getLogin());
+            }
+        }
+        else {
+            if (checkEntityMembershipForCardSending && !user.getUserData().getEntities().contains(card.publisher)) {
+                return false;
+            }
+            if (checkPerimeterForCardSending) {
+                return checkUserPerimeterForCard(user.getComputedPerimeters(), card);
+            }
+            return true;
+        }
+    }
+
     /*
      * 1st check : not a READONLY user
      * 2nd check : card.publisherType == ENTITY
      * 3rd check : the card has been sent by an entity of the user connected
      * 4th check : the user has the Write access to the process/state of the card
      */
-    boolean isUserAllowedToDeleteThisCard(Card card, CurrentUserWithPerimeters user) {
+    boolean isUserAllowedToDeleteThisUserCard(Card card, CurrentUserWithPerimeters user) {
         return !isCurrentUserReadOnly(user)
                 && card.publisherType == org.opfab.cards.publication.model.PublisherTypeEnum.ENTITY
                 && user.getUserData().getEntities().contains(card.publisher)
