@@ -540,7 +540,7 @@
     "clientAuthenticatorType" : "client-secret",
     "secret" : "opfab-keycloak-secret",
     "redirectUris" : [ "http://localhost:2002/*", "http://localhost:4200/*" ],
-    "webOrigins" : [ "" ],
+    "webOrigins" : [ "http://localhost:4200" ],
     "notBefore" : 0,
     "bearerOnly" : false,
     "consentRequired" : false,

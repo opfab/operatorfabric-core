@@ -58,11 +58,19 @@ server {
   location /auth/check_token {
     proxy_set_header Host $http_host;
     proxy_set_header Authorization $BasicValue ;
+    proxy_hide_header Access-Control-Allow-Origin;  # CORS headers are set by this server block, avoid duplicates
+    proxy_hide_header Access-Control-Allow-Credentials;
+    proxy_hide_header Access-Control-Allow-Methods;
+    proxy_hide_header Access-Control-Allow-Headers;
     proxy_pass $KeycloakOpenIdConnect/token/introspect;
   }
   location /auth/token {
     proxy_set_header Host $http_host;
     proxy_set_header Authorization $BasicValue ;
+    proxy_hide_header Access-Control-Allow-Origin;
+    proxy_hide_header Access-Control-Allow-Credentials;
+    proxy_hide_header Access-Control-Allow-Methods;
+    proxy_hide_header Access-Control-Allow-Headers;
     proxy_pass $KeycloakOpenIdConnect/token;
   }
   location /auth/code/ {
