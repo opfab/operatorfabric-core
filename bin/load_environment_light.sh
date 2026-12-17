@@ -13,8 +13,8 @@ source ${BASH_SOURCE%/*}/load_variables.sh
 
 sdk install java 21.0.11-zulu
 sdk use java 21.0.11-zulu
-nvm install v26.13.1
-nvm use v26.13.1
+nvm install v26.15.1
+nvm use v26.15.1
 echo "Install opfab-cli"
 (
     cd $OF_HOME/cli/src
