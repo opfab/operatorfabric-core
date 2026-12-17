@@ -25,8 +25,8 @@
     "devDependencies": {
         "@types/amqplib": "0.10.8",
         "@types/jest": "30.0.0",
-        "@types/node": "24.19.1",
         "@types/sinon": "22.0.0",
+        "@types/node": "26.6.12",
         "@types/express": "5.0.6",
         "@types/config": "4.4.0",
         "eslint": "10.6.0",
