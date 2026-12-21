@@ -30,7 +30,7 @@ Feature: Cards with special character in id
     * def card =
 """
 {
-	"publisher" : "api_test",
+	"publisher" : "operator1_fr",
 	"processVersion" : "1",
 	"process"  :"api_test",
 	"processInstanceId" : "process;semicolon",
@@ -40,9 +40,7 @@ Feature: Cards with special character in id
 	"startDate" : 1553186770681,
 	"summary" : {"key" : "defaultProcess.summary"},
 	"title" : {"key" : "defaultProcess.title"},
-	"data" : {"message":"a message with fields representative and representativeType"},
-	"representative" : "ENTITY1_FR",
-	"representativeType" : "ENTITY"
+	"data" : {"message":"a message"}
 }
 """
 
@@ -89,7 +87,7 @@ Feature: Cards with special character in id
     * def cardWithSlash =
 """
 {
-	"publisher" : "api_test",
+	"publisher" : "operator1_fr",
 	"processVersion" : "1",
 	"process"  :"api_test",
 	"processInstanceId" : "process/slash",
@@ -99,9 +97,7 @@ Feature: Cards with special character in id
 	"startDate" : 1553186770681,
 	"summary" : {"key" : "defaultProcess.summary"},
 	"title" : {"key" : "defaultProcess.title"},
-	"data" : {"message":"a message with slash in processInstanceId"},
-	"representative" : "ENTITY1_FR",
-	"representativeType" : "ENTITY"
+	"data" : {"message":"a message with slash in processInstanceId"}
 }
 """
 
@@ -137,7 +133,7 @@ Feature: Cards with special character in id
     * def card =
 """
 {
-	"publisher" : "api_test",
+	"publisher" : "operator1_fr",
 	"processVersion" : "1",
 	"process"  :"api_test",
 	"processInstanceId" : "processInstanceId",
@@ -147,9 +143,7 @@ Feature: Cards with special character in id
 	"startDate" : 1553186770681,
 	"summary" : {"key" : "defaultProcess.summary"},
 	"title" : {"key" : "defaultProcess.title"},
-	"data" : {"message":"testing deprecated endpoint"},
-	"representative" : "ENTITY1_FR",
-	"representativeType" : "ENTITY"
+	"data" : {"message":"testing deprecated endpoint"}
 }
 """
 
