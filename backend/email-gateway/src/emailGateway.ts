@@ -18,6 +18,7 @@ import fs from 'node:fs';
 
 import AuthorizationService from './common/server-side/authorizationService';
 import OutgoingEmailsServer from './domain/server-side/outgoingEmailsServer';
+import {OutgoingEmailsServerConfig} from './domain/server-side/outgoingEmailsServerConfig';
 import UsersServer from './domain/server-side/usersServer';
 import OutgoingEmailsService from './domain/client-side/outgoingEmailsService';
 import ConfigService from './domain/client-side/configService';
@@ -74,8 +75,12 @@ if (customHandlebarsHelpersFile && (customHandlebarsHelpersFile as string).lengt
 
 const outgoingEmailsServer = new OutgoingEmailsServer(config.get('operatorfabric.emailGateway.smtpServer'));
 
+const imapServerConfig = config.has('operatorfabric.emailGateway.imapServer')
+    ? config.get('operatorfabric.emailGateway.imapServer')
+    : undefined;
+
 const incomingEmailsServer = new IncomingEmailsServer()
-    .setEmailServerConfiguration(config.get('operatorfabric.emailGateway.imapServer'))
+    .setEmailServerConfiguration(imapServerConfig as OutgoingEmailsServerConfig | undefined)
     .setLogger(logger);
 
 const usersServer = new UsersServer()

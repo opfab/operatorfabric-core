@@ -25,8 +25,8 @@ export default class IncomingEmailsService {
         private readonly logger: any
     ) {
         this.emailToCardApplication = new EmailToCardApplication(emailServer, opfabInterface, logger);
-        this.emailToCardApplication.setMailboxes(servicesConfig.getConfig().incomingEmails.mailboxes);
-        this.secondsBetweenConnectionChecks = servicesConfig.getConfig().incomingEmails.secondsBetweenConnectionChecks;
+        this.emailToCardApplication.setMailboxes(servicesConfig.getConfig().incomingEmails?.mailboxes ?? []);
+        this.secondsBetweenConnectionChecks = servicesConfig.getConfig().incomingEmails?.secondsBetweenConnectionChecks;
         if (this.secondsBetweenConnectionChecks === undefined || this.secondsBetweenConnectionChecks === null) {
             this.logger.debug(
                 'secondsBetweenConnectionChecks is not defined in configuration. Applying default value 10 seconds.'
