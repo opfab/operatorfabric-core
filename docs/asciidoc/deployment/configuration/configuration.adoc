@@ -387,10 +387,10 @@ The email gateway service can be configured with the following properties:
 |operatorfabric.logConfig.logFolder|logs|no|Log file folder (inside docker container)
 |operatorfabric.logConfig.logFile|"opfab.%DATE%.log"|no|Log file name
 |operatorfabric.logConfig.logLevel|info|no|Default log level
-|operatorfabric.emailGateway.imapServer.authTimeout||yes|Defines the maximum amount of time (in milliseconds) the client will wait for the authentication process to complete before timing out
-|operatorfabric.emailGateway.imapServer.host||yes|Mail server host
-|operatorfabric.emailGateway.imapServer.port||yes|Mail server port
-|operatorfabric.emailGateway.imapServer.tls||yes|Flag to set whether the connection to the IMAP server should be secured using TLS (Transport Layer Security)
+|operatorfabric.emailGateway.imapServer.authTimeout||no|Defines the maximum amount of time (in milliseconds) the client will wait for the authentication process to complete before timing out. Required only if incoming emails are used
+|operatorfabric.emailGateway.imapServer.host||no|Mail server host. Required only if incoming emails are used
+|operatorfabric.emailGateway.imapServer.port||no|Mail server port. Required only if incoming emails are used
+|operatorfabric.emailGateway.imapServer.tls||no|Flag to set whether the connection to the IMAP server should be secured using TLS (Transport Layer Security). Required only if incoming emails are used
 |operatorfabric.emailGateway.smtpServer.host||yes|Mail server host
 |operatorfabric.emailGateway.smtpServer.port||yes|Mail server port
 |operatorfabric.emailGateway.smtpServer.auth.user||yes|Mail server authentication user

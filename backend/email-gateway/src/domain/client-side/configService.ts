@@ -66,8 +66,18 @@ export default class ConfigService {
                 this.config.outgoingEmails.defaultTimeZone = defaultConfig?.outgoingEmails?.defaultTimeZone;
                 this.save();
             }
+            this.normalizeIncomingEmails();
         } catch (err) {
             this.logger.error(err);
+        }
+    }
+
+    // Incoming emails are optional, make sure the section and its fields exist so that they can be updated by patch
+    private normalizeIncomingEmails(): void {
+        this.config.incomingEmails ??= new IncomingEmailsConfigDTO();
+        this.config.incomingEmails.mailboxes ??= [];
+        if (!this.config.incomingEmails.secondsBetweenConnectionChecks) {
+            this.config.incomingEmails.secondsBetweenConnectionChecks = 10;
         }
     }
 

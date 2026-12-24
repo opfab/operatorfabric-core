@@ -17,9 +17,9 @@ const MAX_ATTACHMENT_TEXT_SIZE_BYTES = 100_000; // 100 KB
 
 export default class IncomingEmailsServer implements IncomingEmailsServerInterface {
     private logger: any;
-    emailServerConfig: OutgoingEmailsServerConfig;
+    emailServerConfig?: OutgoingEmailsServerConfig;
 
-    public setEmailServerConfiguration(emailServerConfig: OutgoingEmailsServerConfig): this {
+    public setEmailServerConfiguration(emailServerConfig?: OutgoingEmailsServerConfig): this {
         this.emailServerConfig = emailServerConfig;
         return this;
     }
@@ -30,9 +30,14 @@ export default class IncomingEmailsServer implements IncomingEmailsServerInterfa
     }
 
     public async fetchMailBox(login: string, password: string): Promise<IncomingEmail[]> {
+        if (!this.emailServerConfig) {
+            const message = `IMAP server is not configured, cannot check mailbox for ${login}`;
+            this.logger.error(message);
+            throw new Error(message);
+        }
         this.logger.info(`Checking mailbox for ${login} ...`);
 
-        const connection = await this.openImapConnection(login, password);
+        const connection = await this.openImapConnection(this.emailServerConfig, login, password);
 
         try {
             await connection.openBox('INBOX');
@@ -53,15 +58,15 @@ export default class IncomingEmailsServer implements IncomingEmailsServerInterfa
         }
     }
 
-    private async openImapConnection(login: string, password: string) {
+    private async openImapConnection(imapConfig: OutgoingEmailsServerConfig, login: string, password: string) {
         return imaps.connect({
             imap: {
                 user: login,
                 password: password,
-                host: this.emailServerConfig.host,
-                port: this.emailServerConfig.port,
-                tls: this.emailServerConfig.tls,
-                authTimeout: this.emailServerConfig.authTimeout ?? 5000
+                host: imapConfig.host,
+                port: imapConfig.port,
+                tls: imapConfig.tls,
+                authTimeout: imapConfig.authTimeout ?? 5000
             }
         });
     }

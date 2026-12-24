@@ -30,6 +30,16 @@ function getDefaultConfig(): ConfigDTO {
 }
 
 describe('config service', function () {
+    it('Incoming emails can be updated when absent from default config', async function () {
+        const defaultConfig = getDefaultConfig();
+        delete (defaultConfig as any).incomingEmails;
+        const configService = new ConfigService(defaultConfig, null, logger);
+        expect(configService.getConfig().incomingEmails.mailboxes).toEqual([]);
+
+        const mailboxes = [{mailbox: 'mailbox2', password: 'password2', emailToCardConverter: 'converter2'}];
+        configService.patch({incomingEmails: {mailboxes}});
+        expect(configService.getConfig().incomingEmails.mailboxes).toEqual(mailboxes);
+    });
     it('Update config params ', async function () {
         const defaultConfig = getDefaultConfig();
         const configService = new ConfigService(defaultConfig, null, logger);
