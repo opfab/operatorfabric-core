@@ -58,7 +58,7 @@ Cypress.Commands.add('upload_file', (fileName, fileType = ' ', selector) => {
 });
 
 Cypress.Commands.add('sendMessageToSubscriptions', (message) => {
-    cy.exec('cd .. && ./resources/sendMessageToSubscriptions.sh ' + message);
+    cy.task('exec', {command: 'cd .. && ./resources/sendMessageToSubscriptions.sh ' + message});
 });
 
 Cypress.Commands.add('selectProcess', (processName) => {

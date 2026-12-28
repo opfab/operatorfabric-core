@@ -9,10 +9,10 @@
 
 const { defineConfig } = require("cypress");
 const readXlsx = require("./cypress/plugins/read-xlsx");
+const {createExec} = require("./cypress/plugins/exec");
 
 module.exports = defineConfig({
   e2e: {
-    allowCypressEnv: false,
     baseUrl: "http://localhost:2002/",
     viewportWidth: 1848,
     viewportHeight: 949,
@@ -31,7 +31,8 @@ module.exports = defineConfig({
       on('task', {
         'readXlsx': readXlsx.read,
         'list': readXlsx.list,
-        'deleteFile': readXlsx.deleteFile},
+        'deleteFile': readXlsx.deleteFile,
+        'exec': createExec(config.projectRoot)},
         on('before:browser:launch', (browser = {}, launchOptions) => {
         
           // the browser width and height we want to get
