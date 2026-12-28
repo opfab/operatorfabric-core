@@ -13,19 +13,19 @@ import org.opfab.configuration.oauth.CustomAccessDeniedHandler;
 import org.opfab.configuration.oauth.CustomAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.convert.converter.Converter;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.authentication.AuthenticationManagerResolver;
 import org.springframework.security.authorization.AuthenticatedAuthorizationManager;
 import org.springframework.security.authorization.AuthorityAuthorizationManager;
 import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.authorization.AuthorizationManagers;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.oauth2.jwt.Jwt;
 
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * OAuth 2 http authentication configuration and access rules
@@ -60,12 +60,11 @@ public class AuthorizationConfiguration {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http,
-            Converter<Jwt, AbstractAuthenticationToken> opfabJwtConverter) throws Exception {
+            AuthenticationManagerResolver<HttpServletRequest> jwtIssuersAuthenticationManagerResolver) throws Exception {
         configureCommon(http);
         http
                 .oauth2ResourceServer(oauth2ResourceServer -> oauth2ResourceServer
-                        .jwt(jwt -> jwt
-                                .jwtAuthenticationConverter(opfabJwtConverter))
+                        .authenticationManagerResolver(jwtIssuersAuthenticationManagerResolver)
                         .authenticationEntryPoint(new CustomAuthenticationEntryPoint()));
 
         return http.build();

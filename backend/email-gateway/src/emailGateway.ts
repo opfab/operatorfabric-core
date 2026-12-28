@@ -9,7 +9,6 @@
 
 import express, {NextFunction, Request, Response} from 'express';
 import {expressjwt} from 'express-jwt';
-import jwksRsa from 'jwks-rsa';
 import bodyParser from 'body-parser';
 import config from 'config';
 import Busboy from 'busboy';
@@ -27,23 +26,24 @@ import {getLogger, getLogLevel, setLogLevel} from './common/server-side/logger';
 import {loadHelpers} from './domain/server-side/handlebarsHelpersServer';
 import IncomingEmailsServer from './domain/server-side/incomingEmailsServer';
 import IncomingEmailsService from './domain/client-side/incomingEmailsService';
+import {buildJwtVerificationKey} from './common/server-side/jwtIssuersUtils';
 
 const app = express();
 app.disable('x-powered-by');
 
 app.use(bodyParser.json());
 
-const jwksUri: string = config.get('operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri');
+const jwksUri: string | undefined = config.has('operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri')
+    ? config.get('operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri')
+    : undefined;
+const jwtIssuerProviders = config.has('operatorfabric.security.oauth2.resourceserver.jwt.providers')
+    ? config.get('operatorfabric.security.oauth2.resourceserver.jwt.providers')
+    : undefined;
 app.use(
     /\/((?!healthcheck).)*/, // Token verification activated except for healthcheck request
     async (req: any, res: any, next: NextFunction) =>
         expressjwt({
-            secret: jwksRsa.expressJwtSecret({
-                cache: true,
-                rateLimit: true,
-                jwksRequestsPerMinute: 5,
-                jwksUri: jwksUri
-            }),
+            secret: buildJwtVerificationKey(jwksUri, jwtIssuerProviders as any),
             algorithms: ['RS256']
         })(req, res, next)
 );

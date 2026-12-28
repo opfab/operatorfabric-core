@@ -1,0 +1,46 @@
+// Copyright (c) 2026 RTE (http://www.rte-france.com)
+// See AUTHORS.txt
+// This document is subject to the terms of the Creative Commons Attribution 4.0 International license.
+// If a copy of the license was not distributed with this
+// file, You can obtain one at https://creativecommons.org/licenses/by/4.0/.
+// SPDX-License-Identifier: CC-BY-4.0
+
+= Migration Guide from release 4.13.X to release 4.14
+
+== Support for several trusted token issuers (multi-IdP)
+
+Until now, OperatorFabric backend services could only trust a single token issuer (IdP),
+configured through the single property
+`operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri`. The `iss` claim of the
+access token was never checked : only the signature was verified against this single JWKS
+endpoint.
+
+It is now possible to configure several trusted issuers, using a new `providers` list under
+the same configuration path. Each entry associates a trusted issuer (the value expected in
+the `iss` claim) with its own `jwk-set-uri`. See the "Supporting several token issuers"
+section of the security configuration documentation for details and examples.
+
+=== Backward compatibility
+
+No action is required for existing deployments : if `providers` is not set, OperatorFabric
+keeps using `jwk-set-uri` alone exactly as before, and does **not** validate the `iss`
+claim of incoming tokens, as in previous versions.
+
+=== Behavior change when several issuers are configured
+
+If you choose to configure `providers` to support several IdP, be aware of a behavior
+change : the `iss` claim of every incoming token is now strictly validated against the
+configured list of trusted issuers, and a token emitted by any other issuer is rejected.
+This is a new, more secure behavior compared to the single issuer mode, where the issuer was
+never checked. Make sure the `issuer` value configured for each provider exactly matches the
+`iss` claim emitted by the corresponding IdP (including scheme, host, port and the absence or
+presence of a trailing slash), otherwise valid tokens from a configured provider may be
+rejected.
+
+=== Impacted services
+
+This change concerns the Java backend services validating access tokens (`users`,
+`businessconfig`, `cards-publication`, `cards-consultation`, `external-devices`), as well as
+the Node.js services `supervisor`, `cards-reminder` and `email-gateway`. All of them support
+the new `providers` configuration, with the same backward compatible fallback to
+`jwk-set-uri` alone.

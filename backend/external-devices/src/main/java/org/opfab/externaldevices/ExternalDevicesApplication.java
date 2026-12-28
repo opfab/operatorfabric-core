@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2021-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -10,7 +10,7 @@
 package org.opfab.externaldevices;
 
 import org.opfab.configuration.mongo.MongoConfiguration;
-import org.opfab.configuration.oauth.JwtConfiguration;
+import org.opfab.configuration.oauth.JwtIssuersResolverConfiguration;
 import org.opfab.configuration.oauth.UserServiceCacheImpl;
 import org.opfab.utilities.eventbus.rabbit.RabbitEventBus;
 import org.springframework.boot.SpringApplication;
@@ -25,7 +25,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableMongoRepositories
 @EnableConfigurationProperties
 @EnableScheduling
-@Import({ RabbitEventBus.class, UserServiceCacheImpl.class, JwtConfiguration.class, MongoConfiguration.class })
+@Import({ RabbitEventBus.class, UserServiceCacheImpl.class, JwtIssuersResolverConfiguration.class, MongoConfiguration.class })
 public class ExternalDevicesApplication {
 
     public static void main(String[] args) {

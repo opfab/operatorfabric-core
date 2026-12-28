@@ -66,9 +66,14 @@ where `b3BmYWItY2xpZW50Om9wZmFiLWtleWNsb2FrLXNlY3JldA==` is the base64 encoded s
 
 === Configuration file common.yml
 
+By default, OperatorFabric trusts a single token issuer (IdP), configured through the
+`jwk-set-uri` property below. It is also possible to configure several trusted issuers (for
+example to accept tokens emitted by several IdP), using the `providers` list instead. See
+<<multi-issuer,Supporting several token issuers>> below for details.
+
 |===
 |name|default|mandatory?|Description 
-|operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri|null|yes|The url providing the certificate used to verify the jwt signature
+|operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri|null|yes, unless `providers` is set|The url providing the certificate used to verify the jwt signature
 |operatorfabric.security.jwt.loginClaim|sub|no| Jwt claim used for user login
 |===
 
@@ -87,6 +92,51 @@ spring:
 ----
 
 ====
+
+[[multi-issuer]]
+==== Supporting several token issuers
+
+If you need to accept tokens emitted by several identity providers (IdP), you can replace
+`jwk-set-uri` with a `providers` list. Each entry associates a trusted issuer (the value of
+the `iss` claim expected in the token) with the URL providing the certificate used to
+verify its signature.
+
+|===
+|name|default|mandatory?|Description
+|operatorfabric.security.oauth2.resourceserver.jwt.providers|null|no, alternative to `jwk-set-uri`|List of trusted token issuers, each with its own `issuer` and `jwk-set-uri`
+|operatorfabric.security.oauth2.resourceserver.jwt.providers[].issuer||yes, if `providers` is set|Expected value of the `iss` claim for this provider
+|operatorfabric.security.oauth2.resourceserver.jwt.providers[].jwk-set-uri||yes, if `providers` is set|The url providing the certificate used to verify the jwt signature for this provider
+|===
+
+When `providers` is configured, each incoming token is routed to the entry matching its
+`iss` claim, and this claim is strictly validated : a token emitted by an issuer that is not
+part of the list is rejected. When `providers` is not configured (default), only
+`jwk-set-uri` is used and the `iss` claim is not checked, as in previous OperatorFabric
+versions.
+
+[NOTE]
+====
+**example of `common.yml` with several trusted issuers**
+
+[source,yml]
+----
+operatorfabric:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          providers:
+            - issuer: http://keycloak:89/auth/realms/dev
+              jwk-set-uri: http://keycloak:89/auth/realms/dev/protocol/openid-connect/certs
+            - issuer: https://idp2.example.com/realms/prod
+              jwk-set-uri: https://idp2.example.com/realms/prod/protocol/openid-connect/certs
+----
+
+====
+
+NOTE: Supporting several token issuers only concerns how backend services validate access
+tokens. It does not provide an IdP selection screen in the UI : the `web-ui.json` OAuth2
+flow configuration (see below) still targets a single delegate IdP for the login flow.
 
 === Configuration file web-ui.json
 

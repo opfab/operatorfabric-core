@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2018-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -14,7 +14,7 @@ import org.opfab.useractiontracing.mongo.LastUserActionRepositoryImpl;
 import org.opfab.useractiontracing.mongo.UserActionLogRepositoryImpl;
 import org.opfab.utilities.eventbus.rabbit.RabbitEventBus;
 import org.opfab.configuration.mongo.MongoConfiguration;
-import org.opfab.configuration.oauth.JwtReactiveConfiguration;
+import org.opfab.configuration.oauth.JwtIssuersReactiveResolverConfiguration;
 import org.opfab.configuration.oauth.UserServiceCacheImpl;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -25,7 +25,7 @@ import org.springframework.data.mongodb.repository.config.EnableReactiveMongoRep
 @SpringBootApplication
 @EnableReactiveMongoRepositories
 @Import({ UserActionLogsConfiguration.class, UserActionLogRepositoryImpl.class, RabbitEventBus.class,
-        UserServiceCacheImpl.class, JwtReactiveConfiguration.class, MongoConfiguration.class,
+        UserServiceCacheImpl.class, JwtIssuersReactiveResolverConfiguration.class, MongoConfiguration.class,
         LastUserActionRepositoryImpl.class })
 public class CardConsultationApplication {
 
