@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2021-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -60,9 +60,9 @@ describe('Resilience tests', function () {
         feed.checkNumberOfDisplayedCardsIs(0);
         cy.wait(5000); // wait for subscription to be fully working
 
-        cy.exec('docker stop cards-consultation', {failOnNonZeroExit: false}).then((result) => {
+        cy.task('exec', {command: 'docker stop cards-consultation', failOnNonZeroExit: false}).then((result) => {
             // only if docker stop works, so it will not be executed in dev mode
-            if (result.exitCode === 0) {
+            if (result.code === 0) {
                 script.send6TestCards(); // Send 6 cards when cards-consultation service is down
                 cy.wait(5000);
                 checkLoadingSpinnerIsVisible();
@@ -73,7 +73,7 @@ describe('Resilience tests', function () {
     });
 
     function stopNginx() {
-        cy.exec('docker stop web-ui');
+        cy.task('exec', {command: 'docker stop web-ui'});
         cy.wait(15000);
     }
 
@@ -82,7 +82,7 @@ describe('Resilience tests', function () {
     }
 
     function startNginx() {
-        cy.exec('docker start web-ui');
+        cy.task('exec', {command: 'docker start web-ui'});
         cy.wait(20000); // Wait for subscription to be fully restored
     }
 
@@ -91,17 +91,17 @@ describe('Resilience tests', function () {
     }
 
     function restartRabbitMQ() {
-        cy.exec('docker restart rabbit');
+        cy.task('exec', {command: 'docker restart rabbit'});
         cy.wait(25000); // Wait for rabbitMQ to be fully up
     }
 
     function restartMongoDB() {
-        cy.exec('docker restart mongodb');
+        cy.task('exec', {command: 'docker restart mongodb'});
         cy.wait(25000); // Wait for mongoDB to be fully up
     }
 
     function restartCardsConsultationService() {
-        cy.exec('docker start cards-consultation');
+        cy.task('exec', {command: 'docker start cards-consultation'});
         script.waitForOpfabToStart();
         cy.wait(20000); // wait for subscription to be fully restored
     }
