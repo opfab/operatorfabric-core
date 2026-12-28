@@ -8,11 +8,6 @@ spring:
     uri: ${operatorfabric.mongodb.uri} # To be set outside of docker
   jackson:
     default-property-inclusion: non_null #to avoid overhead of sending null values
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          jwk-set-uri: ${operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri} #To be set outside of docker
 
 # Patten to avoid Log Injection
 # each new line is prefix with spaces + three dots

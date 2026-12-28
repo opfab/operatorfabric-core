@@ -16,7 +16,7 @@ import org.opfab.useractiontracing.mongo.UserActionLogRepositoryImpl;
 import org.opfab.utilities.eventbus.rabbit.RabbitEventBus;
 import org.opfab.cards.publication.mongo.CardRepositoryImpl;
 import org.opfab.configuration.mongo.MongoConfiguration;
-import org.opfab.configuration.oauth.JwtConfiguration;
+import org.opfab.configuration.oauth.JwtIssuersResolverConfiguration;
 import org.opfab.configuration.oauth.UserServiceCacheImpl;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -25,7 +25,7 @@ import org.springframework.context.annotation.Import;
 
 @SpringBootApplication
 @Import({ UserActionLogsConfiguration.class, RabbitEventBus.class, CardRepositoryImpl.class,
-        UserActionLogRepositoryImpl.class, UserServiceCacheImpl.class, JwtConfiguration.class, MongoConfiguration.class,
+        UserActionLogRepositoryImpl.class, UserServiceCacheImpl.class, JwtIssuersResolverConfiguration.class, MongoConfiguration.class,
         LastUserActionRepositoryImpl.class, CardPurgeProperties.class })
 public class CardPublicationApplication {
 

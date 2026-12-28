@@ -1,0 +1,93 @@
+// Copyright (c) 2026 RTE (http://www.rte-france.com)
+// See AUTHORS.txt
+// This document is subject to the terms of the Creative Commons Attribution 4.0 International license.
+// If a copy of the license was not distributed with this
+// file, You can obtain one at https://creativecommons.org/licenses/by/4.0/.
+// SPDX-License-Identifier: CC-BY-4.0
+
+= Migration Guide from release 4.13.X to release 4.14
+
+== Support for several trusted token issuers (multi-IdP)
+
+Until now, OperatorFabric backend services could only trust a single token issuer (IdP),
+configured through the single property
+`operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri`. The `iss` claim of the
+access token was never checked : only the signature was verified against this single JWKS
+endpoint.
+
+This property is replaced by a `providers` list under the same configuration path. Each
+entry associates a trusted issuer (the value expected in the `iss` claim) with its own
+`jwk-set-uri`. This applies even when you only have a single IdP : declare it as a single
+entry of the `providers` list. See the "Supporting several token issuers" section of the
+security configuration documentation for details and examples.
+
+=== Action required
+
+`jwk-set-uri` alone is no longer supported. Existing deployments must migrate their
+configuration to the `providers` list, for example :
+
+[source,yml]
+----
+# before
+operatorfabric:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:89/auth/realms/dev/protocol/openid-connect/certs
+
+# after
+operatorfabric:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          providers:
+            - issuer: http://localhost:89/auth/realms/dev
+              jwk-set-uri: http://localhost:89/auth/realms/dev/protocol/openid-connect/certs
+----
+
+=== Behavior change
+
+The `iss` claim of every incoming token is now strictly validated against the configured
+list of trusted issuers, and a token emitted by any other issuer is rejected. This is a new,
+more secure behavior compared to the previous single issuer mode, where the issuer was never
+checked. Make sure the `issuer` value configured for each provider exactly matches the `iss`
+claim emitted by the corresponding IdP (including scheme, host, port and the absence or
+presence of a trailing slash), otherwise valid tokens from a configured provider may be
+rejected.
+
+[IMPORTANT]
+====
+If your IdP computes its issuer dynamically from the incoming request (for example Keycloak
+running with `hostname-strict=false`, which is the default in `start-dev` mode), the `iss`
+claim of an emitted token depends on the host/port used to reach it. If users or services can
+reach the same IdP through several paths (for example directly, and through a reverse proxy
+on another host/port), tokens may carry a different `iss` depending on the path used, which
+will then be rejected.
+
+Pin your IdP hostname to a single, stable value (with Keycloak, using the `hostname` option,
+or the `KC_HOSTNAME` environment variable) so that `iss` is always the same regardless of how
+it is reached. Choose the value matching the address through which browsers and services
+actually reach your IdP (for example through your reverse proxy, if one is used in front of
+it) : once pinned, the IdP stops adapting its generated URLs (login pages, redirects, static
+assets) to the incoming request, so they must already match that address, or browsers may
+fail to load the IdP's hosted pages (for example because of cross-origin module script
+loading errors) when accessed through a different address.
+====
+
+=== Impacted services
+
+This change concerns the Java backend services validating access tokens (`users`,
+`businessconfig`, `cards-publication`, `cards-consultation`, `external-devices`), as well as
+the Node.js services `supervisor`, `cards-reminder` and `email-gateway`. All of them now
+require the `providers` configuration.
+
+=== Known limitation when configuring several issuers
+
+OperatorFabric resolves the user account from the token's login claim only ; it does not bind
+the resulting account to the issuer that emitted the token. If two configured providers can
+ever issue the same login value for two different people, the second token inherits the first
+one's account, stored groups and permissions. When enabling several `providers`, make sure
+login values cannot collide across the configured IdP. See the "Supporting several token
+issuers" section of the security configuration documentation for details.

@@ -18,11 +18,6 @@ spring:
       delegate:
         # class: io.confluent.kafka.serializers.KafkaAvroSerializer
         class: org.opfab.cards.publication.kafka.producer.KafkaAvroWithoutRegistrySerializer
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          jwk-set-uri: ${operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri} #To be set outside of docker
 
 # Patten to avoid Log Injection
 # each new line is prefix with spaces + three dots

@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2022-2027, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -9,7 +9,6 @@
 
 import express, {NextFunction, Request, Response} from 'express';
 import {expressjwt} from 'express-jwt';
-import jwksRsa from 'jwks-rsa';
 import bodyParser from 'body-parser';
 import config from 'config';
 import SupervisorService from './domain/client-side/supervisorService';
@@ -18,25 +17,24 @@ import {getLogger, getLogLevel, setLogLevel} from './common/server-side/logger';
 import AuthorizationService from './common/server-side/authorizationService';
 import MongoSupervisorDatabaseServer from './domain/server-side/mongoSupervisorDatabaseServer';
 import {EntityToSupervise} from './domain/application/entityToSupervise';
+import {buildJwtVerificationKey} from './common/server-side/jwtIssuersUtils';
 
 const app = express();
 app.disable('x-powered-by');
 app.use(bodyParser.json());
 
-const jwksUri: string = config.get('operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri');
+const jwtIssuerProviders = config.has('operatorfabric.security.oauth2.resourceserver.jwt.providers')
+    ? config.get('operatorfabric.security.oauth2.resourceserver.jwt.providers')
+    : undefined;
+
+const jwtVerificationMiddleware = expressjwt({
+    secret: buildJwtVerificationKey(jwtIssuerProviders as any),
+    algorithms: ['RS256']
+});
 
 app.use(
     /\/((?!healthcheck).)*/, // Token verification activated except for healthcheck request
-    async (req: any, res: any, next: NextFunction) =>
-        expressjwt({
-            secret: jwksRsa.expressJwtSecret({
-                cache: true,
-                rateLimit: true,
-                jwksRequestsPerMinute: 5,
-                jwksUri: jwksUri
-            }),
-            algorithms: ['RS256']
-        })(req, res, next)
+    (req: any, res: any, next: NextFunction) => jwtVerificationMiddleware(req, res, next)
 );
 
 app.use(express.static('public'));

@@ -21,7 +21,15 @@ operatorfabric:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: http://keycloak:89/auth/realms/dev/protocol/openid-connect/certs
+          providers:
+            - issuer: http://localhost:2002/auth/realms/dev
+              jwk-set-uri: http://keycloak:89/auth/realms/dev/protocol/openid-connect/certs
+### add more entries here if you need to trust several token issuers (several IdP). Each
+### incoming token is routed to the entry matching its `iss` claim, and this claim is
+### strictly validated.
+#            - issuer: https://idp2.example.com/realms/prod
+#              jwk-set-uri: https://idp2.example.com/realms/prod/protocol/openid-connect/certs
+###
     jwt:
       login-claim: preferred_username
 

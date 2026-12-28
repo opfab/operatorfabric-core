@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2018-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -11,18 +11,16 @@ package org.opfab.cards.consultation.configuration.webflux;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.convert.converter.Converter;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
-import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.authentication.ReactiveAuthenticationManagerResolver;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.security.web.server.firewall.StrictServerWebExchangeFirewall;
 import org.opfab.configuration.oauth.CustomAccessDeniedHandler;
 import org.opfab.configuration.oauth.CustomAuthenticationEntryPoint;
 
-import reactor.core.publisher.Mono;
+import org.springframework.web.server.ServerWebExchange;
 
 @Configuration
 @EnableWebFluxSecurity
@@ -38,18 +36,18 @@ public class WebSecurityConfiguration {
     /**
      * Secures access (all uris are secured)
      *
-     * @param http                      http security configuration
-     * @param opfabReactiveJwtConverter OperatorFabric authentication converter
+     * @param http                                       http security configuration
+     * @param jwtIssuersReactiveAuthenticationManagerResolver resolves the right
+     *                                                        authentication manager according to the token issuer
      * @return http security filter chain
      */
     @Bean
     public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http,
-            Converter<Jwt, Mono<AbstractAuthenticationToken>> opfabReactiveJwtConverter) {
+            ReactiveAuthenticationManagerResolver<ServerWebExchange> jwtIssuersReactiveAuthenticationManagerResolver) {
         configureCommon(http);
         http
                 .oauth2ResourceServer(oauth2ResourceServer -> oauth2ResourceServer
-                        .jwt(jwt -> jwt
-                                .jwtAuthenticationConverter(opfabReactiveJwtConverter))
+                        .authenticationManagerResolver(jwtIssuersReactiveAuthenticationManagerResolver)
                         .authenticationEntryPoint(new CustomAuthenticationEntryPoint()));
 
         return http.build();

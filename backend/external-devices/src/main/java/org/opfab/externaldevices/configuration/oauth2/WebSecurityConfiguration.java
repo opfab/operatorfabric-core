@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2021-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -11,12 +11,12 @@ package org.opfab.externaldevices.configuration.oauth2;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.convert.converter.Converter;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.authentication.AuthenticationManagerResolver;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.web.SecurityFilterChain;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import static org.opfab.configuration.oauth.OpfabAuthorizationManager.authenticated;
 import static org.opfab.configuration.oauth.OpfabAuthorizationManager.hasAnyRole;
@@ -40,12 +40,11 @@ public class WebSecurityConfiguration {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http,
-                                           Converter<Jwt, AbstractAuthenticationToken> opfabJwtConverter) throws Exception {
+                                           AuthenticationManagerResolver<HttpServletRequest> jwtIssuersAuthenticationManagerResolver) throws Exception {
         configureCommon(http);
         http
                 .oauth2ResourceServer(oauth2ResourceServer -> oauth2ResourceServer
-                    .jwt(jwt -> jwt
-                        .jwtAuthenticationConverter(opfabJwtConverter))
+                    .authenticationManagerResolver(jwtIssuersAuthenticationManagerResolver)
                 );
 
         return http.build();

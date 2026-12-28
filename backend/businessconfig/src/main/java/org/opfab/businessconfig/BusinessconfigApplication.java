@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2018-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -9,7 +9,7 @@
 
 package org.opfab.businessconfig;
 
-import org.opfab.configuration.oauth.JwtConfiguration;
+import org.opfab.configuration.oauth.JwtIssuersResolverConfiguration;
 import org.opfab.configuration.oauth.UserServiceCacheImpl;
 import org.opfab.useractiontracing.UserActionLogsConfiguration;
 import org.opfab.useractiontracing.mongo.LastUserActionRepositoryImpl;
@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Import;
 import org.opfab.useractiontracing.mongo.UserActionLogRepositoryImpl;
 
 @SpringBootApplication
-@Import({ RabbitEventBus.class, UserServiceCacheImpl.class, JwtConfiguration.class,
+@Import({ RabbitEventBus.class, UserServiceCacheImpl.class, JwtIssuersResolverConfiguration.class,
           UserActionLogsConfiguration.class, UserActionLogRepositoryImpl.class,
           LastUserActionRepositoryImpl.class })
 public class BusinessconfigApplication {

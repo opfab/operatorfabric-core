@@ -66,9 +66,20 @@ where `b3BmYWItY2xpZW50Om9wZmFiLWtleWNsb2FrLXNlY3JldA==` is the base64 encoded s
 
 === Configuration file common.yml
 
+OperatorFabric trusts one or several token issuers (IdP), configured through the
+`providers` list below. Each entry associates a trusted issuer (the value of the `iss`
+claim expected in the token) with the URL providing the certificate used to verify its
+signature. Each incoming token is routed to the entry matching its `iss` claim, and this
+claim is strictly validated : a token emitted by an issuer that is not part of the list is
+rejected. This applies even when a single provider is configured.
+
 |===
-|name|default|mandatory?|Description 
-|operatorfabric.security.oauth2.resourceserver.jwt.jwk-set-uri|null|yes|The url providing the certificate used to verify the jwt signature
+|name|default|mandatory?|Description
+|operatorfabric.security.oauth2.resourceserver.jwt.providers|null|yes|List of trusted token issuers, each with its own `issuer` and `jwk-set-uri`
+|operatorfabric.security.oauth2.resourceserver.jwt.providers[].issuer||yes|Expected value of the `iss` claim for this provider
+|operatorfabric.security.oauth2.resourceserver.jwt.providers[].jwk-set-uri||yes|The url providing the certificate used to verify the jwt signature for this provider
+|spring.security.oauth2.resourceserver.jwt.jws-algorithms|RS256|no|Set of signature algorithms accepted for every configured provider
+|spring.security.oauth2.resourceserver.jwt.audiences|null|no|If set, every token must have at least one matching value in its `aud` claim, for every configured provider
 |operatorfabric.security.jwt.loginClaim|sub|no| Jwt claim used for user login
 |===
 
@@ -78,14 +89,67 @@ where `b3BmYWItY2xpZW50Om9wZmFiLWtleWNsb2FrLXNlY3JldA==` is the base64 encoded s
 
 [source,yml]
 ----
-spring:
+operatorfabric:
   security:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri:  http://localhost:89/auth/realms/dev/protocol/openid-connect/certs
+          providers:
+            - issuer: http://localhost:89/auth/realms/dev
+              jwk-set-uri: http://localhost:89/auth/realms/dev/protocol/openid-connect/certs
 ----
 
+====
+
+[[multi-issuer]]
+==== Supporting several token issuers
+
+If you need to accept tokens emitted by several identity providers (IdP), simply add more
+entries to the `providers` list.
+
+[NOTE]
+====
+**example of `common.yml` with several trusted issuers**
+
+[source,yml]
+----
+operatorfabric:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          providers:
+            - issuer: http://keycloak:89/auth/realms/dev
+              jwk-set-uri: http://keycloak:89/auth/realms/dev/protocol/openid-connect/certs
+            - issuer: https://idp2.example.com/realms/prod
+              jwk-set-uri: https://idp2.example.com/realms/prod/protocol/openid-connect/certs
+----
+
+====
+
+NOTE: Supporting several token issuers only concerns how backend services validate access
+tokens. It does not provide an IdP selection screen in the UI : the `web-ui.json` OAuth2
+flow configuration (see below) still targets a single delegate IdP for the login flow.
+
+[WARNING]
+====
+**Login namespace must be disjoint across configured issuers.**
+
+OperatorFabric resolves the OpFab user account from the token's login claim
+(`operatorfabric.security.jwt.login-claim`) only : the account lookup and its permission/group
+cache do not take the token's issuer (`iss`) into account. Validating the issuer only
+guarantees that the token was emitted by one of the trusted IdP ; it does not bind the
+resulting identity to that specific IdP.
+
+As a consequence, if two configured providers can ever issue a token with the same login
+value (for example the same `sub` or `preferred_username`) for two different real people, the
+second token resolves to the same OperatorFabric account as the first one, inheriting its
+stored groups and permissions (including ADMIN rights if the account has them).
+
+When configuring several `providers`, it is the deployment's responsibility to guarantee that
+login values are disjoint across every configured IdP (for example by using a realm- or
+domain-qualified login claim, or by administratively ensuring usernames cannot collide across
+identity providers). OperatorFabric does not enforce or detect this on its own.
 ====
 
 === Configuration file web-ui.json

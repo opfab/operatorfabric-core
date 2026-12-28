@@ -43,6 +43,15 @@ services:
       - KEYCLOAK_ADMIN=admin # !!! TO BE CHANGED THIS IS ONLY FOR TEST AND DEMONSTRATION !!!
       - KEYCLOAK_ADMIN_PASSWORD=admin
       - KC_HTTP_RELATIVE_PATH=/auth
+      # Pin the hostname/issuer so it stays stable (http://localhost:2002/auth/realms/dev)
+      # whatever Host header is used to reach keycloak. We align it on the web-ui nginx
+      # reverse proxy address (port 2002) : this is the entry point used by every browser
+      # and test flow that needs Keycloak's hosted pages (CODE/IMPLICIT flows, password
+      # grant token requests), so assets/redirects emitted by Keycloak stay same-origin.
+      # Direct access on port 89 still works for reaching JWKS/administration, but is not
+      # used for browser-facing login pages. Backend services now strictly validate the
+      # `iss` claim of incoming tokens, hence the need for a stable, predictable issuer.
+      - KC_HOSTNAME=http://localhost:2002/auth
     volumes:
       - ./keycloak:/opt/keycloak/data/import
     command:
