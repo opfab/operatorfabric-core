@@ -43,6 +43,10 @@ import static org.assertj.core.api.Assertions.tuple;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
+
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = { IntegrationTestApplication.class })
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -70,6 +74,30 @@ class ProcessesServiceShould {
             Files.walk(testDataDir, 1).forEach(PathUtils::silentDelete);
         copy(Paths.get("./src/test/docker/volume/businessconfig-storage"), testDataDir);
 
+    }
+
+    @Test
+    void logAnErrorAndLoadEmptyMenuWhenUiMenuFileIsNotWellFormed() throws IOException {
+        Path uiMenuFile = testDataDir.resolve("uimenu.json");
+        Files.writeString(uiMenuFile, "{ \"navigationBar\": [ not a json");
+        ch.qos.logback.classic.Logger serviceLogger = (ch.qos.logback.classic.Logger) LoggerFactory
+                .getLogger(ProcessesService.class);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        serviceLogger.addAppender(appender);
+        try {
+            service.loadUIMenuCache();
+        } finally {
+            serviceLogger.detachAppender(appender);
+            Files.deleteIfExists(uiMenuFile);
+        }
+        assertThat(service.getUIMenuCache().navigationBar()).isEmpty();
+        assertThat(appender.list)
+                .anySatisfy(event -> {
+                    assertThat(event.getLevel()).isEqualTo(Level.ERROR);
+                    assertThat(event.getFormattedMessage()).contains("uimenu.json");
+                    assertThat(event.getThrowableProxy()).isNotNull();
+                });
     }
 
     @Test
