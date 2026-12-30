@@ -33,7 +33,7 @@ To do the job, the following business components are defined :
 - User Management : this component is used to manage users, groups, entities and perimeters.
 - External devices : this optional component permit to send alarm to an external device instead of playing a sound on the user computer. For now, only one driver exists using modbus protocol. 
 - Cards Reminder : this component is used to handle cards reminders.
-- Cards External Diffusion : this optional component allows to send cards notifications via email
+- Email Gateway : this optional component allows to send cards notifications via email (outgoing emails) and to convert incoming emails into cards (incoming emails, retrieved from an IMAP server). See the "Email Gateway" chapter of the reference documentation.
 - Supervisor : this optional component allows to monitor users connections and card acknowledgements.
 
 === Business objects 
@@ -73,6 +73,12 @@ We find here the business component seen before:
 	** internationalization information
  
  
+* The business component named "Email Gateway" is at the technical level the "email-gateway" service. It is an optional https://nodejs.org[Node.js] service that:
+	** listens to the broker (RabbitMQ) for user and businessconfig update events
+	** reads data from MongoDB and calls the users, businessconfig and cards-publication REST services
+	** sends emails through an SMTP server
+	** optionally retrieves emails from an IMAP server (the IMAP configuration is not mandatory) and publishes them as cards through the cards-publication service
+
 Business components are based on https://spring.io/projects/spring-boot[SpringBoot] or https://nodejs.org[Node.js] and are packaged via https://www.docker.com/[Docker]. 
 
 https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html[Spring WebFlux] is used to provide the card in a fluid way.
