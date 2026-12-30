@@ -13,6 +13,7 @@
     [class.opfab-lightcard-detail-selected]="open || groupedCardOpen"
     [class.opfab-lightcard-detail-unselected]="!open && !groupedCardOpen"
     [class.opfab-lightcard-detail-unread]="displayUnreadIcon && !lightCard.hasBeenRead"
+    [style.cursor]="isPreview ? 'default' : null"
     (click)="select($event)"
     (mouseenter)="highlightOnMap(true)"
     (mouseleave)="highlightOnMap(false)">

@@ -152,6 +152,10 @@ export class LightCardComponent implements OnInit, OnDestroy {
         if (this.displayContext !== DisplayContext.PREVIEW) NavigationService.navigateToCard(this.lightCard.id);
     }
 
+    get isPreview(): boolean {
+        return this.displayContext === DisplayContext.PREVIEW;
+    }
+
     get i18nPrefix(): string {
         return this._i18nPrefix;
     }
