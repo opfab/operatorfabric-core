@@ -69,7 +69,7 @@ class DeleteCardCommandHandlerShould {
         cut.executeCommand(cardCommandMock);
 
         verify(cardDeletionService, times(1))
-                .deleteCardById(any(), notNull(), any());
+                .deleteCardInRepository(any(), notNull(), any());
     }
 
 }

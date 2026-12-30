@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2018-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -14,7 +14,6 @@ import org.opfab.cards.publication.repositories.CardRepository;
 import org.opfab.error.model.ApiError;
 import org.opfab.error.model.ApiErrorException;
 import org.opfab.common.users.CurrentUserWithPerimeters;
-import org.opfab.common.users.PermissionEnum;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.http.HttpStatus;
 import java.time.Instant;
@@ -23,26 +22,35 @@ import java.util.Optional;
 
 public class CardDeletionService {
 
+    private static final String CARD_CANNOT_BE_DELETED_SUFFIX = ", the card cannot be deleted";
+    private static final String ACCOUNT_PREFIX = "Account ";
+
     private CardNotificationService cardNotificationService;
     private CardRepository cardRepository;
     private ExternalAppService externalAppService;
     private CardPermissionControlService cardPermissionControlService;
 
     boolean checkAuthenticationForCardSending;
+    boolean checkPerimeterForCardSending;
+    boolean checkEntityMembershipForCardSending;
 
     public CardDeletionService(
             CardNotificationService cardNotificationService,
             CardRepository cardRepository,
             ExternalAppService externalAppService,
-            boolean checkAuthenticationForCardSending) {
+            boolean checkAuthenticationForCardSending,
+            boolean checkPerimeterForCardSending,
+            boolean checkEntityMembershipForCardSending) {
         this.cardNotificationService = cardNotificationService;
         this.cardRepository = cardRepository;
         this.externalAppService = externalAppService;
         this.cardPermissionControlService = new CardPermissionControlService();
         this.checkAuthenticationForCardSending = checkAuthenticationForCardSending;
+        this.checkPerimeterForCardSending = checkPerimeterForCardSending;
+        this.checkEntityMembershipForCardSending = checkEntityMembershipForCardSending;
     }
 
-    public void deleteCardById(String id, Instant deletionDate, Optional<Jwt> jwt) {
+    public void deleteCardInRepository(String id, Instant deletionDate, Optional<Jwt> jwt) {
         Card cardToDelete = cardRepository.findCardById(id, false);
         deleteCard(cardToDelete, deletionDate, jwt);
     }
@@ -53,20 +61,24 @@ public class CardDeletionService {
                 deletedCard -> cardNotificationService.notifyOneCard(deletedCard, CardOperationTypeEnum.DELETE));
     }
 
-    public Optional<Card> deleteCardByIdWithUser(String id, Optional<CurrentUserWithPerimeters> user,
+    public Optional<Card> deleteCardById(String id, Optional<CurrentUserWithPerimeters> user,
             Optional<Jwt> jwt) {
 
         Card cardToDelete = cardRepository.findCardById(id, false);
-        if (user.isPresent()) { // if user is not present it means we have checkAuthenticationForCardSending =
-                                // false
-            boolean isAdmin = cardPermissionControlService.hasCurrentUserAnyPermission(user.get(),
-                    PermissionEnum.ADMIN);
-            String login = user.get().getUserData().getLogin();
-            if (cardToDelete != null && !isAdmin && checkAuthenticationForCardSending
-                    && !cardPermissionControlService.isCardPublisherAllowedForUser(cardToDelete, login)) {
-
+        if (cardToDelete == null)
+            return Optional.empty();
+        if (user.isPresent() && checkAuthenticationForCardSending) { // permission check is skipped when user is
+                                                                      // absent or checkAuthenticationForCardSending
+                                                                      // is false
+            DeletionPermission permission = cardPermissionControlService.isUserAllowedToDeleteThisCard(cardToDelete,
+                    user.get(), checkPerimeterForCardSending, checkEntityMembershipForCardSending);
+            if (permission == DeletionPermission.ALLOWED) {
+                return deleteCard(cardToDelete, Instant.now(), jwt);
+            } else {
                 throw new ApiErrorException(
-                        new ApiError(HttpStatus.FORBIDDEN, buildPublisherErrorMessage(cardToDelete, login)));
+                        new ApiError(HttpStatus.FORBIDDEN,
+                                buildDeletionErrorMessage(cardToDelete, user.get().getUserData().getLogin(),
+                                        permission)));
             }
         }
 
@@ -78,7 +90,7 @@ public class CardDeletionService {
         if (cardToDelete == null)
             return Optional.empty();
 
-        if (cardPermissionControlService.isUserAllowedToDeleteThisCard(cardToDelete, user)) {
+        if (cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardToDelete, user)) {
             return deleteCard(cardToDelete, Instant.now(), jwt);
         } else {
             throw new ApiErrorException(
@@ -101,7 +113,7 @@ public class CardDeletionService {
             externalAppService.notifyExternalApplicationThatCardIsDeleted(cardToDelete, jwt);
             Optional<List<Card>> childCard = cardRepository.findChildCard(cardToDelete);
             if (childCard.isPresent()) {
-                childCard.get().forEach(x -> deleteCardById(x.id, deletionDate, jwt));
+                childCard.get().forEach(x -> deleteCardInRepository(x.id, deletionDate, jwt));
             }
         }
         return deletedCard;
@@ -114,7 +126,30 @@ public class CardDeletionService {
             errorMessagePrefix = "Card representative is set to " + card.representative + " and account login is "
                     + login;
         }
-        return errorMessagePrefix + ", the card cannot be deleted";
+        return errorMessagePrefix + CARD_CANNOT_BE_DELETED_SUFFIX;
+    }
+
+    private String buildDeletionErrorMessage(Card card, String login, DeletionPermission permission) {
+        switch (permission) {
+            case READ_ONLY:
+                return ACCOUNT_PREFIX + login + " is READONLY" + CARD_CANNOT_BE_DELETED_SUFFIX;
+            case NOT_ENTITY_MEMBER:
+                return ACCOUNT_PREFIX + login + " is not a member of entity " + entityIdentifier(card)
+                        + CARD_CANNOT_BE_DELETED_SUFFIX;
+            case NO_WRITE_PERIMETER:
+                return ACCOUNT_PREFIX + login + " does not have write access on process " + card.process
+                        + " and state " + card.state + CARD_CANNOT_BE_DELETED_SUFFIX;
+            case LOGIN_MISMATCH:
+            default:
+                return buildPublisherErrorMessage(card, login);
+        }
+    }
+
+    private String entityIdentifier(Card card) {
+        if (card.representative != null && card.representativeType == PublisherTypeEnum.ENTITY) {
+            return card.representative;
+        }
+        return card.publisher;
     }
 
 }
