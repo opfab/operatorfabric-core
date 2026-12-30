@@ -143,7 +143,8 @@ public class ProcessesService implements ResourceLoaderAware {
                 this.processGroupsCache = objectMapper.readValue(f, ProcessGroups.class);
             }
         } catch (JacksonException e) {
-            log.warn("Unreadable processGroups.json file at  {}", storagePath);
+            log.error("Unreadable processGroups.json file at {}, it has not been loaded",
+                    new File(storagePath, "processGroups.json").getAbsolutePath(), e);
         }
     }
 
@@ -159,7 +160,8 @@ public class ProcessesService implements ResourceLoaderAware {
                 this.uiMenuCache = objectMapper.readValue(f, UIMenu.class);
             }
         } catch (JacksonException e) {
-            log.warn("Unreadable uimenu.json file at {}", storagePath);
+            log.error("Unreadable uimenu.json file at {}, it has not been loaded",
+                    new File(storagePath, "uimenu.json").getAbsolutePath(), e);
         }
     }
 
@@ -180,7 +182,8 @@ public class ProcessesService implements ResourceLoaderAware {
                 this.realTimeScreensCache = objectMapper.readValue(f, RealTimeScreens.class);
             }
         } catch (JacksonException e) {
-            log.warn("Unreadable realtimescreens.json file at  {}", storagePath);
+            log.error("Unreadable realtimescreens.json file at {}, it has not been loaded",
+                    new File(storagePath, "realtimescreens.json").getAbsolutePath(), e);
         }
     }
 
@@ -201,7 +204,8 @@ public class ProcessesService implements ResourceLoaderAware {
                 this.processMonitoringCache = objectMapper.readValue(f, ProcessMonitoring.class);
             }
         } catch (JacksonException e) {
-            log.warn("Unreadable processmonitoring.json file at  {}", storagePath);
+            log.error("Unreadable processmonitoring.json file at {}, it has not been loaded",
+                    new File(storagePath, "processmonitoring.json").getAbsolutePath(), e);
         }
     }
 
