@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, RTE (http://www.rte-france.com)
+/* Copyright (c) 2022-2026, RTE (http://www.rte-france.com)
  * See AUTHORS.txt
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -65,7 +65,7 @@ class CardPermissionControlServiceShould {
     }
 
     @Test
-    void isUserAllowedToDeleteThisCard() {
+    void isUserAllowedToDeleteThisUserCard() {
         Card cardExternal1 = new Card();
         cardExternal1.publisher = "PUBLISHER_1";
         cardExternal1.processVersion = "O";
@@ -155,19 +155,188 @@ class CardPermissionControlServiceShould {
         cardFromAnEntity5.process = "PROCESS_CARD_USER";
         cardFromAnEntity5.state = "STATE3";
 
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardExternal1, currentUserWithPerimeters))
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardExternal1, currentUserWithPerimeters))
                 .isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardExternal2, currentUserWithPerimeters))
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardExternal2, currentUserWithPerimeters))
                 .isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity1,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity1,
                 currentUserWithPerimeters)).isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity2,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity2,
                 currentUserWithPerimeters)).isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity3,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity3,
                 currentUserWithPerimeters)).isFalse();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity4,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity4,
                 currentUserWithPerimeters)).isTrue();
-        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromAnEntity5,
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisUserCard(cardFromAnEntity5,
                 currentUserWithPerimeters)).isTrue();
+    }
+
+    @Test
+    void isUserAllowedToDeleteThisCard() {
+        Card cardFromUser = new Card();
+        cardFromUser.publisher = "dummyUser";
+        cardFromUser.publisherType = PublisherTypeEnum.USER;
+        cardFromUser.process = "process1";
+        cardFromUser.state = "state1";
+
+        Card cardFromOtherUser = new Card();
+        cardFromOtherUser.publisher = "otherUser";
+        cardFromOtherUser.publisherType = PublisherTypeEnum.USER;
+        cardFromOtherUser.process = "process1";
+        cardFromOtherUser.state = "state1";
+
+        Card cardWithRepresentative = new Card();
+        cardWithRepresentative.publisher = "otherUser";
+        cardWithRepresentative.publisherType = PublisherTypeEnum.USER;
+        cardWithRepresentative.representative = "dummyUser";
+        cardWithRepresentative.representativeType = PublisherTypeEnum.EXTERNAL;
+        cardWithRepresentative.process = "process1";
+        cardWithRepresentative.state = "state1";
+
+        // card published by an entity the user does NOT belong to, but with an EXTERNAL representative
+        // whose login matches the current user : the representative takes precedence over the publisher entity
+        Card cardEntityPublisherWithMatchingExternalRepresentative = new Card();
+        cardEntityPublisherWithMatchingExternalRepresentative.publisher = "entity3";
+        cardEntityPublisherWithMatchingExternalRepresentative.publisherType = PublisherTypeEnum.ENTITY;
+        cardEntityPublisherWithMatchingExternalRepresentative.representative = "dummyUser";
+        cardEntityPublisherWithMatchingExternalRepresentative.representativeType = PublisherTypeEnum.EXTERNAL;
+        cardEntityPublisherWithMatchingExternalRepresentative.process = "process1";
+        cardEntityPublisherWithMatchingExternalRepresentative.state = "state1";
+
+        // same as above, but the representative login does NOT match the current user
+        Card cardEntityPublisherWithNonMatchingExternalRepresentative = new Card();
+        cardEntityPublisherWithNonMatchingExternalRepresentative.publisher = "entity3";
+        cardEntityPublisherWithNonMatchingExternalRepresentative.publisherType = PublisherTypeEnum.ENTITY;
+        cardEntityPublisherWithNonMatchingExternalRepresentative.representative = "someOtherUser";
+        cardEntityPublisherWithNonMatchingExternalRepresentative.representativeType = PublisherTypeEnum.EXTERNAL;
+        cardEntityPublisherWithNonMatchingExternalRepresentative.process = "process1";
+        cardEntityPublisherWithNonMatchingExternalRepresentative.state = "state1";
+
+        // card with an ENTITY representative the user belongs to, with a perimeter giving ReceiveAndWrite rights
+        Card cardWithEntityRepresentativeUserIsMemberOf = new Card();
+        cardWithEntityRepresentativeUserIsMemberOf.publisher = "someExternalPublisher";
+        cardWithEntityRepresentativeUserIsMemberOf.publisherType = PublisherTypeEnum.EXTERNAL;
+        cardWithEntityRepresentativeUserIsMemberOf.representative = "entity2";
+        cardWithEntityRepresentativeUserIsMemberOf.representativeType = PublisherTypeEnum.ENTITY;
+        cardWithEntityRepresentativeUserIsMemberOf.process = "PROCESS_CARD_USER";
+        cardWithEntityRepresentativeUserIsMemberOf.state = "STATE1";
+
+        // card with an ENTITY representative the user does NOT belong to
+        Card cardWithEntityRepresentativeUserIsNotMemberOf = new Card();
+        cardWithEntityRepresentativeUserIsNotMemberOf.publisher = "someExternalPublisher";
+        cardWithEntityRepresentativeUserIsNotMemberOf.publisherType = PublisherTypeEnum.EXTERNAL;
+        cardWithEntityRepresentativeUserIsNotMemberOf.representative = "entity3";
+        cardWithEntityRepresentativeUserIsNotMemberOf.representativeType = PublisherTypeEnum.ENTITY;
+        cardWithEntityRepresentativeUserIsNotMemberOf.process = "PROCESS_CARD_USER";
+        cardWithEntityRepresentativeUserIsNotMemberOf.state = "STATE1";
+
+        // card published by an entity the user belongs to, with a perimeter giving ReceiveAndWrite rights
+        Card cardMemberWithWritePerimeter = new Card();
+        cardMemberWithWritePerimeter.publisher = "entity2";
+        cardMemberWithWritePerimeter.publisherType = PublisherTypeEnum.ENTITY;
+        cardMemberWithWritePerimeter.process = "PROCESS_CARD_USER";
+        cardMemberWithWritePerimeter.state = "STATE1";
+
+        // card published by an entity the user belongs to, but with a perimeter giving only Receive rights
+        Card cardMemberWithReadOnlyPerimeter = new Card();
+        cardMemberWithReadOnlyPerimeter.publisher = "entity2";
+        cardMemberWithReadOnlyPerimeter.publisherType = PublisherTypeEnum.ENTITY;
+        cardMemberWithReadOnlyPerimeter.process = "PROCESS_CARD_USER";
+        cardMemberWithReadOnlyPerimeter.state = "STATE2";
+
+        // card published by an entity the user does NOT belong to, process/state matching a ReceiveAndWrite perimeter
+        Card cardNonMemberWithWritePerimeter = new Card();
+        cardNonMemberWithWritePerimeter.publisher = "entity3";
+        cardNonMemberWithWritePerimeter.publisherType = PublisherTypeEnum.ENTITY;
+        cardNonMemberWithWritePerimeter.process = "PROCESS_CARD_USER";
+        cardNonMemberWithWritePerimeter.state = "STATE1";
+
+        // card published by an entity the user does NOT belong to, with no matching perimeter at all
+        Card cardNonMemberNoPerimeter = new Card();
+        cardNonMemberNoPerimeter.publisher = "entity3";
+        cardNonMemberNoPerimeter.publisherType = PublisherTypeEnum.ENTITY;
+        cardNonMemberNoPerimeter.process = "process1";
+        cardNonMemberNoPerimeter.state = "state1";
+
+        User adminUser = new User();
+        adminUser.setLogin("dummyUser");
+        CurrentUserWithPerimeters adminCurrentUser = new CurrentUserWithPerimeters();
+        adminCurrentUser.setUserData(adminUser);
+        adminCurrentUser.setPermissions(Arrays.asList(org.opfab.common.users.PermissionEnum.ADMIN));
+        adminCurrentUser.setComputedPerimeters(new ArrayList<>());
+
+        User readOnlyUser = new User();
+        readOnlyUser.setLogin("dummyUser");
+        CurrentUserWithPerimeters readOnlyCurrentUser = new CurrentUserWithPerimeters();
+        readOnlyCurrentUser.setUserData(readOnlyUser);
+        readOnlyCurrentUser.setPermissions(Arrays.asList(org.opfab.common.users.PermissionEnum.READONLY));
+        readOnlyCurrentUser.setComputedPerimeters(new ArrayList<>());
+
+        // ADMIN is always allowed, whatever the card and the check flags
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromOtherUser, adminCurrentUser,
+                true, true)).isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberNoPerimeter,
+                adminCurrentUser, true, true)).isEqualTo(DeletionPermission.ALLOWED);
+
+        // READONLY is never allowed, whatever the card and the check flags
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromUser, readOnlyCurrentUser,
+                true, true)).isEqualTo(DeletionPermission.READ_ONLY);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardMemberWithWritePerimeter,
+                readOnlyCurrentUser, false, false)).isEqualTo(DeletionPermission.READ_ONLY);
+
+        // non ENTITY cards : only the publisher (or representative) matters, flags have no effect
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromUser, currentUserWithPerimeters,
+                true, true)).isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardFromOtherUser,
+                currentUserWithPerimeters, true, true)).isEqualTo(DeletionPermission.LOGIN_MISMATCH);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardWithRepresentative,
+                currentUserWithPerimeters, true, true)).isEqualTo(DeletionPermission.ALLOWED);
+
+        // representative (EXTERNAL) takes precedence over publisherType ENTITY : login match on the representative
+        // is enough, entity membership of the publisher is not required
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(
+                cardEntityPublisherWithMatchingExternalRepresentative, currentUserWithPerimeters, true, true))
+                .isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(
+                cardEntityPublisherWithNonMatchingExternalRepresentative, currentUserWithPerimeters, true, true))
+                .isEqualTo(DeletionPermission.LOGIN_MISMATCH);
+
+        // representative of type ENTITY : same membership/perimeter rule as publisherType ENTITY, applied to the
+        // representative entity instead of the publisher
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(
+                cardWithEntityRepresentativeUserIsMemberOf, currentUserWithPerimeters, true, true))
+                .isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(
+                cardWithEntityRepresentativeUserIsNotMemberOf, currentUserWithPerimeters, true, true))
+                .isEqualTo(DeletionPermission.NOT_ENTITY_MEMBER);
+
+        // ENTITY cards, both checks enabled (default behaviour) : entity membership AND perimeter write rights
+        // are both required
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardMemberWithWritePerimeter,
+                currentUserWithPerimeters, true, true)).isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardMemberWithReadOnlyPerimeter,
+                currentUserWithPerimeters, true, true)).isEqualTo(DeletionPermission.NO_WRITE_PERIMETER);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberWithWritePerimeter,
+                currentUserWithPerimeters, true, true)).isEqualTo(DeletionPermission.NOT_ENTITY_MEMBER);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberNoPerimeter,
+                currentUserWithPerimeters, true, true)).isEqualTo(DeletionPermission.NOT_ENTITY_MEMBER);
+
+        // ENTITY cards, entity membership check disabled : the membership is no longer required,
+        // only the perimeter rights (when checked) decide
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberWithWritePerimeter,
+                currentUserWithPerimeters, true, false)).isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberNoPerimeter,
+                currentUserWithPerimeters, true, false)).isEqualTo(DeletionPermission.NO_WRITE_PERIMETER);
+
+        // ENTITY cards, perimeter check disabled : the perimeter rights are no longer required,
+        // only the entity membership (when checked) decides
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardMemberWithReadOnlyPerimeter,
+                currentUserWithPerimeters, false, true)).isEqualTo(DeletionPermission.ALLOWED);
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberWithWritePerimeter,
+                currentUserWithPerimeters, false, true)).isEqualTo(DeletionPermission.NOT_ENTITY_MEMBER);
+
+        // ENTITY cards, both checks disabled : the card is always accepted
+        assertThat(cardPermissionControlService.isUserAllowedToDeleteThisCard(cardNonMemberNoPerimeter,
+                currentUserWithPerimeters, false, false)).isEqualTo(DeletionPermission.ALLOWED);
     }
 }

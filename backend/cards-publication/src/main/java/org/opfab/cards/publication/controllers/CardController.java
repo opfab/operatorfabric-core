@@ -120,7 +120,7 @@ public class CardController {
     @DeleteMapping(params = "endDateBefore")
     @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.OK)
-    public Void deleteCards(@RequestParam String endDateBefore, Principal principal) {
+    public Void deleteCardsByEndDate(@RequestParam String endDateBefore, Principal principal) {
 
         OpFabJwtAuthenticationToken jwtPrincipal = (OpFabJwtAuthenticationToken) principal;
         CurrentUserWithPerimeters user = (CurrentUserWithPerimeters) jwtPrincipal.getPrincipal();
@@ -223,7 +223,7 @@ public class CardController {
             user = (CurrentUserWithPerimeters) jwtPrincipal.getPrincipal();
             token = jwtPrincipal.getToken();
         }
-        Optional<Card> deletedCard = cardDeletionService.deleteCardByIdWithUser(cardId, Optional.ofNullable(user),
+        Optional<Card> deletedCard = cardDeletionService.deleteCardById(cardId, Optional.ofNullable(user),
                 Optional.ofNullable(token));
         if (!deletedCard.isPresent())
             response.setStatus(404);
