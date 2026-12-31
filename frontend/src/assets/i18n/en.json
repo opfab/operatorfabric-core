@@ -123,6 +123,7 @@
             "process": {
                 "deleteProcess": "Impossible to delete process",
                 "uploadBundle": "Impossible to upload bundle : {{reason}}",
+                "noConfigInFolder": "Impossible to upload the folder : there is no config.json file at the root of the folder",
                 "gettingProcesses" : "Impossible to get processes"
             },
             "supervisedEntity": {
@@ -563,6 +564,7 @@
             "process": {
                 "id": "ID",
                 "add": "ADD NEW BUNDLE (tar.gz)",
+                "addFolder": "ADD NEW BUNDLE FOLDER",
                 "uploadSuccess": "Bundle uploaded",
                 "name": "PROCESS",
                 "version": "VERSION",
