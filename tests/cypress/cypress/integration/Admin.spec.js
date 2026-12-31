@@ -647,6 +647,32 @@ describe('AdmininstrationPages', () => {
         });
     });
 
+    it('Upload process bundle tar.gz', () => {
+        opfab.loginWithUser('admin');
+        opfab.navigateToAdministration();
+
+        cy.get('#opfab-admin-processes-tab').click();
+        cy.get('.opfab-pagination').should('contain.text', ' Results number  : 9');
+
+        cy.get('#add-item').click();
+        cy.get('#fileUploader').selectFile('cypress/fixtures/uploadBundleTest.tgz', {force: true});
+
+        // The bundle is added to the list
+        cy.get('.opfab-pagination').should('contain.text', ' Results number  : 10');
+        cy.contains('[role="row"][row-index]', 'uploadBundleTest').should('exist');
+
+        // Delete the uploaded bundle to restore the initial state
+        cy.contains('[role="row"][row-index]', 'uploadBundleTest')
+            .find('[role="gridcell"]')
+            .eq(5)
+            .find('of-action-cell-renderer')
+            .eq(0)
+            .click();
+        cy.get('#opfab-btn-ok').click();
+
+        cy.get('.opfab-pagination').should('contain.text', ' Results number  : 9');
+    });
+
     it('List, delete businessdata', () => {
         opfab.loginWithUser('admin');
         opfab.navigateToAdministration();

@@ -122,6 +122,7 @@
             },
             "process": {
                 "deleteProcess": "Impossible de supprimer le processus",
+                "uploadBundle": "Impossible de charger le bundle : {{reason}}",
                 "gettingProcesses" : "Impossible de récupérer les processus"
             },
             "supervisedEntity": {
@@ -562,6 +563,8 @@
             },
             "process": {
                 "id": "ID",
+                "add": "AJOUTER UN BUNDLE (tar.gz)",
+                "uploadSuccess": "Bundle chargé",
                 "name": "PROCESSUS",
                 "version": "VERSION",
                 "currentVersion": "VERSION ACTUELLE",

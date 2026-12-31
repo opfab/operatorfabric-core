@@ -48,6 +48,10 @@ export class AngularAdminProcessesServer extends AngularServer implements AdminP
         return this.processHttpResponse(this.httpClient.delete(url));
     }
 
+    uploadBundle(data: FormData): Observable<ServerResponse<Process>> {
+        return this.processHttpResponse(this.httpClient.post<Process>(this.processesUrl, data));
+    }
+
     downloadBundle(id: string, version: string): Observable<Blob> {
         const url = `${this.processesUrl}/${encodeURIComponent(id)}/versions/${encodeURIComponent(version)}/download`;
 

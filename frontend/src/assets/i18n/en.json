@@ -122,6 +122,7 @@
             },
             "process": {
                 "deleteProcess": "Impossible to delete process",
+                "uploadBundle": "Impossible to upload bundle : {{reason}}",
                 "gettingProcesses" : "Impossible to get processes"
             },
             "supervisedEntity": {
@@ -561,6 +562,8 @@
             },
             "process": {
                 "id": "ID",
+                "add": "ADD NEW BUNDLE (tar.gz)",
+                "uploadSuccess": "Bundle uploaded",
                 "name": "PROCESS",
                 "version": "VERSION",
                 "currentVersion": "CURRENT VERSION",

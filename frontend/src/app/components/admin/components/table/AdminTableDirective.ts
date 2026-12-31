@@ -42,6 +42,7 @@ import {I18n} from 'app/model/I18n';
 import {IdCellRendererComponent} from '../cell-renderers/IdCellRendererComponent';
 import {AgGrid} from 'app/utils/AgGrid';
 import {DateCellRendererComponent} from '../cell-renderers/DateCellRendererComponent';
+import {AdminProcessesService} from '@ofServices/admin/AdminProcessesService';
 import {CrudProcessesService} from '@ofServices/admin/CrudProcessesService';
 import {LoggerService as logger} from '@ofServices/logs/LoggerService';
 
@@ -349,7 +350,7 @@ export abstract class AdminTableDirective implements OnDestroy {
     }
 
     createNewItem(): void {
-        if (this.tableType === AdminItemType.BUSINESSDATA) {
+        if (this.tableType === AdminItemType.BUSINESSDATA || this.tableType === AdminItemType.PROCESS) {
             document.getElementById('fileUploader').click();
         } else {
             const modalRef = this.modalService.open(this.editModalComponent, this.modalOptions);
@@ -384,6 +385,14 @@ export abstract class AdminTableDirective implements OnDestroy {
     uploadFile(file: File, resourceName?: string) {
         const formData = new FormData();
         formData.append('file', file);
+
+        if (this.tableType === AdminItemType.PROCESS) {
+            AdminProcessesService.uploadBundle(formData).subscribe(() => {
+                this.refreshData();
+            });
+            return;
+        }
+
         let fileName = file.name;
 
         if (resourceName !== undefined) {
