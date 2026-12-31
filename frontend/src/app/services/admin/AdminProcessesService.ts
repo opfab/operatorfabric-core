@@ -103,6 +103,31 @@ export class AdminProcessesService {
         );
     }
 
+    public static uploadBundle(data: FormData): Observable<any> {
+        return AdminProcessesService.adminProcessesServer.uploadBundle(data).pipe(
+            map((response) => {
+                if (response.status === ServerResponseStatus.OK) {
+                    AlertMessageService.sendAlertMessage({
+                        message: '',
+                        i18n: {key: 'admin.input.process.uploadSuccess'},
+                        level: MessageLevel.INFO
+                    });
+                    return response.data;
+                }
+                LoggerService.error(`Error when uploading bundle : ${response.statusMessage}`);
+                AlertMessageService.sendAlertMessage({
+                    message: '',
+                    i18n: {
+                        key: 'shared.error.process.uploadBundle',
+                        parameters: {reason: response.statusMessage || 'unknown error'}
+                    },
+                    level: MessageLevel.ERROR
+                });
+                return null;
+            })
+        );
+    }
+
     public static downloadBundle(id: string, version: string): Observable<Blob> {
         return AdminProcessesService.adminProcessesServer.downloadBundle(id, version);
     }

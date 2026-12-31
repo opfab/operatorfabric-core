@@ -37,7 +37,7 @@ export class ProcessesTableComponent extends AdminTableDirective implements OnIn
         new Field('currentVersion', 2, null, (params) => (params.value ? '✔' : ''))
     ];
     idField = 'id';
-    showAddButton = false;
+    showAddButton = true;
     actionButtonsDisplayed = [ActionButton.DOWNLOAD, ActionButton.DELETE];
 
     ngOnInit() {

@@ -122,6 +122,8 @@
             },
             "process": {
                 "deleteProcess": "Impossible de supprimer le processus",
+                "uploadBundle": "Impossible de charger le bundle : {{reason}}",
+                "noConfigInFolder": "Impossible de charger le dossier : il n'y a pas de fichier config.json à la racine du dossier",
                 "gettingProcesses" : "Impossible de récupérer les processus"
             },
             "supervisedEntity": {
@@ -562,6 +564,9 @@
             },
             "process": {
                 "id": "ID",
+                "add": "AJOUTER UN BUNDLE (tar.gz)",
+                "addFolder": "AJOUTER UN BUNDLE DEPUIS UN DOSSIER",
+                "uploadSuccess": "Bundle chargé",
                 "name": "PROCESSUS",
                 "version": "VERSION",
                 "currentVersion": "VERSION ACTUELLE",

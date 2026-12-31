@@ -122,7 +122,9 @@
             },
             "process": {
                 "deleteProcess": "Het is niet mogelijk om het proces te verwijderen",
-                "gettingProcesses" : "Het is niet mogelijk om processen op te halen"
+                "gettingProcesses" : "Het is niet mogelijk om processen op te halen",
+                "uploadBundle": "Het is niet mogelijk om de bundel te uploaden : {{reason}}",
+                "noConfigInFolder": "Het is niet mogelijk om de map te uploaden : er is geen config.json bestand in de root van de map"
             },
             "supervisedEntity": {
                 "deleteEntity": "Het is niet mogelijk om de gecontroleerde entiteit te verwijderen",
@@ -561,6 +563,9 @@
             },
             "process": {
                 "id": "ID",
+                "add": "NIEUWE BUNDEL TOEVOEGEN (tar.gz)",
+                "addFolder": "NIEUWE BUNDEL TOEVOEGEN VANUIT MAP",
+                "uploadSuccess": "Bundel geüpload",
                 "name": "PROCES",
                 "version": "VERSIE",
                 "currentVersion": "HUIDIGE VERSIE",

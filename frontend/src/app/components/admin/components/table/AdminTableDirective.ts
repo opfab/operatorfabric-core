@@ -42,6 +42,10 @@ import {I18n} from 'app/model/I18n';
 import {IdCellRendererComponent} from '../cell-renderers/IdCellRendererComponent';
 import {AgGrid} from 'app/utils/AgGrid';
 import {DateCellRendererComponent} from '../cell-renderers/DateCellRendererComponent';
+import {TarGzBuilder} from 'app/utils/TarGzBuilder';
+import {AlertMessageService} from '@ofServices/alerteMessage/AlertMessageService';
+import {MessageLevel} from '@ofServices/alerteMessage/model/Message';
+import {AdminProcessesService} from '@ofServices/admin/AdminProcessesService';
 import {CrudProcessesService} from '@ofServices/admin/CrudProcessesService';
 import {LoggerService as logger} from '@ofServices/logs/LoggerService';
 
@@ -349,7 +353,7 @@ export abstract class AdminTableDirective implements OnDestroy {
     }
 
     createNewItem(): void {
-        if (this.tableType === AdminItemType.BUSINESSDATA) {
+        if (this.tableType === AdminItemType.BUSINESSDATA || this.tableType === AdminItemType.PROCESS) {
             document.getElementById('fileUploader').click();
         } else {
             const modalRef = this.modalService.open(this.editModalComponent, this.modalOptions);
@@ -370,6 +374,41 @@ export abstract class AdminTableDirective implements OnDestroy {
         }
     }
 
+    addFolder(): void {
+        document.getElementById('folderUploader').click();
+    }
+
+    onFolderSelected(event) {
+        const files: File[] = Array.from(event.target.files ?? []);
+        // Reset the input so that selecting the same folder again triggers a new event
+        event.target.value = '';
+        if (files.length === 0) return;
+
+        if (!TarGzBuilder.hasFileAtRoot(files, 'config.json')) {
+            AlertMessageService.sendAlertMessage({
+                message: '',
+                i18n: {key: 'shared.error.process.noConfigInFolder'},
+                level: MessageLevel.ERROR
+            });
+            return;
+        }
+
+        const folderName = (files[0] as any).webkitRelativePath.split('/')[0];
+        TarGzBuilder.createTarGzFromFolder(files, `${folderName}.tar.gz`)
+            .then((archive) => this.uploadFile(archive))
+            .catch((error) => {
+                logger.error(`Error while creating the bundle archive : ${error}`);
+                AlertMessageService.sendAlertMessage({
+                    message: '',
+                    i18n: {
+                        key: 'shared.error.process.uploadBundle',
+                        parameters: {reason: `${error?.message ?? error}`}
+                    },
+                    level: MessageLevel.ERROR
+                });
+            });
+    }
+
     updateItem(fileName: string): void {
         document.getElementById('fileUpdater_' + fileName).click();
     }
@@ -384,6 +423,14 @@ export abstract class AdminTableDirective implements OnDestroy {
     uploadFile(file: File, resourceName?: string) {
         const formData = new FormData();
         formData.append('file', file);
+
+        if (this.tableType === AdminItemType.PROCESS) {
+            AdminProcessesService.uploadBundle(formData).subscribe(() => {
+                this.refreshData();
+            });
+            return;
+        }
+
         let fileName = file.name;
 
         if (resourceName !== undefined) {

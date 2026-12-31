@@ -10,9 +10,18 @@
 hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) {
 <div style="text-align: center; font-size: 20px; padding-top: 100px">{{ 'errors.pageNotAllowed' | translate }}</div>
 } @if (hasAnyPermission([ADMIN_PERMISSION]) || (tableType === 'businessData' &&
-hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'businessData') {
+hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'businessData' || tableType === 'process') {
 <form action="/" method="post" enctype="multipart/form-data">
     <input id="fileUploader" type="file" class="file-input" (change)="onFileSelected($event)" />
+    @if (tableType === 'process') {
+    <input
+        id="folderUploader"
+        type="file"
+        class="file-input"
+        webkitdirectory
+        [attr.aria-label]="'admin.input.process.addFolder' | translate"
+        (change)="onFolderSelected($event)" />
+    }
 </form>
 }
 
@@ -23,6 +32,12 @@ hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'business
             <em class="fas fa-plus-circle"></em>
         </a>
         <span> &nbsp;<label for="add-item">{{ 'admin.input.' + tableType + '.add' | translate }}</label> </span>
+        @if (tableType === 'process') {
+        <a class="btn btn-primary" style="margin-left: 20px" (click)="addFolder()" id="add-folder">
+            <em class="fas fa-folder-plus"></em>
+        </a>
+        <span> &nbsp;<label for="add-folder">{{ 'admin.input.process.addFolder' | translate }}</label> </span>
+        }
         <br />
         <br />
     </div>
