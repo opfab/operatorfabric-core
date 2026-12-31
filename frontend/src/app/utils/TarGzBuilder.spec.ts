@@ -23,7 +23,7 @@ describe('TarGzBuilder', () => {
         ]);
 
         // header + 1 block of content, header + 1 block of content, 2 end blocks
-        expect(tar.length).toBe(6 * 512);
+        expect(tar).toHaveSize(6 * 512);
 
         expect(readString(tar, 0, 100)).toBe('config.json');
         expect(parseInt(readString(tar, 124, 12), 8)).toBe(13);

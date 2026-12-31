@@ -14,7 +14,13 @@ hasAnyPermission([BUSINESS_PROCESS_PERMISSION]))) { @if (tableType === 'business
 <form action="/" method="post" enctype="multipart/form-data">
     <input id="fileUploader" type="file" class="file-input" (change)="onFileSelected($event)" />
     @if (tableType === 'process') {
-    <input id="folderUploader" type="file" class="file-input" webkitdirectory (change)="onFolderSelected($event)" />
+    <input
+        id="folderUploader"
+        type="file"
+        class="file-input"
+        webkitdirectory
+        [attr.aria-label]="'admin.input.process.addFolder' | translate"
+        (change)="onFolderSelected($event)" />
     }
 </form>
 }
